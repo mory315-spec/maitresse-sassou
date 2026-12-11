@@ -34,7 +34,8 @@ export default async function ParcoursEleve({ params, searchParams }) {
   const validees = enfant ? await etapesValidees(enfant.id) : new Set();
   const ouverte = apercu ? etapes.length - 1 : premiereOuverte(etapes, validees);
   let index = etapes.findIndex((e) => e.id === leconDemandee);
-  if (index === -1 || index > ouverte) index = ouverte; // pas de saut vers une étape verrouillée
+  if (index === -1) index = apercu ? 0 : ouverte;
+  if (index > ouverte) index = ouverte; // pas de saut vers une étape verrouillée
   const courante = etapes[index];
 
   const { data: detail } = await db.from('lecons').select('texte, video_url, ressources, quiz').eq('id', courante.id).single();
