@@ -38,9 +38,9 @@ p { margin: 0; }
 .entete { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; position: relative; z-index: 1; }
 .logo { display: flex; align-items: center; width: 300px; height: 70px; overflow: hidden; flex: none; }
 .logo img { display: block; width: 300px; height: 100px; max-width: none; }
-.menu { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: flex-end; margin-left: auto; font-size: 15px; }
 .menu a:not(.bouton) { color: var(--texte); text-decoration: none; }
-.menu .bouton { padding: 12px 22px; }
+.menu .bouton { padding: 10px 18px; }
 
 .pied { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 40px; padding-bottom: 40px; font-size: 14px; }
 .pied a { color: var(--texte); }
