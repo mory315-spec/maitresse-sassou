@@ -1,8 +1,10 @@
 'use server';
 
+import { after } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { creerReunion } from '@/lib/zoom';
 import { emailAppelReserve } from '@/lib/email';
+import { notifierCours } from '@/lib/push';
 
 const court = (v, n) => String(v ?? '').trim().slice(0, n);
 
@@ -34,6 +36,6 @@ export async function reserverAppel(form) {
     const zoom = await creerReunion({ sujet: `Appel découverte avec ${contact.prenom} — Maîtresse Sassou`, debut: pris.debut, dureeMin: pris.duree_min, fuseau: contact.fuseau });
     await db.from('creneaux').update({ zoom_id: zoom.id, zoom_lien: zoom.lien }).eq('id', pris.id);
   } catch { /* Le lien pourra être créé depuis le planning */ }
-  await emailAppelReserve(pris.id).catch(() => {});
+  after(() => Promise.allSettled([emailAppelReserve(pris.id), notifierCours(pris.id)]));
   return { ok: true };
 }
