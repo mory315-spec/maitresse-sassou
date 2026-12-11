@@ -1,8 +1,8 @@
-import { redirect } from 'next/navigation';
 import { supabaseServeur, utilisateurConnecte } from '@/lib/supabase/server';
 import { ajouterEnfant, modifierProfil, deconnexion } from './actions';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import Link from 'next/link';
+import ChangerMotDePasse from '@/components/ChangerMotDePasse';
 
 export const metadata = { title: 'Mon espace' };
 
@@ -15,7 +15,21 @@ const FUSEAUX = [
 
 export default async function EspaceParent() {
   const moi = await utilisateurConnecte();
-  if (!moi) redirect('/connexion');
+  if (!moi) return (
+    <main className="conteneur espace">
+      <div className="sassou-entree">
+        <img src="/logo-maitresse-sassou.png" alt="Maîtresse Sassou" width="300" height="100" />
+        <p className="surtitre">SASSOUSCHOOL</p>
+        <h1>Apprendre à son <strong>rythme</strong></h1>
+        <p>Découvre les programmes du CP au CM2, lis les leçons et fais les exercices directement, sans créer de compte.</p>
+        <div className="planning-actions">
+          <Link href="/programmes" className="bouton">Ouvrir les programmes</Link>
+          <Link href="/boutique" className="bouton bouton-contour">Voir les livrets</Link>
+          <Link href="/connexion?suite=/espace" className="bouton bouton-contour">Accéder à mon compte</Link>
+        </div>
+      </div>
+    </main>
+  );
   const { profil } = moi;
   const fuseau = profil?.fuseau || 'Asia/Dubai';
   const supabase = await supabaseServeur();
@@ -110,6 +124,7 @@ export default async function EspaceParent() {
             </select>
             <button className="bouton">Enregistrer</button>
           </form>
+          <ChangerMotDePasse />
         </section>
       </div>
     </main>
