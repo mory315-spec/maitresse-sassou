@@ -4,10 +4,11 @@ export const metadata = { title: 'Contact' };
 
 export default async function Contact({ searchParams }) {
   const { envoye, erreur, sujet } = await searchParams;
+  const commandeLivret = typeof sujet === 'string' && sujet.startsWith('Commande – Mon livret');
   return (
     <main className="conteneur etroit">
       <h1 style={{ fontSize: 40 }}>Écris-<strong>moi</strong></h1>
-      <p style={{ fontSize: 18 }}>Dis-moi dans quel pays tu vis et quel est le plus grand défi scolaire de ton enfant. Je te réponds personnellement.</p>
+      <p style={{ fontSize: 18 }}>{commandeLivret ? "Indique-moi le livret souhaité. Je te répondrai avec les modalités de paiement et d'envoi du PDF." : "Dis-moi dans quel pays tu vis et quel est le plus grand défi scolaire de ton enfant. Je te réponds personnellement."}</p>
       {envoye ? (
         <p className="encart">Merci, ton message est bien parti. Je te réponds dès que possible.</p>
       ) : (
@@ -22,7 +23,7 @@ export default async function Contact({ searchParams }) {
           <label htmlFor="sujet">Sujet</label>
           <input id="sujet" name="sujet" defaultValue={typeof sujet === 'string' ? sujet : ''} />
           <label htmlFor="message">Ton message</label>
-          <textarea id="message" name="message" rows={6} required />
+          <textarea id="message" name="message" rows={6} required defaultValue={commandeLivret ? `Bonjour, je souhaite commander ${sujet.replace('Commande – ', '')}.` : undefined} />
           <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}>
             <label htmlFor="site_web">Ne pas remplir</label>
             <input id="site_web" name="site_web" tabIndex={-1} autoComplete="off" />
