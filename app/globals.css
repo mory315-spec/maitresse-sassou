@@ -35,8 +35,9 @@ p { margin: 0; }
 .bouton-contour { background: transparent; color: var(--vert); border: 2px solid var(--vert); padding: 12px 24px; }
 .bouton-clair { background: var(--fond); color: var(--titre); }
 
-.entete { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; position: relative; z-index: 1; }
-.logo { font-weight: 800; font-size: 22px; text-decoration: none; }
+.entete { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; position: relative; z-index: 1; }
+.logo { display: flex; align-items: center; width: 300px; height: 70px; overflow: hidden; flex: none; }
+.logo img { display: block; width: 300px; height: 100px; max-width: none; }
 .menu { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px; }
 .menu a:not(.bouton) { color: var(--texte); text-decoration: none; }
 .menu .bouton { padding: 12px 22px; }
@@ -63,6 +64,8 @@ p { margin: 0; }
 @media (max-width: 640px) {
   .conteneur { padding-left: 20px; padding-right: 20px; }
   .section-titre { font-size: 28px; }
+  .logo { width: 260px; height: 62px; }
+  .logo img { width: 260px; height: auto; }
 }
 
 /* Back-office : planning */

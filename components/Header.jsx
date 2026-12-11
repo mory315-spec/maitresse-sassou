@@ -3,7 +3,9 @@ import Link from 'next/link';
 export default function Header() {
   return (
     <header className="entete conteneur">
-      <Link href="/" className="logo">Maîtresse Sassou</Link>
+      <Link href="/" className="logo" aria-label="Maîtresse Sassou, accueil">
+        <img src="/logo-maitresse-sassou.png" alt="" width="300" height="100" />
+      </Link>
       <nav aria-label="Menu principal" className="menu">
         <Link href="/#cours">Cours en direct</Link>
         <Link href="/boutique">Boutique</Link>
