@@ -2,9 +2,10 @@
 
 import { useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ouvrirCreneaux, placerEnfant, libererCreneau, supprimerCreneau, recreerZoom, ajouterEleve,
-  creerCreneauA, deplacerCreneau,
+  creerCreneauA, deplacerCreneau, enregistrerZoomLien,
 } from '@/app/admin/actions';
 
 // Grille au quart d'heure : de DEBUT h à FIN h, une ligne = 15 min
@@ -14,11 +15,13 @@ const heureDe = (i) => { const m = DEBUT * 60 + i * PAS; return `${String(Math.f
 const joli = (hhmm) => hhmm.replace(':', 'h');
 
 export default function Planning({ colonnes, enfants, fuseau, semainePrecedente, semaineSuivante, titreSemaine }) {
+  const router = useRouter();
   const [eleveChoisi, setEleveChoisi] = useState(null);
   const [coursChoisi, setCoursChoisi] = useState(null); // créneau sélectionné pour être déplacé au clic
   const [message, setMessage] = useState('');
   const [enCours, demarrer] = useTransition();
   const [formOuvert, setFormOuvert] = useState(false);
+  const [jourMobile, setJourMobile] = useState(colonnes[0]?.jour);
   const [mode, setMode] = useState('cours'); // ce que crée un clic sur une heure vide
   const [apercu, setApercu] = useState(null); // { jour, i } : où le cours va se poser pendant le glisser
   const glisse = useRef({ decalage: 0, id: null }); // élève glissé depuis la liste
@@ -29,6 +32,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
   const tous = colonnes.flatMap((c) => c.creneaux);
   const reserves = tous.filter((c) => c.statut === 'reserve').length;
   const choisi = tous.find((c) => c.id === coursChoisi);
+  const colonneMobile = colonnes.find((c) => c.jour === jourMobile) ?? colonnes[0];
 
   function lancer(action, args, succes) {
     setMessage('');
@@ -36,6 +40,8 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
       try {
         const r = await action(args);
         setMessage(r?.ok ? `${succes ?? ''}${r.avertissement ?? ''}` : r?.erreur ?? 'Une erreur est survenue.');
+        if (r?.creneauId) setCoursChoisi(r.creneauId);
+        if (r?.ok || r?.creneauId) router.refresh();
       } catch (e) { setMessage(e.message); }
     });
   }
@@ -172,6 +178,13 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
               ? <a href={choisi.zoom} target="_blank" rel="noreferrer" className="bouton">Ouvrir Zoom</a>
               : <button type="button" className="bouton" onClick={() => lancer(recreerZoom, { creneauId: choisi.id }, 'Lien Zoom créé.')}>Recréer le lien Zoom</button>)}
             {choisi.statut === 'reserve' && (
+              <ZoomLienForm
+                key={choisi.id}
+                lien={choisi.zoom ?? ''}
+                onValider={(lien) => lancer(enregistrerZoomLien, { creneauId: choisi.id, lien }, 'Lien Zoom enregistré et envoyé.')}
+              />
+            )}
+            {choisi.statut === 'reserve' && (
               <button type="button" className="bouton bouton-contour" onClick={() => { if (confirm(`Libérer ${choisi.type === 'decouverte' ? 'cet appel' : `la séance de ${choisi.prenom}`} ? Le parent sera prévenu.`)) { setCoursChoisi(null); lancer(libererCreneau, { creneauId: choisi.id }, 'Séance libérée.'); } }}>Libérer la séance</button>
             )}
             {choisi.statut === 'libre' && (
@@ -252,6 +265,46 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
             ))}
           </div>
         </div>
+        <div className="planning-mobile">
+          <div className="planning-jours-mobile" role="group" aria-label="Choisir un jour">
+            {colonnes.map((col) => (
+              <button key={col.jour} type="button" aria-pressed={jourMobile === col.jour} onClick={() => setJourMobile(col.jour)}>
+                <span>{col.libelle.split(' ')[0]}</span><strong>{col.jour.slice(-2)}</strong>
+              </button>
+            ))}
+          </div>
+          <div className="carte planning-jour-mobile">
+            <h2>{colonneMobile?.libelle}</h2>
+            {Array.from({ length: NB }, (_, i) => {
+              const minutes = DEBUT * 60 + i * PAS;
+              const debut = colonneMobile?.creneaux.find((c) => c.minutes === minutes);
+              const occupe = colonneMobile?.creneaux.some((c) => c.minutes < minutes && minutes < c.minutes + c.duree);
+              if (occupe) return null;
+              return debut ? (
+                <button key={i} type="button" className={`planning-slot ${debut.statut === 'reserve' ? 'planning-slot-pris' : 'planning-slot-libre'}`} onClick={() => surCours(debut)}>
+                  <span>{joli(heureDe(i))}</span><strong>{debut.type === 'decouverte' ? (debut.contact?.prenom || 'Appel libre') : (debut.prenom || 'Libre')}</strong>
+                  <span>{debut.duree} min</span>
+                </button>
+              ) : (
+                <button key={i} type="button" className="planning-slot planning-slot-vide" onClick={() => surQuart(colonneMobile.jour, i)}>
+                  <span>{joli(heureDe(i))}</span><strong>Libre</strong><span>＋</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <section className="planning-prochaines">
+          <h2>Prochaines <strong>séances</strong></h2>
+          <div className="grille">
+            {colonnes.flatMap((col) => col.creneaux.filter((c) => c.statut === 'reserve').map((c) => (
+              <button key={c.id} type="button" className="carte planning-prochaine" onClick={() => setCoursChoisi(c.id)}>
+                <span className="petit">{col.libelle} · {joli(c.heure)} · {c.duree} min</span>
+                <strong>{c.type === 'decouverte' ? (c.contact?.prenom || 'Appel découverte') : c.prenom}</strong>
+                <span className="petit">{c.zoom ? 'Lien Zoom disponible' : 'Lien Zoom à ajouter'}</span>
+              </button>
+            )))}
+          </div>
+        </section>
         <p className="petit">Clique sur une heure vide pour ouvrir un cours de {DUREE} minutes ou un appel découverte de 15 minutes, selon le choix en haut. Les appels libres apparaissent sur la page publique « Appel découverte ». Glisse un cours pour le déplacer : le lien Zoom est mis à jour et le parent reçoit un e-mail.</p>
       </section>
     </div>
@@ -292,17 +345,27 @@ function OuvrirCreneaux({ jours, onValider }) {
 
 function AjoutEleve({ onAjout }) {
   const [ouvert, setOuvert] = useState(false);
-  const [v, setV] = useState({ prenom: '', niveau: '', emailParent: '' });
+  const [v, setV] = useState({ prenom: '', niveau: '' });
   if (!ouvert) return <button type="button" className="lien" style={{ color: 'var(--fond)' }} onClick={() => setOuvert(true)}>+ Ajouter un élève</button>;
   return (
-    <form className="formulaire" onSubmit={(e) => { e.preventDefault(); onAjout(v); setV({ prenom: '', niveau: '', emailParent: '' }); setOuvert(false); }}>
+    <form className="formulaire" onSubmit={(e) => { e.preventDefault(); onAjout(v); setV({ prenom: '', niveau: '' }); setOuvert(false); }}>
       <label htmlFor="ae-prenom">Prénom</label>
       <input id="ae-prenom" required value={v.prenom} onChange={(e) => setV({ ...v, prenom: e.target.value })} />
       <label htmlFor="ae-niveau">Niveau</label>
       <input id="ae-niveau" value={v.niveau} onChange={(e) => setV({ ...v, niveau: e.target.value })} placeholder="CE1" />
-      <label htmlFor="ae-email">E-mail du parent</label>
-      <input id="ae-email" type="email" value={v.emailParent} onChange={(e) => setV({ ...v, emailParent: e.target.value })} />
       <button className="bouton bouton-clair">Ajouter</button>
+    </form>
+  );
+}
+
+function ZoomLienForm({ lien, onValider }) {
+  const [valeur, setValeur] = useState(lien);
+  return (
+    <form className="formulaire-ligne zoom-lien-form" onSubmit={(e) => { e.preventDefault(); onValider(valeur); }}>
+      <label htmlFor="zoom-lien-manuel">Lien Zoom du cours
+        <input id="zoom-lien-manuel" type="url" required placeholder="https://zoom.us/j/…" value={valeur} onChange={(e) => setValeur(e.target.value)} />
+      </label>
+      <button className="bouton bouton-contour">Enregistrer et envoyer</button>
     </form>
   );
 }

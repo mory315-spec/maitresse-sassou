@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { validerEtape, corrigerQuiz } from '@/app/programmes/[id]/actions';
+import Recompense from '@/components/Recompense';
 
 // Une étape en deux temps : 1. l'enfant lit la leçon, 2. les exercices s'ouvrent.
 // exercices : [{ question, choix: [...] }] pour un choix multiple, [{ question, choix: null }] pour une réponse à écrire.
@@ -95,6 +96,7 @@ export default function Etape({ children, programmeId, enfantId, leconId, exerci
             )}
             {retour && <strong role="status" style={{ color: retour.ok ? 'var(--vert)' : 'var(--brique)' }}>{retour.message}</strong>}
           </div>
+          {retour && <Recompense fautes={retour.fautes} total={retour.total} />}
           <button type="button" className="lien" onClick={() => setPhase('lecon')}>Relire la leçon</button>
         </section>
       )}
