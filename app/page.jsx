@@ -46,8 +46,8 @@ export default async function Accueil() {
       <section className="conteneur" style={{ position: 'relative', padding: '64px 32px 96px', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
         <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 24 }}>
           <p className="surtitre">LA MAÎTRESSE DES ENFANTS DU MONDE</p>
-          <h1 style={{ fontSize: 'clamp(36px, 5vw, 52px)' }}>Ton enfant peut vraiment <strong>réussir à l'école à l'étranger</strong>.</h1>
-          <p style={{ fontSize: 19, maxWidth: 560 }}>Des cours particuliers en ligne en français, en anglais, en arabe et en mathématiques, des livrets d'apprentissage et des programmes du CP au CM2, quel que soit le système scolaire de ton enfant.</p>
+          <h1 style={{ fontSize: 'clamp(36px, 5vw, 52px)' }}>Où qu'il vive dans le monde, ton enfant peut <strong>réussir à l'école</strong>.</h1>
+          <p style={{ fontSize: 19, maxWidth: 560 }}>Des cours particuliers en ligne de français, d'anglais, d'arabe et de mathématiques, des livrets d'apprentissage et des programmes du CP au CM2, quel que soit le système scolaire de ton enfant.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 8 }}>
             <Link href="/appel-decouverte" className="bouton">Réserver un appel gratuit (15 min)</Link>
             <Link href="/boutique" className="bouton bouton-contour">Voir les livrets</Link>
