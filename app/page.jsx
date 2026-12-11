@@ -54,8 +54,9 @@ export default async function Accueil() {
           </div>
         </div>
         <div style={{ flex: '1 1 320px', display: 'flex', justifyContent: 'center' }}>
-          {/* Remplacer par <img src="/photos/sassou.jpg" alt="Maîtresse Sassou"> quand la photo sera fournie */}
-          <div className="photo" style={{ width: 400, maxWidth: '100%', aspectRatio: '4 / 5', borderRadius: '200px 200px 24px 24px' }}>Photo de Maîtresse Sassou</div>
+          <div style={{ width: 400, maxWidth: '100%', aspectRatio: '4 / 5', borderRadius: '200px 200px 24px 24px', overflow: 'hidden' }}>
+            <img src="/sassou.jpg" alt="Maîtresse Sassou travaillant sur son ordinateur" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.03)' }} />
+          </div>
         </div>
       </section>
 
@@ -77,7 +78,10 @@ export default async function Accueil() {
       {/* À propos */}
       <section id="apropos" className="conteneur section" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
         <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
-          <div className="photo" style={{ width: 360, maxWidth: '100%', aspectRatio: '1 / 1', borderRadius: '50%' }}>Photo en classe</div>
+          <figure style={{ width: 360, maxWidth: '100%', margin: 0 }}>
+            <img src="/sassou-classe-ia.jpg" alt="Illustration générée par IA : une enseignante accompagne des élèves en classe" loading="lazy" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: '50%' }} />
+            <figcaption className="petit" style={{ marginTop: 10, textAlign: 'center' }}>Illustration créée par IA</figcaption>
+          </figure>
         </div>
         <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
           <h2 style={{ fontSize: 36 }}>Moi, c'est <strong>Maîtresse Sassou</strong>.</h2>
