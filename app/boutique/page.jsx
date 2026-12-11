@@ -11,7 +11,7 @@ const LIVRETS_CP = [
     matiere: 'Français',
     description: '15 notions pour lire, écrire et comprendre, avec Renard et Chouette.',
     pages: 35,
-    prixCentimes: 290,
+    prixCentimes: 990,
     slug: 'francais',
   },
   {
@@ -19,7 +19,7 @@ const LIVRETS_CP = [
     matiere: 'Mathématiques',
     description: '15 notions pour compter, observer et résoudre avec Lapin et Renard.',
     pages: 35,
-    prixCentimes: 290,
+    prixCentimes: 990,
     slug: 'maths',
   },
   {
@@ -27,7 +27,7 @@ const LIVRETS_CP = [
     matiere: 'Anglais',
     description: '5 notions pour découvrir les premiers mots avec Chouette et Lapin.',
     pages: 13,
-    prixCentimes: 190,
+    prixCentimes: 990,
     slug: 'anglais',
   },
 ];
