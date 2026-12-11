@@ -32,6 +32,8 @@ const services = [
 
 export default async function Accueil() {
   const supabase = await supabaseServeur();
+  const { data: progs } = await supabase.from('programmes').select('id, niveau').eq('publie', true);
+  const idNiveau = Object.fromEntries((progs ?? []).map((p) => [p.niveau, p.id]));
   const { data, count } = await supabase.from('temoignages').select('id, auteur, texte, note', { count: 'exact' })
     .eq('visible', true).order('ordre').limit(3);
   const avis = data ?? [];
@@ -82,7 +84,7 @@ export default async function Accueil() {
         </div>
         <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
           {NIVEAUX.map((n) => (
-            <Link key={n.code} href="/programmes" className="carte carte-lien" style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
+            <Link key={n.code} href={idNiveau[n.code] ? `/programmes/${idNiveau[n.code]}` : '/programmes'} className="carte carte-lien" style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
               <div style={{ background: n.fond, color: n.texte, padding: '24px 20px' }}>
                 <p style={{ fontSize: 40, fontWeight: 800, lineHeight: 1 }}>{n.code}</p>
                 <p style={{ fontSize: 14, fontWeight: 700 }}>{n.age}</p>

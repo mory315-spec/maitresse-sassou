@@ -6,24 +6,25 @@ import { lecteurVideo } from '@/lib/video';
 import { chargerParcours, etapesValidees, premiereOuverte, melanger } from '@/lib/parcours';
 import Etape from '@/components/Etape';
 import TexteLecon from '@/lib/lecon';
+import { PROGRAMMES_OUVERTS } from '@/lib/acces';
 
 export default async function ParcoursEleve({ params, searchParams }) {
   const { id } = await params;
   const { lecon: leconDemandee, enfant: enfantDemande } = await searchParams;
   const moi = await utilisateurConnecte();
-  if (!moi) redirect(`/connexion?suite=/programmes/${id}`);
-  const admin = moi.profil?.role === 'admin';
+  if (!moi && !PROGRAMMES_OUVERTS) redirect(`/connexion?suite=/programmes/${id}`);
+  const admin = moi?.profil?.role === 'admin';
   const db = supabaseAdmin();
 
   const parcours = await chargerParcours(id);
   if (!parcours) notFound();
 
   // Enfants du parent qui ont accès à ce programme
-  const { data: lignes } = await db.from('acces_programmes')
+  const { data: lignes } = moi ? await db.from('acces_programmes')
     .select('enfants!inner(id, prenom, parent_id)')
-    .eq('programme_id', id).eq('enfants.parent_id', moi.user.id);
+    .eq('programme_id', id).eq('enfants.parent_id', moi.user.id) : { data: [] };
   const enfants = (lignes ?? []).map((l) => l.enfants).sort((a, b) => a.prenom.localeCompare(b.prenom));
-  if (!admin && !enfants.length) redirect('/programmes');
+  if (!admin && !enfants.length && !PROGRAMMES_OUVERTS) redirect('/programmes');
   const enfant = enfants.find((e) => e.id === enfantDemande) ?? enfants[0] ?? null;
   const apercu = !enfant; // l'enseignante sans enfant : tout est ouvert, sans validation
 
@@ -48,7 +49,7 @@ export default async function ParcoursEleve({ params, searchParams }) {
   return (
     <div className="lecteur">
       <div className="lecteur-barre">
-        <Link href="/espace">← Mon espace</Link>
+        <Link href={moi ? '/espace' : '/programmes'}>{moi ? '← Mon espace' : '← Les programmes'}</Link>
         <strong style={{ color: 'var(--titre)' }}>{parcours.titre}</strong>
         {enfants.length > 1 ? (
           <nav aria-label="Choisir l'élève" className="choix-enfant">
@@ -58,7 +59,7 @@ export default async function ParcoursEleve({ params, searchParams }) {
           </nav>
         ) : enfant ? (
           <span className="choix-enfant"><a className="actif" aria-current="true">Élève : {enfant.prenom}</a></span>
-        ) : <span className="petit">Aperçu enseignante</span>}
+        ) : <span className="petit">{admin ? 'Aperçu enseignante' : 'Accès libre'}</span>}
         {!apercu && (
           <span className="petit lecteur-progres">
             <strong>{validees.size}</strong> étapes validées sur {etapes.length}
@@ -104,6 +105,7 @@ export default async function ParcoursEleve({ params, searchParams }) {
             exercices={exercices}
             dejaValidee={validees.has(courante.id)}
             apercu={apercu}
+            libre={apercu && !admin}
             lienSuivante={index < etapes.length - 1 ? lien(etapes[index + 1]) : null}
           >
             <h2 style={{ fontSize: 22 }}>La leçon</h2>

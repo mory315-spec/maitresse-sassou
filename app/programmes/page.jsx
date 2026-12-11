@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { supabaseServeur } from '@/lib/supabase/server';
 import { NIVEAUX, rangNiveau } from '@/lib/niveaux';
+import { PROGRAMMES_OUVERTS } from '@/lib/acces';
 
 export const metadata = { title: 'Programmes du CP au CM2' };
 
@@ -18,7 +19,7 @@ export default async function Programmes() {
     <main className="conteneur espace">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 720 }}>
         <h1 style={{ fontSize: 44 }}>Les <strong>programmes</strong>, du CP au CM2</h1>
-        <p style={{ fontSize: 18 }}>Chaque programme suit l'année scolaire française de ton enfant. Il avance seul, étape par étape : une courte vidéo, puis un petit quiz pour valider l'étape et débloquer la suivante.</p>
+        <p style={{ fontSize: 18 }}>Chaque programme suit l'année scolaire française de ton enfant. Il avance seul, étape par étape : une leçon à lire, puis un petit quiz pour valider l'étape et débloquer la suivante.</p>
       </div>
       {!liste.length && <p className="encart">Les programmes arrivent bientôt.</p>}
       <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))' }}>
@@ -36,8 +37,8 @@ export default async function Programmes() {
                 <p className="petit" style={{ fontWeight: 700, color: 'var(--titre)' }}>{p.modules.map((m) => m.titre.charAt(0) + m.titre.slice(1).toLowerCase()).join(' · ')}</p>
                 <p className="petit">{nb} étape{nb > 1 ? 's' : ''}</p>
                 <div style={{ marginTop: 'auto', paddingTop: 8 }}>
-                  {ouverts.has(p.id)
-                    ? <Link href={`/programmes/${p.id}`} className="bouton" style={{ display: 'block', textAlign: 'center' }}>Continuer</Link>
+                  {ouverts.has(p.id) || PROGRAMMES_OUVERTS
+                    ? <Link href={`/programmes/${p.id}`} className="bouton" style={{ display: 'block', textAlign: 'center' }}>{ouverts.has(p.id) ? 'Continuer' : 'Commencer'}</Link>
                     : <Link href={`/contact?sujet=${encodeURIComponent(p.titre)}`} className="bouton bouton-contour" style={{ display: 'block', textAlign: 'center' }}>Je suis intéressé·e</Link>}
                 </div>
               </div>

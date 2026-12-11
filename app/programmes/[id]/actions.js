@@ -6,6 +6,15 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { chargerParcours, etapesValidees, premiereOuverte } from '@/lib/parcours';
 import { reponseJuste } from '@/lib/reponses';
 
+// Accès libre : corrige le quiz sans rien enregistrer
+export async function corrigerQuiz({ leconId, reponses }) {
+  const { data: lecon } = await supabaseAdmin().from('lecons').select('quiz').eq('id', leconId).maybeSingle();
+  const quiz = lecon?.quiz ?? [];
+  const justes = quiz.filter((q, i) => reponseJuste(reponses?.[i], q.bonne)).length;
+  if (justes === quiz.length) return { ok: true, message: 'Bravo, tout est juste !' };
+  return { ok: false, message: `${justes} bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur ${quiz.length}. Relis la leçon et réessaie.` };
+}
+
 // L'enfant valide une étape : on vérifie qu'elle est débloquée et que toutes les réponses du quiz sont justes
 export async function validerEtape({ programmeId, enfantId, leconId, reponses }) {
   const supabase = await supabaseServeur();

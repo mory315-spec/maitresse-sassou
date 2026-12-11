@@ -2,12 +2,12 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { validerEtape } from '@/app/programmes/[id]/actions';
+import { validerEtape, corrigerQuiz } from '@/app/programmes/[id]/actions';
 
 // Une étape en deux temps : 1. l'enfant lit la leçon, 2. les exercices s'ouvrent.
 // exercices : [{ question, choix: [...] }] pour un choix multiple, [{ question, choix: null }] pour une réponse à écrire.
 // Les bonnes réponses restent sur le serveur.
-export default function Etape({ children, programmeId, enfantId, leconId, exercices, dejaValidee, apercu, lienSuivante }) {
+export default function Etape({ children, programmeId, enfantId, leconId, exercices, dejaValidee, apercu, libre, lienSuivante }) {
   const cle = `lu-${enfantId ?? 'apercu'}-${leconId}`;
   const [lu, setLu] = useState(dejaValidee);
   const [phase, setPhase] = useState(dejaValidee ? 'exercices' : 'lecon');
@@ -15,7 +15,7 @@ export default function Etape({ children, programmeId, enfantId, leconId, exerci
   const [retour, setRetour] = useState(null);
   const [enCours, demarrer] = useTransition();
   const router = useRouter();
-  const validee = dejaValidee || retour?.ok;
+  const validee = !apercu && (dejaValidee || retour?.ok);
   const complet = exercices.every((_, i) => String(reponses[i] ?? '').trim() !== '');
 
   // Se souvenir que la leçon a été lue (si l'enfant recharge la page)
@@ -27,6 +27,9 @@ export default function Etape({ children, programmeId, enfantId, leconId, exerci
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function repondre(i, v) { setReponses({ ...reponses, [i]: v }); setRetour(null); }
+  function verifier() {
+    demarrer(async () => setRetour(await corrigerQuiz({ leconId, reponses: exercices.map((_, i) => reponses[i] ?? '') })));
+  }
   function valider() {
     demarrer(async () => {
       const r = await validerEtape({ programmeId, enfantId, leconId, reponses: exercices.map((_, i) => reponses[i] ?? '') });
@@ -73,7 +76,12 @@ export default function Etape({ children, programmeId, enfantId, leconId, exerci
             </div>
           ))}
           <div className="planning-actions" style={{ alignItems: 'center' }}>
-            {apercu ? (
+            {apercu && libre ? (
+              <>
+                {exercices.length > 0 && <button type="button" className="bouton" disabled={enCours || !complet} onClick={verifier}>Vérifier mes réponses</button>}
+                {lienSuivante && <a href={lienSuivante} className="bouton bouton-contour">Étape suivante →</a>}
+              </>
+            ) : apercu ? (
               <p className="petit">Aperçu enseignante : la validation est réservée aux élèves.</p>
             ) : validee ? (
               <>
