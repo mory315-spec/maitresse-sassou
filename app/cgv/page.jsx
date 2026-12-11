@@ -8,12 +8,12 @@ export default function CGV() {
       <h2>1. Objet</h2>
       <p>Ces conditions s'appliquent aux ventes faites sur maitresse-sassou.com : séances individuelles en direct sur Zoom, forfaits de séances, livrets d'apprentissage au format PDF et programmes en vidéo.</p>
       <h2>2. Prix et paiement</h2>
-      <p>Les prix sont indiqués en [DEVISE], [TTC / hors taxes selon le statut]. Le paiement se fait en ligne par carte bancaire, au moment de la commande.</p>
+      <p>Le prix applicable est celui affiché au moment de la commande. Pour les livrets PDF, la demande se fait via le formulaire de contact. Les modalités de paiement sont communiquées avant la validation de la commande.</p>
       <h2>3. Séances en direct</h2>
       <p>Chaque séance dure le temps indiqué au moment de la réservation. Le lien Zoom est envoyé par e-mail et reste disponible dans l'espace SassouSchool.</p>
       <p>Annulation par le parent : [DÉLAI, par exemple 24 heures] avant la séance, la séance est reportée ou remboursée. En deçà, elle est due. Si l'enseignante annule, la séance est reportée ou remboursée en totalité.</p>
       <h2>4. Livrets et programmes</h2>
-      <p>Les livrets sont téléchargeables juste après le paiement. Les programmes s'ouvrent dans l'espace SassouSchool. Ils sont réservés à l'usage de la famille qui les achète et ne peuvent pas être partagés ni revendus.</p>
+      <p>Les livrets PDF complets sont envoyés après confirmation du paiement. Un aperçu gratuit est disponible dans la boutique. Les programmes s'ouvrent dans l'espace SassouSchool. Ils sont réservés à l'usage de la famille qui les achète et ne peuvent pas être partagés ni revendus.</p>
       <h2>5. Droit de rétractation</h2>
       <p>[À FAIRE VALIDER : pour un contenu numérique fourni immédiatement, le droit de rétractation peut ne pas s'appliquer si l'acheteur l'accepte expressément au moment de la commande. Les règles dépendent du pays de l'éditrice et de celui de l'acheteur.]</p>
       <h2>6. Responsabilité</h2>
