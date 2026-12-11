@@ -6,8 +6,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "maitresse-sassou" }],
-  // Rappels 24 h et 1 h avant les séances : toutes les heures
-  "triggers": { "crons": ["7 * * * *"] },
+  // Rappels et notifications 1 h et 10 min avant les séances.
+  "triggers": { "crons": ["*/5 * * * *"] },
   "observability": { "enabled": true },
   // Valeurs non secrètes. Les secrets (SUPABASE_SERVICE_ROLE_KEY, CRON_SECRET, RESEND_API_KEY, ZOOM_…)
   // se mettent dans Cloudflare > Workers > maitresse-sassou > Settings > Variables and Secrets, en type « Secret ».
