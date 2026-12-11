@@ -12,7 +12,7 @@ const inquietudes = [
 
 const etapes = [
   { titre: 'Tu choisis un créneau', texte: 'Tu réserves un créneau libre dans le planning, directement sur le site, et tu reçois une confirmation.' },
-  { titre: 'Ton enfant se connecte', texte: 'Le jour du cours, ton enfant rejoint la séance depuis son espace élève, sans chercher de lien.' },
+  { titre: 'Ton enfant se connecte', texte: 'Le jour du cours, ton enfant rejoint la séance depuis son espace SassouSchool, sans chercher de lien.' },
   { titre: 'Tu suis ses progrès', texte: 'Après chaque séance, tu retrouves un court bilan et les exercices conseillés pour la semaine.' },
 ];
 
@@ -49,7 +49,7 @@ export default async function Accueil() {
           <h1 style={{ fontSize: 'clamp(36px, 5vw, 52px)' }}>Ton enfant peut vraiment <strong>réussir à l'école à l'étranger</strong>.</h1>
           <p style={{ fontSize: 19, maxWidth: 560 }}>Des cours particuliers en ligne en français, en anglais, en arabe et en mathématiques, des livrets d'apprentissage et des programmes du CP au CM2, quel que soit le système scolaire de ton enfant.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 8 }}>
-            <Link href="/#cours" className="bouton">Réserver un premier échange</Link>
+            <Link href="/appel-decouverte" className="bouton">Réserver un appel gratuit (15 min)</Link>
             <Link href="/boutique" className="bouton bouton-contour">Voir les livrets</Link>
           </div>
         </div>

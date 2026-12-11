@@ -20,7 +20,7 @@ export default async function Admin({ searchParams }) {
   const db = supabaseAdmin();
   const [{ data: creneaux }, { data: enfants }] = await Promise.all([
     db.from('creneaux')
-      .select('id, debut, duree_min, statut, zoom_lien, enfant_id, enfants(prenom)')
+      .select('id, debut, duree_min, statut, type, contact, zoom_lien, enfant_id, enfants(prenom)')
       .gte('debut', `${ajouterJours(lundi, -1)}T00:00:00Z`)
       .lt('debut', `${ajouterJours(lundi, 8)}T00:00:00Z`)
       .neq('statut', 'annule')
@@ -41,6 +41,8 @@ export default async function Admin({ searchParams }) {
         statut: c.statut,
         prenom: c.enfants?.prenom ?? null,
         zoom: c.zoom_lien,
+        type: c.type,
+        contact: c.contact,
       })),
   }));
 

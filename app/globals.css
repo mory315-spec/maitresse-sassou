@@ -195,3 +195,12 @@ p { margin: 0; }
 .quiz-libre { display: flex; flex-direction: column; gap: 8px; }
 .quiz-libre label { font-weight: 700; color: var(--titre); }
 .quiz-libre input { font: inherit; font-size: 17px; max-width: 360px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--menthe); background: var(--blanc); color: var(--titre); }
+
+/* Appel découverte */
+.appel-jours { display: grid; gap: 18px; }
+.appel-jour h3 { font-size: 18px; text-transform: capitalize; margin-bottom: 8px; }
+.appel-heures { display: flex; flex-wrap: wrap; gap: 8px; }
+.appel-heures .bouton { padding: 10px 18px; }
+.cours-appel { background: var(--jaune); border-color: var(--soleil); color: var(--titre); }
+.cours-appel.cours-libre { background: #FFF3D6; border-style: dashed; }
+.mode-choix { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }

@@ -5,7 +5,9 @@ import { utilisateurConnecte } from '@/lib/supabase/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { creerReunion, supprimerReunion, deplacerReunion } from '@/lib/zoom';
 import { localVersUtc } from '@/lib/temps';
-import { emailSeanceReservee, emailSeanceAnnulee, emailSeanceDeplacee } from '@/lib/email';
+import { emailSeanceReservee, emailSeanceAnnulee, emailSeanceDeplacee, emailAppelReserve } from '@/lib/email';
+
+const DUREES = { cours: 45, decouverte: 15 };
 
 async function verifierAdmin() {
   const moi = await utilisateurConnecte();
@@ -14,11 +16,12 @@ async function verifierAdmin() {
 }
 
 // Ouvre un ou plusieurs créneaux libres : heures = ["09:00", "10:00"]
-export async function ouvrirCreneaux({ jour, heures, dureeMin }) {
+export async function ouvrirCreneaux({ jour, heures, type }) {
   const profil = await verifierAdmin();
+  const t = type === 'decouverte' ? 'decouverte' : 'cours';
   const lignes = heures.filter(Boolean).map((h) => ({
     debut: localVersUtc(`${jour}T${h}`, profil.fuseau).toISOString(),
-    duree_min: Number(dureeMin) || 45,
+    duree_min: DUREES[t], type: t,
   }));
   if (!lignes.length) return { ok: false, erreur: 'Aucune heure choisie.' };
   const { error } = await supabaseAdmin().from('creneaux').insert(lignes);
@@ -34,6 +37,7 @@ export async function placerEnfant({ creneauId, enfantId }) {
   const { data: e } = await db.from('enfants').select('prenom').eq('id', enfantId).single();
   if (!c || !e) return { ok: false, erreur: 'Créneau ou élève introuvable.' };
   if (c.statut !== 'libre') return { ok: false, erreur: 'Ce créneau est déjà pris.' };
+  if (c.type === 'decouverte') return { ok: false, erreur: 'Ce créneau est réservé aux appels découverte.' };
 
   // On réserve d'abord, pour éviter qu'un parent prenne le créneau en même temps
   const { data: pris } = await db.from('creneaux')
@@ -60,12 +64,12 @@ export async function recreerZoom({ creneauId }) {
   const { data: c } = await db.from('creneaux').select('*, enfants(prenom)').eq('id', creneauId).single();
   if (!c || c.statut !== 'reserve') return { ok: false, erreur: 'Créneau non réservé.' };
   try {
-    const zoom = await creerReunion({ sujet: `Séance avec ${c.enfants?.prenom ?? 'un élève'} — Maîtresse Sassou`, debut: c.debut, dureeMin: c.duree_min, fuseau: profil.fuseau });
+    const zoom = await creerReunion({ sujet: c.type === 'decouverte' ? `Appel découverte avec ${c.contact?.prenom ?? 'un parent'} — Maîtresse Sassou` : `Séance avec ${c.enfants?.prenom ?? 'un élève'} — Maîtresse Sassou`, debut: c.debut, dureeMin: c.duree_min, fuseau: profil.fuseau });
     await db.from('creneaux').update({ zoom_id: zoom.id, zoom_lien: zoom.lien }).eq('id', creneauId);
   } catch (err) {
     return { ok: false, erreur: err.message };
   }
-  await emailSeanceReservee(creneauId).catch(() => {});
+  await (c.type === 'decouverte' ? emailAppelReserve(creneauId) : emailSeanceReservee(creneauId)).catch(() => {});
   revalidatePath('/admin');
   return { ok: true };
 }
@@ -77,7 +81,7 @@ export async function libererCreneau({ creneauId }) {
   const { data: c } = await db.from('creneaux').select('zoom_id').eq('id', creneauId).single();
   await emailSeanceAnnulee(creneauId).catch(() => {});
   try { await supprimerReunion(c?.zoom_id); } catch { /* la réunion sera à supprimer à la main dans Zoom */ }
-  await db.from('creneaux').update({ statut: 'libre', enfant_id: null, zoom_id: null, zoom_lien: null, rappel_24h: false, rappel_1h: false }).eq('id', creneauId);
+  await db.from('creneaux').update({ statut: 'libre', enfant_id: null, contact: null, zoom_id: null, zoom_lien: null, rappel_24h: false, rappel_1h: false }).eq('id', creneauId);
   revalidatePath('/admin');
   return { ok: true };
 }
@@ -100,7 +104,6 @@ export async function ajouterEleve({ prenom, niveau, emailParent }) {
   return error ? { ok: false, erreur: error.message } : { ok: true };
 }
 
-const DUREE = 45;
 
 // Vrai si [debut, debut + duree) ne chevauche aucun autre créneau (sauf celui qu'on déplace)
 async function horaireLibre(db, debut, dureeMin, sauf) {
@@ -113,13 +116,15 @@ async function horaireLibre(db, debut, dureeMin, sauf) {
     && new Date(c.debut).getTime() + c.duree_min * 60_000 > debut.getTime());
 }
 
-// Clic sur une heure vide : ouvre un créneau de 45 min, libre ou directement réservé pour un élève
-export async function creerCreneauA({ jour, heure, enfantId }) {
+// Clic sur une heure vide : ouvre un cours de 45 min (libre ou réservé pour un élève)
+// ou un appel découverte de 15 min
+export async function creerCreneauA({ jour, heure, enfantId, type }) {
   const profil = await verifierAdmin();
   const db = supabaseAdmin();
+  const t = type === 'decouverte' && !enfantId ? 'decouverte' : 'cours';
   const debut = localVersUtc(`${jour}T${heure}`, profil.fuseau);
-  if (!(await horaireLibre(db, debut, DUREE))) return { ok: false, erreur: 'Ce quart d\'heure chevauche un autre créneau.' };
-  const { data, error } = await db.from('creneaux').insert({ debut: debut.toISOString(), duree_min: DUREE }).select('id').single();
+  if (!(await horaireLibre(db, debut, DUREES[t]))) return { ok: false, erreur: 'Ce quart d\'heure chevauche un autre créneau.' };
+  const { data, error } = await db.from('creneaux').insert({ debut: debut.toISOString(), duree_min: DUREES[t], type: t }).select('id').single();
   if (error) return { ok: false, erreur: error.message };
   if (enfantId) return placerEnfant({ creneauId: data.id, enfantId });
   revalidatePath('/admin');

@@ -13,7 +13,8 @@ export default function Header() {
         <Link href="/#services">Services</Link>
         <Link href="/avis">Avis</Link>
         <Link href="/#apropos">À propos</Link>
-        <Link href="/espace" className="bouton">Espace élève</Link>
+        <Link href="/appel-decouverte" className="bouton bouton-contour">Appel gratuit</Link>
+        <Link href="/espace" className="bouton">SassouSchool</Link>
       </nav>
     </header>
   );

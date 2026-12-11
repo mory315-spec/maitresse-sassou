@@ -2,8 +2,15 @@
 //   ## Sous-titre
 //   - élément de liste
 //   > À retenir (encadré jaune)
+//   **mot** en gras
 //   une ligne vide sépare les paragraphes
 // Le texte est affiché comme du texte (aucun HTML interprété).
+// **mot** → gras
+function enLigne(txt) {
+  return String(txt).split(/(\*\*[^*]+\*\*)/g).map((m, k) =>
+    m.startsWith('**') && m.endsWith('**') && m.length > 4 ? <strong key={k}>{m.slice(2, -2)}</strong> : m);
+}
+
 export default function TexteLecon({ texte }) {
   const blocs = [];
   let liste = null, retenir = null, para = [];
@@ -23,11 +30,11 @@ export default function TexteLecon({ texte }) {
   }
   fermer();
   return blocs.map((b, i) => {
-    if (b.t === 'h3') return <h3 key={i} className="lecon-sous-titre">{b.v}</h3>;
-    if (b.t === 'ul') return <ul key={i} className="lecon-liste">{b.v.map((x, j) => <li key={j}>{x}</li>)}</ul>;
+    if (b.t === 'h3') return <h3 key={i} className="lecon-sous-titre">{enLigne(b.v)}</h3>;
+    if (b.t === 'ul') return <ul key={i} className="lecon-liste">{b.v.map((x, j) => <li key={j}>{enLigne(x)}</li>)}</ul>;
     if (b.t === 'retenir') return (
-      <div key={i} className="lecon-retenir"><strong>À retenir</strong>{b.v.map((x, j) => <p key={j}>{x}</p>)}</div>
+      <div key={i} className="lecon-retenir"><strong>À retenir</strong>{b.v.map((x, j) => <p key={j}>{enLigne(x)}</p>)}</div>
     );
-    return <p key={i} className="lecon-para">{b.v}</p>;
+    return <p key={i} className="lecon-para">{enLigne(b.v)}</p>;
   });
 }

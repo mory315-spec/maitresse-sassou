@@ -19,6 +19,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
   const [message, setMessage] = useState('');
   const [enCours, demarrer] = useTransition();
   const [formOuvert, setFormOuvert] = useState(false);
+  const [mode, setMode] = useState('cours'); // ce que crée un clic sur une heure vide
   const [apercu, setApercu] = useState(null); // { jour, i } : où le cours va se poser pendant le glisser
   const glisse = useRef({ decalage: 0, id: null }); // élève glissé depuis la liste
   const [deplace, setDeplace] = useState(null); // { id, jour, i, bouge } : cours déplacé au pointeur
@@ -46,7 +47,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
     setEleveChoisi(null); setCoursChoisi(null);
     if (v.startsWith('c:')) return lancer(deplacerCreneau, { creneauId: v.slice(2), jour, heure }, `Cours déplacé à ${joli(heure)}.`);
     if (v.startsWith('e:')) return lancer(creerCreneauA, { jour, heure, enfantId: v.slice(2) }, 'Séance réservée et lien Zoom créé.');
-    lancer(creerCreneauA, { jour, heure }, `Créneau libre ouvert à ${joli(heure)}.`);
+    lancer(creerCreneauA, { jour, heure, type: mode }, mode === 'decouverte' ? `Appel découverte ouvert à ${joli(heure)}.` : `Créneau libre ouvert à ${joli(heure)}.`);
   }
 
   // Quart d'heure visé = position du HAUT du cours (souris moins l'endroit où on l'a attrapé)
@@ -61,10 +62,10 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
       && c.minutes < debut + DUREE && debut < c.minutes + c.duree);
   }
   function finGlisse() { glisse.current = { decalage: 0, id: null }; setApercu(null); }
-  function librePour(jour, i, sauf) {
+  function librePour(jour, i, sauf, duree = DUREE) {
     const debut = DEBUT * 60 + i * PAS;
     return !colonnes.find((c) => c.jour === jour).creneaux.some((c) => c.id !== sauf
-      && c.minutes < debut + DUREE && debut < c.minutes + c.duree);
+      && c.minutes < debut + duree && debut < c.minutes + c.duree);
   }
 
   // Déplacement d'un cours à la souris ou au doigt : il suit le pointeur, se cale sur les quarts d'heure
@@ -77,7 +78,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
     });
     pointeur.current = { x: ev.clientX, y: ev.clientY, cols, attrape: ev.clientY - ev.currentTarget.getBoundingClientRect().top, depart: jour };
     ev.currentTarget.setPointerCapture(ev.pointerId);
-    setDeplace({ id: c.id, jour, i: (c.minutes - DEBUT * 60) / PAS, bouge: false });
+    setDeplace({ id: c.id, jour, i: (c.minutes - DEBUT * 60) / PAS, duree: c.duree, bouge: false });
   }
   function pointeurBouge(ev) {
     const P = pointeur.current;
@@ -87,7 +88,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
       const d = ev.clientX < k.left ? k.left - ev.clientX : ev.clientX > k.right ? ev.clientX - k.right : 0;
       return !m || d < m.d ? { k, d } : m;
     }, null).k;
-    const i = Math.max(0, Math.min(NB - DUREE / PAS, Math.round((ev.clientY - col.top - P.attrape) / H_LIGNE)));
+    const i = Math.max(0, Math.min(NB - deplace.duree / PAS, Math.round((ev.clientY - col.top - P.attrape) / H_LIGNE)));
     if (!deplace.bouge || deplace.jour !== col.jour || deplace.i !== i) setDeplace({ ...deplace, jour: col.jour, i, bouge: true });
   }
   function pointeurHaut(c) {
@@ -96,7 +97,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
     setDeplace(null);
     if (!d) return;
     if (!d.bouge) return surCours(c);
-    if (!librePour(d.jour, d.i, c.id)) return setMessage('Ce quart d\'heure chevauche un autre créneau.');
+    if (!librePour(d.jour, d.i, c.id, c.duree)) return setMessage('Ce quart d\'heure chevauche un autre créneau.');
     const depart = c.minutes === DEBUT * 60 + d.i * PAS && colonnes.find((k) => k.creneaux.some((x) => x.id === c.id))?.jour === d.jour;
     if (!depart) lancer(deplacerCreneau, { creneauId: c.id, jour: d.jour, heure: heureDe(d.i) }, `Cours déplacé à ${joli(heureDe(d.i))}.`);
   }
@@ -104,7 +105,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
   // Dépôt d'un élève sur un créneau libre existant
   function surCours(c, donnee) {
     const v = donnee ?? (eleveChoisi ? `e:${eleveChoisi}` : '');
-    if (v.startsWith('e:') && c.statut === 'libre') {
+    if (v.startsWith('e:') && c.statut === 'libre' && c.type !== 'decouverte') {
       setEleveChoisi(null);
       return lancer(placerEnfant, { creneauId: c.id, enfantId: v.slice(2) }, 'Séance réservée et lien Zoom créé.');
     }
@@ -133,7 +134,12 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
         <div className="planning-barre">
           <div>
             <h1 style={{ fontSize: 30 }}>Ma <strong>semaine</strong></h1>
-            <p className="petit">{titreSemaine} · heure de {fuseau.split('/')[1]?.replace('_', ' ') ?? fuseau} · cours de {DUREE} min</p>
+            <p className="petit">{titreSemaine} · heure de {fuseau.split('/')[1]?.replace('_', ' ') ?? fuseau}</p>
+            <div className="mode-choix" role="group" aria-label="Un clic sur une heure vide crée">
+              <span className="petit">Un clic sur une heure vide crée :</span>
+              <button type="button" aria-pressed={mode === 'cours'} className={`bouton ${mode === 'cours' ? '' : 'bouton-contour'}`} onClick={() => setMode('cours')}>Cours {DUREE} min</button>
+              <button type="button" aria-pressed={mode === 'decouverte'} className={`bouton ${mode === 'decouverte' ? '' : 'bouton-contour'}`} onClick={() => setMode('decouverte')}>Appel découverte 15 min</button>
+            </div>
           </div>
           <div className="planning-actions">
             <Link href={`/admin?semaine=${semainePrecedente}`} className="bouton bouton-contour">← Précédente</Link>
@@ -154,12 +160,19 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
 
         {choisi && (
           <div className="encart planning-selection">
-            <span><strong>{choisi.prenom ?? 'Créneau libre'}</strong> à {joli(choisi.heure)} · clique sur un autre quart d'heure pour le déplacer.</span>
+            <span><strong>{choisi.type === 'decouverte' ? (choisi.contact?.prenom ? `Appel découverte avec ${choisi.contact.prenom}` : 'Appel découverte libre') : (choisi.prenom ?? 'Créneau libre')}</strong> à {joli(choisi.heure)} · clique sur un autre quart d'heure pour le déplacer.</span>
+            {choisi.contact && (
+              <span className="petit" style={{ flexBasis: '100%' }}>
+                {choisi.contact.email}{choisi.contact.telephone ? ` · ${choisi.contact.telephone}` : ''}
+                {choisi.contact.enfant ? ` · enfant : ${choisi.contact.enfant}` : ''}{choisi.contact.niveau ? ` (${choisi.contact.niveau})` : ''}
+                {choisi.contact.message ? ` · « ${choisi.contact.message} »` : ''}
+              </span>
+            )}
             {choisi.statut === 'reserve' && (choisi.zoom
               ? <a href={choisi.zoom} target="_blank" rel="noreferrer" className="bouton">Ouvrir Zoom</a>
               : <button type="button" className="bouton" onClick={() => lancer(recreerZoom, { creneauId: choisi.id }, 'Lien Zoom créé.')}>Recréer le lien Zoom</button>)}
             {choisi.statut === 'reserve' && (
-              <button type="button" className="bouton bouton-contour" onClick={() => { if (confirm(`Libérer la séance de ${choisi.prenom} ? Le parent sera prévenu.`)) { setCoursChoisi(null); lancer(libererCreneau, { creneauId: choisi.id }, 'Séance libérée.'); } }}>Libérer la séance</button>
+              <button type="button" className="bouton bouton-contour" onClick={() => { if (confirm(`Libérer ${choisi.type === 'decouverte' ? 'cet appel' : `la séance de ${choisi.prenom}`} ? Le parent sera prévenu.`)) { setCoursChoisi(null); lancer(libererCreneau, { creneauId: choisi.id }, 'Séance libérée.'); } }}>Libérer la séance</button>
             )}
             {choisi.statut === 'libre' && (
               <button type="button" className="bouton bouton-contour" onClick={() => { setCoursChoisi(null); lancer(supprimerCreneau, { creneauId: choisi.id }, 'Créneau supprimé.'); }}>Supprimer le créneau</button>
@@ -207,13 +220,14 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
                     const haut = ((debutMin - DEBUT * 60) / PAS) * H_LIGNE;
                     if (haut < 0 || haut >= NB * H_LIGNE) return null;
                     const fin = debutMin + c.duree;
-                    const ok = d ? librePour(d.jour, d.i, c.id) : true;
+                    const ok = d ? librePour(d.jour, d.i, c.id, c.duree) : true;
+                    const appel = c.type === 'decouverte';
                     const P = pointeur.current;
                     const dx = d && P ? P.cols.find((k) => k.jour === d.jour).left - P.cols.find((k) => k.jour === col.jour).left : 0;
                     const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}h${String(m % 60).padStart(2, '0')}`;
                     return (
                       <button key={c.id} type="button"
-                        className={`cours ${c.statut === 'reserve' ? 'cours-pris' : 'cours-libre'} ${coursChoisi === c.id ? 'cours-choisi' : ''} ${d ? (ok ? 'cours-deplace' : 'cours-deplace cours-bloque') : ''}`}
+                        className={`cours ${appel ? 'cours-appel' : ''} ${c.statut === 'reserve' ? 'cours-pris' : 'cours-libre'} ${coursChoisi === c.id ? 'cours-choisi' : ''} ${d ? (ok ? 'cours-deplace' : 'cours-deplace cours-bloque') : ''}`}
                         style={{ top: haut + 2, height: (c.duree / PAS) * H_LIGNE - 4, transform: dx ? `translateX(${dx}px)` : undefined }}
                         onPointerDown={(ev) => pointeurBas(ev, c, col.jour)}
                         onPointerMove={pointeurBouge}
@@ -222,14 +236,14 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
                         onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); surCours(c); } }}
                         onDragOver={(ev) => {
                           // Un élève glissé depuis la liste sur un créneau libre
-                          if (c.statut === 'libre') { ev.preventDefault(); ev.stopPropagation(); setApercu(null); }
+                          if (c.statut === 'libre' && !appel) { ev.preventDefault(); ev.stopPropagation(); setApercu(null); }
                         }}
                         onDrop={(ev) => {
                           const v = ev.dataTransfer.getData('text/plain');
-                          if (v.startsWith('e:') && c.statut === 'libre') { ev.preventDefault(); ev.stopPropagation(); finGlisse(); surCours(c, v); }
+                          if (v.startsWith('e:') && c.statut === 'libre' && !appel) { ev.preventDefault(); ev.stopPropagation(); finGlisse(); surCours(c, v); }
                         }}>
                         <span className="petit cours-heure">{hhmm(debutMin)} – {hhmm(fin)}{ok ? '' : ' · occupé'}</span>
-                        <strong>{c.prenom ?? 'Libre'}</strong>
+                        <strong>{appel ? (c.contact?.prenom ? `Appel · ${c.contact.prenom}` : 'Appel libre') : (c.prenom ?? 'Libre')}</strong>
                       </button>
                     );
                   })}
@@ -238,7 +252,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
             ))}
           </div>
         </div>
-        <p className="petit">Clique sur une heure vide pour ouvrir un créneau libre de {DUREE} minutes. Glisse un cours pour le déplacer : le lien Zoom est mis à jour et le parent reçoit un e-mail.</p>
+        <p className="petit">Clique sur une heure vide pour ouvrir un cours de {DUREE} minutes ou un appel découverte de 15 minutes, selon le choix en haut. Les appels libres apparaissent sur la page publique « Appel découverte ». Glisse un cours pour le déplacer : le lien Zoom est mis à jour et le parent reçoit un e-mail.</p>
       </section>
     </div>
   );
@@ -247,6 +261,7 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
 function OuvrirCreneaux({ jours, onValider }) {
   const [jour, setJour] = useState(jours[0].jour);
   const [heures, setHeures] = useState('9h, 9h45, 10h30');
+  const [type, setType] = useState('cours');
   return (
     <form className="encart formulaire-ligne" onSubmit={(e) => {
       e.preventDefault();
@@ -254,11 +269,17 @@ function OuvrirCreneaux({ jours, onValider }) {
       const liste = heures.split(/[,;\s]+/).map((h) => h.trim().match(/^(\d{1,2})(?:[:h](\d{2})?)?$/i))
         .filter((m) => m && +m[1] < 24 && +(m[2] ?? 0) < 60)
         .map((m) => `${m[1].padStart(2, '0')}:${String(Math.floor(+(m[2] ?? 0) / 15) * 15).padStart(2, '0')}`);
-      onValider({ jour, heures: liste, dureeMin: DUREE });
+      onValider({ jour, heures: liste, type });
     }}>
       <label>Jour
         <select value={jour} onChange={(e) => setJour(e.target.value)}>
           {jours.map((j) => <option key={j.jour} value={j.jour}>{j.libelle}</option>)}
+        </select>
+      </label>
+      <label>Type
+        <select value={type} onChange={(e) => setType(e.target.value)}>
+          <option value="cours">Cours 45 min</option>
+          <option value="decouverte">Appel découverte 15 min</option>
         </select>
       </label>
       <label>Heures de début (séparées par des virgules)
