@@ -1,0 +1,2660 @@
+[
+ {
+  "niveau": "CP",
+  "module": "FRANÇAIS",
+  "ordre": 0,
+  "lecons": [
+   {
+    "titre": "Les voyelles et les consonnes",
+    "texte": "L'alphabet a 26 lettres. Certaines lettres sont des voyelles, les autres sont des consonnes.\n\n## Les voyelles\nLes voyelles sont : a, e, i, o, u, y. On peut les dire toutes seules, la bouche ouverte.\n\n## Les consonnes\nLes autres lettres sont des consonnes : b, c, d, f, g, l, m, p, r, s, t…\nUne consonne s'associe à une voyelle pour faire une syllabe : m + a = ma.\n\n> Les voyelles sont a, e, i, o, u, y.",
+    "quiz": [
+     {
+      "question": "Quelle lettre est une voyelle ?",
+      "bonne": "o",
+      "mauvaises": [
+       "m",
+       "t",
+       "r"
+      ]
+     },
+     {
+      "question": "Quelle lettre est une consonne ?",
+      "bonne": "p",
+      "mauvaises": [
+       "a",
+       "i",
+       "u"
+      ]
+     },
+     {
+      "question": "Écris la syllabe : m + a =",
+      "bonne": "ma",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Lire des syllabes simples",
+    "texte": "Pour lire une syllabe, on fait chanter la consonne puis on ajoute la voyelle.\n\n## Exemples\n- l + a = la\n- r + i = ri\n- p + o = po\n- m + u = mu\n\n## Lire un mot\nOn lit les syllabes une par une, puis on les attache : la-pin = lapin, ma-ri = mari.\n\n> Une consonne + une voyelle = une syllabe.",
+    "quiz": [
+     {
+      "question": "r + a =",
+      "bonne": "ra",
+      "mauvaises": [
+       "ar",
+       "ri",
+       "ro"
+      ]
+     },
+     {
+      "question": "Quel mot lis-tu : ma-ri ?",
+      "bonne": "mari",
+      "mauvaises": [
+       "rami",
+       "mira",
+       "rima"
+      ]
+     },
+     {
+      "question": "Écris la syllabe : l + o =",
+      "bonne": "lo",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les sons [ou], [on], [an]",
+    "texte": "Certains sons s'écrivent avec deux lettres.\n\n## Le son [ou]\nIl s'écrit ou : une poule, un loup, la roue.\n\n## Le son [on]\nIl s'écrit on : un bonbon, un mouton, le ballon.\n\n## Le son [an]\nIl s'écrit souvent an ou en : un enfant, maman, la dent.\n\n> Deux lettres peuvent faire un seul son : o + u = ou.",
+    "quiz": [
+     {
+      "question": "Dans « poule », quel son entends-tu ?",
+      "bonne": "[ou]",
+      "mauvaises": [
+       "[on]",
+       "[an]",
+       "[in]"
+      ]
+     },
+     {
+      "question": "Dans « mouton », quel son entends-tu à la fin ?",
+      "bonne": "[on]",
+      "mauvaises": [
+       "[ou]",
+       "[an]",
+       "[o]"
+      ]
+     },
+     {
+      "question": "Complète le mot : un l…p (un animal qui vit dans la forêt)",
+      "bonne": "ou",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "La phrase",
+    "texte": "Une phrase est une suite de mots qui a du sens.\n\n## Comment reconnaître une phrase ?\n- Elle commence par une majuscule.\n- Elle se termine par un point.\n- Elle veut dire quelque chose.\n\nExemple : Le chat dort sur le lit.\n\n> Une phrase commence par une majuscule et finit par un point.",
+    "quiz": [
+     {
+      "question": "Quelle suite de mots est une phrase ?",
+      "bonne": "Le chien court dans le jardin.",
+      "mauvaises": [
+       "chien le jardin court",
+       "le chien court dans le jardin"
+      ]
+     },
+     {
+      "question": "Par quoi commence une phrase ?",
+      "bonne": "une majuscule",
+      "mauvaises": [
+       "un point",
+       "une virgule"
+      ]
+     },
+     {
+      "question": "Quel signe termine la phrase « Papa lit un livre » ?",
+      "bonne": ".",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le masculin et le féminin",
+    "texte": "Devant un nom, on met un petit mot : un, une, le, la.\n\n## Le masculin\nOn dit un ou le : un chat, le garçon.\n\n## Le féminin\nOn dit une ou la : une chatte, la fille.\n\n> Avec « un » ou « le », le nom est masculin. Avec « une » ou « la », il est féminin.",
+    "quiz": [
+     {
+      "question": "Quel petit mot va devant « table » ?",
+      "bonne": "une",
+      "mauvaises": [
+       "un",
+       "le"
+      ]
+     },
+     {
+      "question": "« un vélo » : ce nom est…",
+      "bonne": "masculin",
+      "mauvaises": [
+       "féminin"
+      ]
+     },
+     {
+      "question": "Écris le petit mot qui va devant « pomme » : … pomme (une ou un)",
+      "bonne": "une",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Comprendre une histoire",
+    "texte": "Quand on lit une histoire, on cherche à comprendre : qui ? où ? quoi ?\n\n## Lis ce texte\nLéo va au parc avec son chien Max. Max court après un ballon rouge. Léo rit.\n\n## Les questions\n- Qui ? Léo et son chien Max.\n- Où ? Au parc.\n- Que se passe-t-il ? Max court après un ballon.\n\n> Pour comprendre un texte, je me demande : qui ? où ? quoi ?",
+    "quiz": [
+     {
+      "question": "Comment s'appelle le chien ?",
+      "bonne": "Max",
+      "mauvaises": [
+       "Léo",
+       "Tom"
+      ]
+     },
+     {
+      "question": "Où vont Léo et Max ?",
+      "bonne": "au parc",
+      "mauvaises": [
+       "à l'école",
+       "à la plage"
+      ]
+     },
+     {
+      "question": "De quelle couleur est le ballon ?",
+      "bonne": "rouge",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CP",
+  "module": "MATHÉMATIQUES",
+  "ordre": 1,
+  "lecons": [
+   {
+    "titre": "Les nombres jusqu'à 10",
+    "texte": "Les nombres servent à compter. On compte : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.\n\n## Compter une collection\nOn touche chaque objet une seule fois en disant un nombre. Le dernier nombre dit combien il y a d'objets.\n\n## Écrire les nombres\n5 s'écrit aussi cinq. 10 s'écrit dix.\n\n> Le dernier nombre que je dis donne la quantité.",
+    "quiz": [
+     {
+      "question": "Quel nombre vient après 6 ?",
+      "bonne": "7",
+      "mauvaises": [
+       "5",
+       "8",
+       "9"
+      ]
+     },
+     {
+      "question": "Combien de doigts as-tu sur une main ?",
+      "bonne": "5",
+      "mauvaises": [
+       "4",
+       "10",
+       "6"
+      ]
+     },
+     {
+      "question": "Écris en chiffres : huit",
+      "bonne": "8",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les nombres jusqu'à 100",
+    "texte": "Un nombre à deux chiffres a des dizaines et des unités.\n\n## Les dizaines et les unités\nDans 34, il y a 3 dizaines et 4 unités. 3 dizaines = 30. Donc 34 = 30 + 4.\n\n## Une dizaine\nUne dizaine, c'est un paquet de 10.\n\n> Dans un nombre à deux chiffres, le premier chiffre donne les dizaines.",
+    "quiz": [
+     {
+      "question": "Dans 52, combien y a-t-il de dizaines ?",
+      "bonne": "5",
+      "mauvaises": [
+       "2",
+       "52",
+       "7"
+      ]
+     },
+     {
+      "question": "Quel nombre a 4 dizaines et 6 unités ?",
+      "bonne": "46",
+      "mauvaises": [
+       "64",
+       "10",
+       "40"
+      ]
+     },
+     {
+      "question": "Écris le nombre qui vient juste après 59",
+      "bonne": "60",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "L'addition",
+    "texte": "Additionner, c'est ajouter. Le signe de l'addition est +.\n\n## Exemple\nJ'ai 3 billes. On m'en donne 2. J'ai maintenant 3 + 2 = 5 billes.\n\n## Une astuce\nOn peut commencer par le plus grand nombre : 2 + 7, c'est comme 7 + 2 = 9.\n\n> Le signe + veut dire « ajouter ».",
+    "quiz": [
+     {
+      "question": "4 + 3 =",
+      "bonne": "7",
+      "mauvaises": [
+       "6",
+       "8",
+       "1"
+      ]
+     },
+     {
+      "question": "5 + 5 =",
+      "bonne": "10",
+      "mauvaises": [
+       "9",
+       "11",
+       "0"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 6 + 2 =",
+      "bonne": "8",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "La soustraction",
+    "texte": "Soustraire, c'est enlever. Le signe de la soustraction est −.\n\n## Exemple\nJ'ai 8 bonbons. J'en mange 3. Il m'en reste 8 − 3 = 5.\n\n## Pour vérifier\n5 + 3 = 8 : c'est juste.\n\n> Le signe − veut dire « enlever ».",
+    "quiz": [
+     {
+      "question": "9 − 4 =",
+      "bonne": "5",
+      "mauvaises": [
+       "13",
+       "4",
+       "6"
+      ]
+     },
+     {
+      "question": "10 − 2 =",
+      "bonne": "8",
+      "mauvaises": [
+       "12",
+       "7",
+       "9"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 7 − 5 =",
+      "bonne": "2",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Comparer des nombres",
+    "texte": "Comparer deux nombres, c'est dire lequel est le plus grand.\n\n## Les signes\n- < veut dire « plus petit que » : 3 < 7\n- > veut dire « plus grand que » : 9 > 4\n- = veut dire « égal à » : 5 = 5\n\n## Une astuce\nLa pointe du signe montre toujours le plus petit nombre.\n\n> La pointe du signe < ou > montre le plus petit nombre.",
+    "quiz": [
+     {
+      "question": "Quel signe va entre 12 et 21 : 12 … 21 ?",
+      "bonne": "<",
+      "mauvaises": [
+       ">",
+       "="
+      ]
+     },
+     {
+      "question": "Quel nombre est le plus grand ?",
+      "bonne": "45",
+      "mauvaises": [
+       "38",
+       "29",
+       "40"
+      ]
+     },
+     {
+      "question": "Écris le signe qui va entre 8 et 3 : 8 … 3",
+      "bonne": ">",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les formes géométriques",
+    "texte": "Autour de nous, il y a des formes.\n\n## Les formes à connaître\n- Le carré : 4 côtés de la même longueur.\n- Le rectangle : 4 côtés, 2 longs et 2 courts.\n- Le triangle : 3 côtés.\n- Le rond (le cercle) : pas de côté.\n\n> Un triangle a 3 côtés, un carré en a 4.",
+    "quiz": [
+     {
+      "question": "Combien de côtés a un triangle ?",
+      "bonne": "3",
+      "mauvaises": [
+       "4",
+       "2",
+       "5"
+      ]
+     },
+     {
+      "question": "Quelle forme n'a pas de côté ?",
+      "bonne": "le cercle",
+      "mauvaises": [
+       "le carré",
+       "le triangle",
+       "le rectangle"
+      ]
+     },
+     {
+      "question": "Combien de côtés a un carré ? (écris le nombre)",
+      "bonne": "4",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CP",
+  "module": "ANGLAIS",
+  "ordre": 2,
+  "lecons": [
+   {
+    "titre": "Hello ! Se présenter",
+    "texte": "En anglais, pour dire bonjour, on dit Hello ou Hi.\n\n## Se présenter\n- Hello! My name is Léo. = Bonjour ! Je m'appelle Léo.\n- What's your name? = Comment t'appelles-tu ?\n- Goodbye! = Au revoir !\n\n> Hello = bonjour, Goodbye = au revoir.",
+    "quiz": [
+     {
+      "question": "Comment dit-on « bonjour » en anglais ?",
+      "bonne": "Hello",
+      "mauvaises": [
+       "Goodbye",
+       "Yes",
+       "Thank you"
+      ]
+     },
+     {
+      "question": "« Goodbye » veut dire…",
+      "bonne": "au revoir",
+      "mauvaises": [
+       "bonjour",
+       "merci"
+      ]
+     },
+     {
+      "question": "Complète : My … is Léo.",
+      "bonne": "name",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les couleurs",
+    "texte": "Voici les couleurs en anglais.\n\n- red = rouge\n- blue = bleu\n- green = vert\n- yellow = jaune\n- black = noir\n- white = blanc\n\n> red, blue, green, yellow : rouge, bleu, vert, jaune.",
+    "quiz": [
+     {
+      "question": "« blue » veut dire…",
+      "bonne": "bleu",
+      "mauvaises": [
+       "rouge",
+       "vert",
+       "jaune"
+      ]
+     },
+     {
+      "question": "Comment dit-on « vert » en anglais ?",
+      "bonne": "green",
+      "mauvaises": [
+       "red",
+       "yellow",
+       "black"
+      ]
+     },
+     {
+      "question": "Écris « rouge » en anglais",
+      "bonne": "red",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Compter jusqu'à 10",
+    "texte": "Les nombres en anglais :\n\none (1), two (2), three (3), four (4), five (5), six (6), seven (7), eight (8), nine (9), ten (10).\n\n> one, two, three : 1, 2, 3.",
+    "quiz": [
+     {
+      "question": "« three » veut dire…",
+      "bonne": "3",
+      "mauvaises": [
+       "2",
+       "4",
+       "8"
+      ]
+     },
+     {
+      "question": "Comment dit-on 5 en anglais ?",
+      "bonne": "five",
+      "mauvaises": [
+       "four",
+       "nine",
+       "six"
+      ]
+     },
+     {
+      "question": "Écris 10 en anglais",
+      "bonne": "ten",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CP",
+  "module": "QUESTIONNER LE MONDE",
+  "ordre": 3,
+  "lecons": [
+   {
+    "titre": "Le corps humain",
+    "texte": "Notre corps a plusieurs parties : la tête, le cou, le tronc, les bras et les jambes.\n\n## Les cinq sens\n- La vue : avec les yeux.\n- L'ouïe : avec les oreilles.\n- L'odorat : avec le nez.\n- Le goût : avec la langue.\n- Le toucher : avec la peau.\n\n> Nous avons cinq sens.",
+    "quiz": [
+     {
+      "question": "Avec quoi entend-on ?",
+      "bonne": "les oreilles",
+      "mauvaises": [
+       "les yeux",
+       "le nez",
+       "la langue"
+      ]
+     },
+     {
+      "question": "Combien avons-nous de sens ?",
+      "bonne": "5",
+      "mauvaises": [
+       "3",
+       "4",
+       "6"
+      ]
+     },
+     {
+      "question": "Avec quoi sent-on les odeurs ?",
+      "bonne": "le nez",
+      "mauvaises": [
+       "les yeux",
+       "la bouche"
+      ]
+     }
+    ]
+   },
+   {
+    "titre": "Les jours de la semaine",
+    "texte": "Une semaine a 7 jours :\n\nlundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.\n\n## Hier, aujourd'hui, demain\nSi aujourd'hui c'est mardi, hier c'était lundi et demain ce sera mercredi.\n\n> Une semaine a 7 jours.",
+    "quiz": [
+     {
+      "question": "Quel jour vient après mercredi ?",
+      "bonne": "jeudi",
+      "mauvaises": [
+       "mardi",
+       "vendredi",
+       "lundi"
+      ]
+     },
+     {
+      "question": "Combien de jours a une semaine ?",
+      "bonne": "7",
+      "mauvaises": [
+       "5",
+       "6",
+       "10"
+      ]
+     },
+     {
+      "question": "Quel est le premier jour de la semaine ?",
+      "bonne": "lundi",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les saisons",
+    "texte": "Une année a quatre saisons : le printemps, l'été, l'automne et l'hiver.\n\n## Ce qui change\n- En été, il fait chaud.\n- En automne, les feuilles tombent.\n- En hiver, il fait froid.\n- Au printemps, les fleurs poussent.\n\n> Il y a 4 saisons dans une année.",
+    "quiz": [
+     {
+      "question": "En quelle saison les feuilles tombent-elles ?",
+      "bonne": "l'automne",
+      "mauvaises": [
+       "l'été",
+       "le printemps"
+      ]
+     },
+     {
+      "question": "Combien y a-t-il de saisons ?",
+      "bonne": "4",
+      "mauvaises": [
+       "2",
+       "3",
+       "12"
+      ]
+     },
+     {
+      "question": "Quelle est la saison la plus froide ?",
+      "bonne": "l'hiver",
+      "mauvaises": [
+       "l'été",
+       "le printemps"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CE1",
+  "module": "FRANÇAIS",
+  "ordre": 0,
+  "lecons": [
+   {
+    "titre": "Le nom et le déterminant",
+    "texte": "Le nom désigne une personne, un animal ou une chose : Lucie, un chat, une table.\n\n## Le déterminant\nC'est le petit mot devant le nom : un, une, des, le, la, les, mon, ma, mes…\n\n## Exemple\nDans « le vélo », le est le déterminant et vélo est le nom.\n\n> Le déterminant se place devant le nom.",
+    "quiz": [
+     {
+      "question": "Dans « une fleur », quel est le nom ?",
+      "bonne": "fleur",
+      "mauvaises": [
+       "une"
+      ]
+     },
+     {
+      "question": "Quel mot est un déterminant ?",
+      "bonne": "les",
+      "mauvaises": [
+       "chat",
+       "rouge",
+       "courir"
+      ]
+     },
+     {
+      "question": "Écris le déterminant dans « mon cartable »",
+      "bonne": "mon",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le verbe",
+    "texte": "Le verbe dit ce que l'on fait ou ce qui se passe.\n\n## Exemples\nLe chat dort. Nous chantons. Il pleut.\n\n## Pour le trouver\nLe verbe change quand on change le temps : aujourd'hui il mange, hier il mangeait, demain il mangera.\n\n> Le verbe change avec le temps : hier, aujourd'hui, demain.",
+    "quiz": [
+     {
+      "question": "Dans « Tom joue au ballon », quel est le verbe ?",
+      "bonne": "joue",
+      "mauvaises": [
+       "Tom",
+       "ballon"
+      ]
+     },
+     {
+      "question": "Quel mot est un verbe ?",
+      "bonne": "sauter",
+      "mauvaises": [
+       "maison",
+       "bleu",
+       "vite"
+      ]
+     },
+     {
+      "question": "Écris le verbe de la phrase : Les oiseaux chantent.",
+      "bonne": "chantent",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le singulier et le pluriel",
+    "texte": "Un nom est au singulier quand il y en a un seul, au pluriel quand il y en a plusieurs.\n\n## Le pluriel\nOn ajoute souvent un s : un chat, des chats.\nLe déterminant change aussi : le → les, un → des.\n\n> Au pluriel, on ajoute souvent un -s au nom.",
+    "quiz": [
+     {
+      "question": "Quel groupe est au pluriel ?",
+      "bonne": "des livres",
+      "mauvaises": [
+       "un livre",
+       "le livre"
+      ]
+     },
+     {
+      "question": "Le pluriel de « une maison » est…",
+      "bonne": "des maisons",
+      "mauvaises": [
+       "des maison",
+       "les maison"
+      ]
+     },
+     {
+      "question": "Écris au pluriel : un crayon → des …",
+      "bonne": "crayons",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le présent des verbes en -er",
+    "texte": "Le présent dit ce qui se passe maintenant.\n\n## Les terminaisons des verbes en -er\nAvec le verbe jouer :\n- je joue, tu joues, il joue\n- nous jouons, vous jouez, ils jouent\n\n> Avec « tu », le verbe se termine par -s. Avec « nous », par -ons.",
+    "quiz": [
+     {
+      "question": "Tu (chanter) → tu …",
+      "bonne": "chantes",
+      "mauvaises": [
+       "chante",
+       "chantez",
+       "chantons"
+      ]
+     },
+     {
+      "question": "Nous (danser) → nous …",
+      "bonne": "dansons",
+      "mauvaises": [
+       "dansez",
+       "danse",
+       "dansent"
+      ]
+     },
+     {
+      "question": "Écris : ils (parler) → ils …",
+      "bonne": "parlent",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les sons [s] et [z]",
+    "texte": "La lettre s ne fait pas toujours le même son.\n\n## Le son [z]\nEntre deux voyelles, s fait [z] : une rose, une maison.\n\n## Le son [s]\nPour faire [s] entre deux voyelles, on écrit ss : une tasse, un poisson.\n\n> Entre deux voyelles : s fait [z], ss fait [s].",
+    "quiz": [
+     {
+      "question": "Dans « poison », le s fait…",
+      "bonne": "[z]",
+      "mauvaises": [
+       "[s]"
+      ]
+     },
+     {
+      "question": "Comment écrit-on le mot qui veut dire un animal qui nage ?",
+      "bonne": "poisson",
+      "mauvaises": [
+       "poison",
+       "poisonn"
+      ]
+     },
+     {
+      "question": "Complète : une ta…e (pour boire)",
+      "bonne": "ss",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Comprendre un texte",
+    "texte": "Pour bien comprendre, je lis le texte en entier, puis je relis pour répondre.\n\n## Lis ce texte\nCe matin, Inaya a oublié son goûter. À la récréation, son ami Samir partage sa pomme avec elle. Inaya le remercie.\n\n## Les questions\n- Qu'a oublié Inaya ? Son goûter.\n- Qui l'aide ? Samir.\n\n> Pour répondre, je retrouve la phrase du texte qui contient la réponse.",
+    "quiz": [
+     {
+      "question": "Qu'a oublié Inaya ?",
+      "bonne": "son goûter",
+      "mauvaises": [
+       "son cartable",
+       "son manteau"
+      ]
+     },
+     {
+      "question": "Que partage Samir ?",
+      "bonne": "sa pomme",
+      "mauvaises": [
+       "son gâteau",
+       "son ballon"
+      ]
+     },
+     {
+      "question": "Comment s'appelle l'ami d'Inaya ?",
+      "bonne": "Samir",
+      "mauvaises": [
+       "Inaya",
+       "Léo"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CE1",
+  "module": "MATHÉMATIQUES",
+  "ordre": 1,
+  "lecons": [
+   {
+    "titre": "Les nombres jusqu'à 1 000",
+    "texte": "Un nombre à trois chiffres a des centaines, des dizaines et des unités.\n\n## Exemple : 482\n- 4 centaines = 400\n- 8 dizaines = 80\n- 2 unités = 2\nDonc 482 = 400 + 80 + 2.\n\n> Une centaine = 100 = 10 dizaines.",
+    "quiz": [
+     {
+      "question": "Dans 635, quel est le chiffre des centaines ?",
+      "bonne": "6",
+      "mauvaises": [
+       "3",
+       "5",
+       "635"
+      ]
+     },
+     {
+      "question": "Quel nombre fait 300 + 40 + 7 ?",
+      "bonne": "347",
+      "mauvaises": [
+       "374",
+       "734",
+       "3 407"
+      ]
+     },
+     {
+      "question": "Écris le nombre qui vient juste après 199",
+      "bonne": "200",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "L'addition posée",
+    "texte": "Pour additionner de grands nombres, on les pose en colonnes.\n\n## La méthode\n1. On aligne les unités sous les unités, les dizaines sous les dizaines.\n2. On commence par les unités.\n3. Si on dépasse 9, on écrit les unités et on retient la dizaine.\n\nExemple : 27 + 15. 7 + 5 = 12 : j'écris 2 et je retiens 1. 2 + 1 + 1 = 4. Résultat : 42.\n\n> On commence toujours par la colonne des unités.",
+    "quiz": [
+     {
+      "question": "36 + 23 =",
+      "bonne": "59",
+      "mauvaises": [
+       "49",
+       "58",
+       "69"
+      ]
+     },
+     {
+      "question": "48 + 15 =",
+      "bonne": "63",
+      "mauvaises": [
+       "53",
+       "513",
+       "62"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 125 + 34 =",
+      "bonne": "159",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "La soustraction posée",
+    "texte": "On pose aussi la soustraction en colonnes, en commençant par les unités.\n\n## Exemple : 58 − 23\n- Unités : 8 − 3 = 5\n- Dizaines : 5 − 2 = 3\nRésultat : 35.\n\n## Pour vérifier\n35 + 23 = 58.\n\n> Je vérifie une soustraction avec une addition.",
+    "quiz": [
+     {
+      "question": "67 − 25 =",
+      "bonne": "42",
+      "mauvaises": [
+       "32",
+       "92",
+       "43"
+      ]
+     },
+     {
+      "question": "90 − 40 =",
+      "bonne": "50",
+      "mauvaises": [
+       "130",
+       "40",
+       "5"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 86 − 14 =",
+      "bonne": "72",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les tables de multiplication de 2 et 5",
+    "texte": "Multiplier, c'est ajouter plusieurs fois le même nombre.\n\n## Exemple\n3 × 2 = 2 + 2 + 2 = 6.\n\n## Table de 2\n2, 4, 6, 8, 10, 12, 14, 16, 18, 20.\n\n## Table de 5\n5, 10, 15, 20, 25, 30, 35, 40, 45, 50.\n\n> 3 × 2, c'est 3 fois le nombre 2.",
+    "quiz": [
+     {
+      "question": "4 × 2 =",
+      "bonne": "8",
+      "mauvaises": [
+       "6",
+       "42",
+       "10"
+      ]
+     },
+     {
+      "question": "5 × 6 =",
+      "bonne": "30",
+      "mauvaises": [
+       "11",
+       "25",
+       "35"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 5 × 5 =",
+      "bonne": "25",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Mesurer des longueurs",
+    "texte": "Pour mesurer une longueur, on utilise une règle.\n\n## Les unités\n- Le centimètre (cm) : pour les petits objets.\n- Le mètre (m) : pour les grandes longueurs. 1 m = 100 cm.\n\n## Bien mesurer\nOn place le 0 de la règle au début de l'objet.\n\n> 1 mètre = 100 centimètres.",
+    "quiz": [
+     {
+      "question": "Combien de centimètres dans 1 mètre ?",
+      "bonne": "100",
+      "mauvaises": [
+       "10",
+       "1 000",
+       "50"
+      ]
+     },
+     {
+      "question": "Quelle unité pour mesurer une gomme ?",
+      "bonne": "le centimètre",
+      "mauvaises": [
+       "le mètre",
+       "le kilomètre"
+      ]
+     },
+     {
+      "question": "Où place-t-on la règle ? Sur le nombre…",
+      "bonne": "0",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Lire l'heure",
+    "texte": "Une horloge a deux aiguilles.\n\n## Les aiguilles\n- La petite aiguille montre les heures.\n- La grande aiguille montre les minutes.\n\n## Les heures pile\nQuand la grande aiguille est sur le 12, il est une heure pile : 3 h, 8 h…\n\n## La demie\nQuand la grande aiguille est sur le 6, c'est la demie : 3 h 30.\n\n> La petite aiguille montre l'heure, la grande les minutes.",
+    "quiz": [
+     {
+      "question": "Quelle aiguille montre les heures ?",
+      "bonne": "la petite",
+      "mauvaises": [
+       "la grande"
+      ]
+     },
+     {
+      "question": "La grande aiguille est sur le 6 : il est…",
+      "bonne": "et demie",
+      "mauvaises": [
+       "pile",
+       "et quart"
+      ]
+     },
+     {
+      "question": "Combien de minutes dans une heure ?",
+      "bonne": "60",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CE1",
+  "module": "ANGLAIS",
+  "ordre": 2,
+  "lecons": [
+   {
+    "titre": "La famille",
+    "texte": "Les membres de la famille en anglais :\n\n- mother (mum) = mère (maman)\n- father (dad) = père (papa)\n- sister = sœur\n- brother = frère\n- grandmother = grand-mère\n- grandfather = grand-père\n\n> This is my mum = C'est ma maman.",
+    "quiz": [
+     {
+      "question": "« brother » veut dire…",
+      "bonne": "frère",
+      "mauvaises": [
+       "sœur",
+       "père"
+      ]
+     },
+     {
+      "question": "Comment dit-on « sœur » en anglais ?",
+      "bonne": "sister",
+      "mauvaises": [
+       "brother",
+       "mother"
+      ]
+     },
+     {
+      "question": "Écris « papa » en anglais",
+      "bonne": "dad",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les animaux",
+    "texte": "Quelques animaux en anglais :\n\n- a cat = un chat\n- a dog = un chien\n- a bird = un oiseau\n- a fish = un poisson\n- a horse = un cheval\n\n## Dire ce qu'on a\nI have got a dog = J'ai un chien.\n\n> a cat, a dog : un chat, un chien.",
+    "quiz": [
+     {
+      "question": "« a bird » veut dire…",
+      "bonne": "un oiseau",
+      "mauvaises": [
+       "un poisson",
+       "un chien"
+      ]
+     },
+     {
+      "question": "Comment dit-on « un chat » ?",
+      "bonne": "a cat",
+      "mauvaises": [
+       "a dog",
+       "a fish"
+      ]
+     },
+     {
+      "question": "Écris « un chien » en anglais",
+      "bonne": "a dog",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Dire comment on va",
+    "texte": "Pour demander comment ça va : How are you?\n\n## Réponses\n- I'm fine, thank you. = Je vais bien, merci.\n- I'm happy. = Je suis content.\n- I'm tired. = Je suis fatigué.\n- I'm sad. = Je suis triste.\n\n> How are you? = Comment vas-tu ?",
+    "quiz": [
+     {
+      "question": "« How are you? » veut dire…",
+      "bonne": "Comment vas-tu ?",
+      "mauvaises": [
+       "Comment t'appelles-tu ?",
+       "Quel âge as-tu ?"
+      ]
+     },
+     {
+      "question": "« I'm tired » veut dire…",
+      "bonne": "Je suis fatigué",
+      "mauvaises": [
+       "Je suis content",
+       "Je suis triste"
+      ]
+     },
+     {
+      "question": "Complète : I'm fine, … you.",
+      "bonne": "thank",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CE1",
+  "module": "QUESTIONNER LE MONDE",
+  "ordre": 3,
+  "lecons": [
+   {
+    "titre": "Les besoins des plantes",
+    "texte": "Une plante est un être vivant. Elle naît, grandit et meurt.\n\n## Pour grandir, une plante a besoin de :\n- eau,\n- lumière,\n- air,\n- terre (avec des éléments nutritifs).\n\n> Sans eau ni lumière, une plante meurt.",
+    "quiz": [
+     {
+      "question": "De quoi une plante n'a-t-elle PAS besoin ?",
+      "bonne": "de chocolat",
+      "mauvaises": [
+       "d'eau",
+       "de lumière"
+      ]
+     },
+     {
+      "question": "Une plante est…",
+      "bonne": "un être vivant",
+      "mauvaises": [
+       "un objet",
+       "une machine"
+      ]
+     },
+     {
+      "question": "Que boit une plante ?",
+      "bonne": "de l'eau",
+      "mauvaises": [
+       "du lait",
+       "du sable"
+      ]
+     }
+    ]
+   },
+   {
+    "titre": "Les états de l'eau",
+    "texte": "L'eau peut être sous trois formes.\n\n## Les trois états\n- Solide : la glace.\n- Liquide : l'eau du robinet.\n- Gazeux : la vapeur d'eau.\n\n## Les changements\nLa glace fond quand il fait chaud. L'eau gèle à 0 degré.\n\n> L'eau gèle à 0 °C : elle devient de la glace.",
+    "quiz": [
+     {
+      "question": "La glace, c'est de l'eau…",
+      "bonne": "solide",
+      "mauvaises": [
+       "liquide",
+       "gazeuse"
+      ]
+     },
+     {
+      "question": "À quelle température l'eau gèle-t-elle ?",
+      "bonne": "0 °C",
+      "mauvaises": [
+       "10 °C",
+       "100 °C"
+      ]
+     },
+     {
+      "question": "Comment s'appelle l'eau sous forme de gaz ? La …",
+      "bonne": "vapeur",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les mois de l'année",
+    "texte": "Une année a 12 mois :\n\njanvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre.\n\n## Le calendrier\nUn mois a environ 30 jours. Une année a 365 jours.\n\n> Une année a 12 mois et 365 jours.",
+    "quiz": [
+     {
+      "question": "Quel mois vient après juin ?",
+      "bonne": "juillet",
+      "mauvaises": [
+       "mai",
+       "août"
+      ]
+     },
+     {
+      "question": "Combien de mois dans une année ?",
+      "bonne": "12",
+      "mauvaises": [
+       "10",
+       "7",
+       "52"
+      ]
+     },
+     {
+      "question": "Quel est le dernier mois de l'année ?",
+      "bonne": "décembre",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CE2",
+  "module": "FRANÇAIS",
+  "ordre": 0,
+  "lecons": [
+   {
+    "titre": "Le sujet du verbe",
+    "texte": "Le sujet dit qui fait l'action. On le trouve en posant la question « Qui est-ce qui… ? » devant le verbe.\n\n## Exemple\nLes enfants jouent. Qui est-ce qui joue ? Les enfants. → Les enfants est le sujet.\n\n## Le sujet peut être un pronom\nil, elle, nous, vous, ils, elles…\n\n> Pour trouver le sujet, je demande : « Qui est-ce qui… ? »",
+    "quiz": [
+     {
+      "question": "Dans « Le chien aboie », quel est le sujet ?",
+      "bonne": "Le chien",
+      "mauvaises": [
+       "aboie"
+      ]
+     },
+     {
+      "question": "Dans « Nous partons demain », quel est le sujet ?",
+      "bonne": "Nous",
+      "mauvaises": [
+       "partons",
+       "demain"
+      ]
+     },
+     {
+      "question": "Écris le sujet : Ma sœur lit un livre.",
+      "bonne": "Ma sœur",
+      "mauvaises": [
+       "lit",
+       "un livre"
+      ]
+     }
+    ]
+   },
+   {
+    "titre": "L'accord sujet-verbe",
+    "texte": "Le verbe s'accorde avec son sujet.\n\n## Exemples\n- Le chat mange. (un seul chat → verbe au singulier)\n- Les chats mangent. (plusieurs chats → -ent)\n\n## Attention\nLe -ent des verbes ne se prononce pas.\n\n> Sujet au pluriel (ils, elles) → verbe en -ent.",
+    "quiz": [
+     {
+      "question": "Les oiseaux (voler) → Les oiseaux …",
+      "bonne": "volent",
+      "mauvaises": [
+       "vole",
+       "voles"
+      ]
+     },
+     {
+      "question": "Ma tante (arriver) → Ma tante …",
+      "bonne": "arrive",
+      "mauvaises": [
+       "arrivent",
+       "arrives"
+      ]
+     },
+     {
+      "question": "Écris : Les filles (chanter) → Les filles …",
+      "bonne": "chantent",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "L'adjectif",
+    "texte": "L'adjectif donne une précision sur le nom : il dit comment il est.\n\n## Exemples\nun ballon rouge, une grande maison, des chats noirs.\n\n## L'accord\nL'adjectif s'accorde avec le nom : un chat noir, une chatte noire, des chats noirs.\n\n> L'adjectif s'accorde en genre et en nombre avec le nom.",
+    "quiz": [
+     {
+      "question": "Dans « une petite souris », quel est l'adjectif ?",
+      "bonne": "petite",
+      "mauvaises": [
+       "une",
+       "souris"
+      ]
+     },
+     {
+      "question": "« une robe (bleu) » → une robe …",
+      "bonne": "bleue",
+      "mauvaises": [
+       "bleu",
+       "bleus"
+      ]
+     },
+     {
+      "question": "Écris : des pommes (vert) → des pommes …",
+      "bonne": "vertes",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le passé composé",
+    "texte": "Le passé composé raconte une action terminée.\n\n## Il se forme avec deux mots\navoir ou être au présent + le participe passé.\n- J'ai mangé. Tu as fini.\n- Je suis parti. Elle est tombée.\n\n## Le participe passé des verbes en -er\nIl se termine par -é : chanté, joué, mangé.\n\n> Passé composé = avoir ou être + participe passé.",
+    "quiz": [
+     {
+      "question": "« Hier, j'… joué au foot. »",
+      "bonne": "ai",
+      "mauvaises": [
+       "est",
+       "as"
+      ]
+     },
+     {
+      "question": "Quel verbe est au passé composé ?",
+      "bonne": "il a dansé",
+      "mauvaises": [
+       "il danse",
+       "il dansera"
+      ]
+     },
+     {
+      "question": "Écris le participe passé de « chanter »",
+      "bonne": "chanté",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les homophones a / à",
+    "texte": "a et à se prononcent pareil mais ne s'écrivent pas pareil.\n\n## a (sans accent)\nC'est le verbe avoir. On peut le remplacer par avait : Il a un chat → Il avait un chat.\n\n## à (avec accent)\nC'est un petit mot qui indique un lieu ou un moment : Je vais à l'école.\n\n> Si je peux dire « avait », j'écris « a » sans accent.",
+    "quiz": [
+     {
+      "question": "Léa … un vélo neuf.",
+      "bonne": "a",
+      "mauvaises": [
+       "à"
+      ]
+     },
+     {
+      "question": "Nous allons … la piscine.",
+      "bonne": "à",
+      "mauvaises": [
+       "a"
+      ]
+     },
+     {
+      "question": "Écris a ou à : Il … faim.",
+      "bonne": "a",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Lire un texte documentaire",
+    "texte": "Un texte documentaire donne des informations vraies.\n\n## Lis ce texte\nLe guépard est l'animal terrestre le plus rapide. Il vit en Afrique. Il chasse surtout des gazelles et peut courir à plus de 100 km/h, mais seulement sur de courtes distances.\n\n## Comment le lire\nJe repère le sujet du texte et les informations importantes.\n\n> Un documentaire informe ; une histoire raconte.",
+    "quiz": [
+     {
+      "question": "Où vit le guépard ?",
+      "bonne": "en Afrique",
+      "mauvaises": [
+       "en Asie",
+       "en Europe"
+      ]
+     },
+     {
+      "question": "Que chasse surtout le guépard ?",
+      "bonne": "des gazelles",
+      "mauvaises": [
+       "des poissons",
+       "des oiseaux"
+      ]
+     },
+     {
+      "question": "Quel animal terrestre est le plus rapide ?",
+      "bonne": "le guépard",
+      "mauvaises": [
+       "le lion",
+       "le cheval"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CE2",
+  "module": "MATHÉMATIQUES",
+  "ordre": 1,
+  "lecons": [
+   {
+    "titre": "Les nombres jusqu'à 10 000",
+    "texte": "Un nombre à quatre chiffres a des milliers, des centaines, des dizaines et des unités.\n\n## Exemple : 3 527\n3 milliers, 5 centaines, 2 dizaines, 7 unités.\n3 527 = 3 000 + 500 + 20 + 7.\n\n## L'écriture\nOn laisse un espace entre les milliers et les centaines : 3 527.\n\n> 1 millier = 1 000 = 10 centaines.",
+    "quiz": [
+     {
+      "question": "Dans 4 816, quel est le chiffre des milliers ?",
+      "bonne": "4",
+      "mauvaises": [
+       "8",
+       "1",
+       "6"
+      ]
+     },
+     {
+      "question": "Quel nombre fait 2 000 + 300 + 5 ?",
+      "bonne": "2 305",
+      "mauvaises": [
+       "2 350",
+       "235",
+       "2 035"
+      ]
+     },
+     {
+      "question": "Écris le nombre qui vient juste après 4 999",
+      "bonne": "5 000",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les tables de multiplication",
+    "texte": "Connaître ses tables permet de calculer vite.\n\n## Quelques astuces\n- × 1 : le nombre ne change pas.\n- × 10 : on ajoute un 0 → 7 × 10 = 70.\n- L'ordre ne compte pas : 3 × 8 = 8 × 3 = 24.\n- La table de 4, c'est le double de la table de 2.\n\n> 6 × 7 = 42 ; 7 × 8 = 56 ; 9 × 9 = 81.",
+    "quiz": [
+     {
+      "question": "7 × 6 =",
+      "bonne": "42",
+      "mauvaises": [
+       "36",
+       "48",
+       "13"
+      ]
+     },
+     {
+      "question": "8 × 9 =",
+      "bonne": "72",
+      "mauvaises": [
+       "64",
+       "81",
+       "17"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 9 × 10 =",
+      "bonne": "90",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "La multiplication posée",
+    "texte": "Pour multiplier un grand nombre par un chiffre, on pose l'opération.\n\n## Exemple : 34 × 3\n- 4 × 3 = 12 : j'écris 2, je retiens 1.\n- 3 × 3 = 9, plus la retenue 1 = 10 : j'écris 10.\nRésultat : 102.\n\n> On commence par les unités et on n'oublie pas la retenue.",
+    "quiz": [
+     {
+      "question": "23 × 3 =",
+      "bonne": "69",
+      "mauvaises": [
+       "66",
+       "96",
+       "26"
+      ]
+     },
+     {
+      "question": "45 × 2 =",
+      "bonne": "90",
+      "mauvaises": [
+       "80",
+       "47",
+       "810"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 52 × 4 =",
+      "bonne": "208",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le partage et la division",
+    "texte": "Partager, c'est répartir en parts égales.\n\n## Exemple\n12 bonbons pour 3 enfants : chacun a 4 bonbons, car 3 × 4 = 12.\nOn écrit : 12 ÷ 3 = 4.\n\n## Le reste\n14 bonbons pour 3 enfants : chacun en a 4, il en reste 2.\n\n> Pour partager, je cherche dans les tables de multiplication.",
+    "quiz": [
+     {
+      "question": "20 ÷ 4 =",
+      "bonne": "5",
+      "mauvaises": [
+       "16",
+       "24",
+       "4"
+      ]
+     },
+     {
+      "question": "18 bonbons pour 2 enfants : chacun a…",
+      "bonne": "9",
+      "mauvaises": [
+       "8",
+       "16",
+       "20"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 30 ÷ 5 =",
+      "bonne": "6",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les angles droits",
+    "texte": "Un angle droit est un angle comme le coin d'une feuille.\n\n## Pour le vérifier\nOn utilise une équerre.\n\n## Les figures\n- Le carré a 4 angles droits et 4 côtés égaux.\n- Le rectangle a 4 angles droits.\n\n> Le carré et le rectangle ont 4 angles droits.",
+    "quiz": [
+     {
+      "question": "Combien d'angles droits a un rectangle ?",
+      "bonne": "4",
+      "mauvaises": [
+       "2",
+       "3",
+       "0"
+      ]
+     },
+     {
+      "question": "Avec quel outil vérifie-t-on un angle droit ?",
+      "bonne": "l'équerre",
+      "mauvaises": [
+       "la règle",
+       "le compas"
+      ]
+     },
+     {
+      "question": "Combien de côtés égaux a un carré ?",
+      "bonne": "4",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "La monnaie",
+    "texte": "En France et dans de nombreux pays d'Europe, on utilise l'euro (€).\n\n## Euros et centimes\n1 euro = 100 centimes.\n\n## Calculer\nUn livre coûte 7 €. Je paie avec un billet de 10 €. On me rend 10 − 7 = 3 €.\n\n> 1 € = 100 centimes.",
+    "quiz": [
+     {
+      "question": "Combien de centimes dans 1 euro ?",
+      "bonne": "100",
+      "mauvaises": [
+       "10",
+       "1 000",
+       "50"
+      ]
+     },
+     {
+      "question": "Je paie 5 € avec un billet de 20 €. On me rend…",
+      "bonne": "15 €",
+      "mauvaises": [
+       "25 €",
+       "5 €",
+       "10 €"
+      ]
+     },
+     {
+      "question": "Un jouet coûte 8 €. J'ai 10 €. Combien me reste-t-il ? (écris le nombre)",
+      "bonne": "2",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CE2",
+  "module": "ANGLAIS",
+  "ordre": 2,
+  "lecons": [
+   {
+    "titre": "Les parties du corps",
+    "texte": "Les parties du corps en anglais :\n\n- head = tête\n- eyes = yeux\n- nose = nez\n- mouth = bouche\n- arms = bras\n- legs = jambes\n- hands = mains\n\n> Touch your nose! = Touche ton nez !",
+    "quiz": [
+     {
+      "question": "« head » veut dire…",
+      "bonne": "tête",
+      "mauvaises": [
+       "main",
+       "jambe"
+      ]
+     },
+     {
+      "question": "Comment dit-on « bouche » ?",
+      "bonne": "mouth",
+      "mauvaises": [
+       "nose",
+       "eyes"
+      ]
+     },
+     {
+      "question": "Écris « nez » en anglais",
+      "bonne": "nose",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Ce que j'aime",
+    "texte": "Pour dire ce qu'on aime :\n\n- I like pizza. = J'aime la pizza.\n- I don't like carrots. = Je n'aime pas les carottes.\n- Do you like football? = Aimes-tu le football ?\n- Yes, I do. / No, I don't.\n\n> I like = j'aime ; I don't like = je n'aime pas.",
+    "quiz": [
+     {
+      "question": "« I don't like milk » veut dire…",
+      "bonne": "Je n'aime pas le lait",
+      "mauvaises": [
+       "J'aime le lait",
+       "Je bois du lait"
+      ]
+     },
+     {
+      "question": "Comment dit-on « J'aime les chats » ?",
+      "bonne": "I like cats",
+      "mauvaises": [
+       "I don't like cats",
+       "I have cats"
+      ]
+     },
+     {
+      "question": "Complète : Do you … apples?",
+      "bonne": "like",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "L'heure en anglais",
+    "texte": "Pour demander l'heure : What time is it?\n\n## Répondre\n- It's three o'clock. = Il est trois heures.\n- It's half past three. = Il est trois heures et demie.\n\n> o'clock = heure pile.",
+    "quiz": [
+     {
+      "question": "« What time is it? » veut dire…",
+      "bonne": "Quelle heure est-il ?",
+      "mauvaises": [
+       "Quel jour sommes-nous ?",
+       "Quel âge as-tu ?"
+      ]
+     },
+     {
+      "question": "« It's five o'clock » : il est…",
+      "bonne": "5 h",
+      "mauvaises": [
+       "5 h 30",
+       "15 h 30"
+      ]
+     },
+     {
+      "question": "Complète : It's half … two.",
+      "bonne": "past",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CE2",
+  "module": "QUESTIONNER LE MONDE",
+  "ordre": 3,
+  "lecons": [
+   {
+    "titre": "Les chaînes alimentaires",
+    "texte": "Chaque être vivant mange pour vivre.\n\n## Une chaîne alimentaire\nherbe → lapin → renard\nLe lapin mange l'herbe. Le renard mange le lapin.\n\n## Les régimes\n- Herbivore : mange des plantes.\n- Carnivore : mange de la viande.\n- Omnivore : mange de tout.\n\n> La flèche veut dire « est mangé par ».",
+    "quiz": [
+     {
+      "question": "Un animal qui mange des plantes est…",
+      "bonne": "herbivore",
+      "mauvaises": [
+       "carnivore",
+       "omnivore"
+      ]
+     },
+     {
+      "question": "Dans « herbe → lapin → renard », qui mange le lapin ?",
+      "bonne": "le renard",
+      "mauvaises": [
+       "l'herbe",
+       "personne"
+      ]
+     },
+     {
+      "question": "Un animal qui mange de tout est…",
+      "bonne": "omnivore",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Se repérer sur une carte",
+    "texte": "Une carte représente un lieu vu d'en haut.\n\n## Les points cardinaux\nNord (en haut), Sud (en bas), Est (à droite), Ouest (à gauche).\n\n## La légende\nElle explique les symboles et les couleurs de la carte.\n\n> Sur une carte, le Nord est en haut.",
+    "quiz": [
+     {
+      "question": "Sur une carte, où est le Nord ?",
+      "bonne": "en haut",
+      "mauvaises": [
+       "en bas",
+       "à droite"
+      ]
+     },
+     {
+      "question": "Qu'est-ce qui explique les symboles d'une carte ?",
+      "bonne": "la légende",
+      "mauvaises": [
+       "le titre",
+       "l'échelle"
+      ]
+     },
+     {
+      "question": "Quel point cardinal est à droite sur une carte ?",
+      "bonne": "l'Est",
+      "mauvaises": [
+       "l'Ouest",
+       "le Sud"
+      ]
+     }
+    ]
+   },
+   {
+    "titre": "L'électricité et la sécurité",
+    "texte": "L'électricité fait fonctionner beaucoup d'objets : lampe, télévision, ordinateur.\n\n## Un circuit simple\nUne pile, des fils et une ampoule : si le circuit est fermé, l'ampoule s'allume.\n\n## Les dangers\nNe jamais toucher une prise avec les doigts ou un objet. Ne jamais mélanger l'eau et l'électricité.\n\n> Le courant de la prise est dangereux.",
+    "quiz": [
+     {
+      "question": "Quand l'ampoule s'allume-t-elle ?",
+      "bonne": "quand le circuit est fermé",
+      "mauvaises": [
+       "quand le circuit est ouvert",
+       "jamais"
+      ]
+     },
+     {
+      "question": "Peut-on toucher une prise avec un objet ?",
+      "bonne": "non",
+      "mauvaises": [
+       "oui"
+      ]
+     },
+     {
+      "question": "Qu'est-ce qui donne l'électricité dans un circuit simple ? La …",
+      "bonne": "pile",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CM1",
+  "module": "FRANÇAIS",
+  "ordre": 0,
+  "lecons": [
+   {
+    "titre": "Les compléments circonstanciels",
+    "texte": "Les compléments circonstanciels précisent les circonstances de l'action.\n\n## Ils répondent aux questions\n- Où ? (lieu) : dans le jardin.\n- Quand ? (temps) : ce matin.\n- Comment ? (manière) : doucement.\n\n## Ils peuvent souvent être déplacés ou supprimés\nCe matin, Tom joue dans le jardin. → Tom joue.\n\n> Où ? Quand ? Comment ? : je trouve les compléments circonstanciels.",
+    "quiz": [
+     {
+      "question": "Dans « Le soir, je lis », « le soir » indique…",
+      "bonne": "le temps",
+      "mauvaises": [
+       "le lieu",
+       "la manière"
+      ]
+     },
+     {
+      "question": "Dans « Il marche lentement », « lentement » indique…",
+      "bonne": "la manière",
+      "mauvaises": [
+       "le lieu",
+       "le temps"
+      ]
+     },
+     {
+      "question": "Écris le complément de lieu : Les élèves jouent dans la cour.",
+      "bonne": "dans la cour",
+      "mauvaises": [
+       "Les élèves",
+       "jouent"
+      ]
+     }
+    ]
+   },
+   {
+    "titre": "L'imparfait",
+    "texte": "L'imparfait sert à décrire dans le passé ou à dire ce qui se répétait.\n\n## Les terminaisons (pour tous les verbes)\nje -ais, tu -ais, il -ait, nous -ions, vous -iez, ils -aient.\n\n## Exemples\nQuand j'étais petit, je jouais au parc. Nous chantions souvent.\n\n> Imparfait : -ais, -ais, -ait, -ions, -iez, -aient.",
+    "quiz": [
+     {
+      "question": "Nous (parler) → nous …",
+      "bonne": "parlions",
+      "mauvaises": [
+       "parlons",
+       "parlerons"
+      ]
+     },
+     {
+      "question": "Ils (finir) → ils …",
+      "bonne": "finissaient",
+      "mauvaises": [
+       "finissent",
+       "finiront"
+      ]
+     },
+     {
+      "question": "Écris : tu (jouer) → tu …",
+      "bonne": "jouais",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le futur simple",
+    "texte": "Le futur simple dit ce qui se passera.\n\n## Les terminaisons\nje -rai, tu -ras, il -ra, nous -rons, vous -rez, ils -ront.\n\n## Exemples\nDemain, je partirai. Nous mangerons à midi.\nVerbes irréguliers : être → je serai ; avoir → j'aurai ; aller → j'irai.\n\n> Au futur, on entend toujours le son [r].",
+    "quiz": [
+     {
+      "question": "Demain, nous (aller) → nous …",
+      "bonne": "irons",
+      "mauvaises": [
+       "allons",
+       "allions"
+      ]
+     },
+     {
+      "question": "Tu (être) → tu …",
+      "bonne": "seras",
+      "mauvaises": [
+       "es",
+       "étais"
+      ]
+     },
+     {
+      "question": "Écris : ils (chanter) → ils …",
+      "bonne": "chanteront",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les homophones et / est, son / sont",
+    "texte": "Certains mots se prononcent pareil.\n\n## et / est\n- est = verbe être (on peut dire était) : Il est grand.\n- et = pour ajouter (on peut dire et puis) : un chat et un chien.\n\n## son / sont\n- sont = verbe être (on peut dire étaient) : Ils sont là.\n- son = déterminant (on peut dire mon) : son vélo.\n\n> Si je peux dire « était », j'écris « est ».",
+    "quiz": [
+     {
+      "question": "Le ciel … bleu.",
+      "bonne": "est",
+      "mauvaises": [
+       "et"
+      ]
+     },
+     {
+      "question": "Mes amis … partis.",
+      "bonne": "sont",
+      "mauvaises": [
+       "son"
+      ]
+     },
+     {
+      "question": "Écris son ou sont : Il range … cartable.",
+      "bonne": "son",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les familles de mots",
+    "texte": "Une famille de mots, ce sont des mots construits à partir du même radical.\n\n## Exemple\nterre → terrain, terrasse, enterrer, souterrain.\n\n## Les préfixes et suffixes\n- Préfixe (avant) : re-faire, dé-faire.\n- Suffixe (après) : jardin-ier, gentil-lesse.\n\n> Les mots d'une même famille partagent un radical.",
+    "quiz": [
+     {
+      "question": "Quel mot est de la famille de « dent » ?",
+      "bonne": "dentiste",
+      "mauvaises": [
+       "danse",
+       "dindon"
+      ]
+     },
+     {
+      "question": "Dans « refaire », « re- » est…",
+      "bonne": "un préfixe",
+      "mauvaises": [
+       "un suffixe",
+       "un radical"
+      ]
+     },
+     {
+      "question": "Écris le métier de la famille de « jardin »",
+      "bonne": "jardinier",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Comprendre les personnages",
+    "texte": "Dans un récit, on peut comprendre ce que pensent les personnages sans qu'on le dise.\n\n## Lis ce texte\nNour regarde par la fenêtre. Il pleut depuis le matin. Elle soupire et repose son ballon dans le placard.\n\n## Ce qu'on comprend\nNour voulait jouer dehors. Elle est déçue, car il pleut.\n\n> J'utilise les indices du texte pour comprendre ce que ressent un personnage.",
+    "quiz": [
+     {
+      "question": "Que voulait faire Nour ?",
+      "bonne": "jouer dehors",
+      "mauvaises": [
+       "dormir",
+       "lire"
+      ]
+     },
+     {
+      "question": "Comment se sent Nour ?",
+      "bonne": "déçue",
+      "mauvaises": [
+       "joyeuse",
+       "en colère"
+      ]
+     },
+     {
+      "question": "Quel temps fait-il ?",
+      "bonne": "il pleut",
+      "mauvaises": [
+       "il neige",
+       "il fait beau"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CM1",
+  "module": "MATHÉMATIQUES",
+  "ordre": 1,
+  "lecons": [
+   {
+    "titre": "Les grands nombres",
+    "texte": "On lit les grands nombres par tranches de trois chiffres.\n\n## Exemple : 2 450 318\n2 millions, 450 mille, 318 → deux millions quatre cent cinquante mille trois cent dix-huit.\n\n## Les classes\nunités, milliers, millions.\n\n> On sépare les nombres par groupes de trois chiffres.",
+    "quiz": [
+     {
+      "question": "Dans 3 506 000, quel chiffre est celui des millions ?",
+      "bonne": "3",
+      "mauvaises": [
+       "5",
+       "6",
+       "0"
+      ]
+     },
+     {
+      "question": "Comment écrit-on « vingt mille quinze » ?",
+      "bonne": "20 015",
+      "mauvaises": [
+       "20 150",
+       "2 015",
+       "200 015"
+      ]
+     },
+     {
+      "question": "Écris en chiffres : un million",
+      "bonne": "1 000 000",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les fractions",
+    "texte": "Une fraction représente une partie d'un tout partagé en parts égales.\n\n## Exemple\nUne pizza coupée en 4 parts égales. J'en mange 3 : j'ai mangé 3/4 de la pizza.\n- Le dénominateur (en bas) : en combien de parts on a coupé.\n- Le numérateur (en haut) : combien de parts on prend.\n\n> 1/2 = une moitié ; 1/4 = un quart.",
+    "quiz": [
+     {
+      "question": "Dans 3/5, le dénominateur est…",
+      "bonne": "5",
+      "mauvaises": [
+       "3",
+       "8"
+      ]
+     },
+     {
+      "question": "Une moitié s'écrit…",
+      "bonne": "1/2",
+      "mauvaises": [
+       "1/4",
+       "2/1"
+      ]
+     },
+     {
+      "question": "Une tarte coupée en 8, j'en mange 3 : quelle fraction ? (écris-la)",
+      "bonne": "3/8",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les nombres décimaux",
+    "texte": "Un nombre décimal a une partie entière et une partie décimale, séparées par une virgule.\n\n## Exemple : 12,5\n12 est la partie entière ; 5 est le chiffre des dixièmes.\n\n## Lien avec les fractions\n0,5 = 5/10 = 1/2. 0,25 = 25/100.\n\n> Le premier chiffre après la virgule est celui des dixièmes.",
+    "quiz": [
+     {
+      "question": "Dans 7,3, le chiffre des dixièmes est…",
+      "bonne": "3",
+      "mauvaises": [
+       "7",
+       "0"
+      ]
+     },
+     {
+      "question": "0,5 est égal à…",
+      "bonne": "1/2",
+      "mauvaises": [
+       "1/5",
+       "5"
+      ]
+     },
+     {
+      "question": "Écris en nombre décimal : 3/10",
+      "bonne": "0,3",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "La division posée",
+    "texte": "On pose la division pour partager de grands nombres.\n\n## Exemple : 87 ÷ 4\n- En 8 dizaines, combien de fois 4 ? 2 fois (8). Reste 0.\n- J'abaisse 7. En 7, combien de fois 4 ? 1 fois (4). Reste 3.\nQuotient : 21, reste : 3. Vérification : 4 × 21 + 3 = 87.\n\n> Le reste est toujours plus petit que le diviseur.",
+    "quiz": [
+     {
+      "question": "96 ÷ 3 =",
+      "bonne": "32",
+      "mauvaises": [
+       "33",
+       "31",
+       "23"
+      ]
+     },
+     {
+      "question": "Dans 25 ÷ 4, le reste est…",
+      "bonne": "1",
+      "mauvaises": [
+       "6",
+       "4",
+       "0"
+      ]
+     },
+     {
+      "question": "Écris le quotient : 84 ÷ 2 =",
+      "bonne": "42",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le périmètre",
+    "texte": "Le périmètre d'une figure est la longueur de son contour.\n\n## Calculer\n- Carré : 4 × côté. Carré de 5 cm → 20 cm.\n- Rectangle : 2 × (longueur + largeur). Rectangle de 6 cm sur 4 cm → 2 × 10 = 20 cm.\n\n> Le périmètre, c'est le tour de la figure.",
+    "quiz": [
+     {
+      "question": "Périmètre d'un carré de 3 cm de côté ?",
+      "bonne": "12 cm",
+      "mauvaises": [
+       "9 cm",
+       "6 cm",
+       "3 cm"
+      ]
+     },
+     {
+      "question": "Périmètre d'un rectangle de 5 cm sur 2 cm ?",
+      "bonne": "14 cm",
+      "mauvaises": [
+       "10 cm",
+       "7 cm",
+       "20 cm"
+      ]
+     },
+     {
+      "question": "Périmètre d'un carré de 10 cm de côté ? (écris le nombre)",
+      "bonne": "40",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Résoudre un problème",
+    "texte": "Pour résoudre un problème, je suis des étapes.\n\n## Les étapes\n1. Je lis l'énoncé deux fois.\n2. Je cherche la question.\n3. Je trouve les informations utiles.\n4. Je choisis l'opération et je calcule.\n5. Je fais une phrase réponse.\n\n## Exemple\nUn cahier coûte 3 €. Combien coûtent 6 cahiers ? 6 × 3 = 18. Six cahiers coûtent 18 €.\n\n> Je termine toujours par une phrase réponse.",
+    "quiz": [
+     {
+      "question": "Un paquet contient 12 gâteaux. Combien dans 3 paquets ?",
+      "bonne": "36",
+      "mauvaises": [
+       "15",
+       "9",
+       "24"
+      ]
+     },
+     {
+      "question": "J'ai 50 €. J'achète un jeu à 35 €. Il me reste…",
+      "bonne": "15 €",
+      "mauvaises": [
+       "85 €",
+       "25 €",
+       "35 €"
+      ]
+     },
+     {
+      "question": "24 élèves en équipes de 4 : combien d'équipes ? (écris le nombre)",
+      "bonne": "6",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CM1",
+  "module": "ANGLAIS",
+  "ordre": 2,
+  "lecons": [
+   {
+    "titre": "Ma journée",
+    "texte": "Pour raconter sa journée en anglais :\n\n- I wake up at seven. = Je me réveille à sept heures.\n- I have breakfast. = Je prends le petit-déjeuner.\n- I go to school. = Je vais à l'école.\n- I do my homework. = Je fais mes devoirs.\n- I go to bed. = Je vais me coucher.\n\n> I go to school = je vais à l'école.",
+    "quiz": [
+     {
+      "question": "« I have breakfast » veut dire…",
+      "bonne": "Je prends le petit-déjeuner",
+      "mauvaises": [
+       "Je vais au lit",
+       "Je fais mes devoirs"
+      ]
+     },
+     {
+      "question": "Comment dit-on « Je vais me coucher » ?",
+      "bonne": "I go to bed",
+      "mauvaises": [
+       "I wake up",
+       "I go to school"
+      ]
+     },
+     {
+      "question": "Complète : I do my …",
+      "bonne": "homework",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les vêtements",
+    "texte": "Quelques vêtements en anglais :\n\n- a T-shirt, a jumper (un pull), trousers (un pantalon), a skirt (une jupe), shoes (des chaussures), a coat (un manteau).\n\n## Dire ce qu'on porte\nI'm wearing a blue jumper. = Je porte un pull bleu.\n\n> L'adjectif se place avant le nom : a red coat.",
+    "quiz": [
+     {
+      "question": "« shoes » veut dire…",
+      "bonne": "des chaussures",
+      "mauvaises": [
+       "un pantalon",
+       "un manteau"
+      ]
+     },
+     {
+      "question": "Comment dit-on « un manteau rouge » ?",
+      "bonne": "a red coat",
+      "mauvaises": [
+       "a coat red",
+       "a coat rouge"
+      ]
+     },
+     {
+      "question": "Complète : I'm … a T-shirt.",
+      "bonne": "wearing",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Décrire quelqu'un",
+    "texte": "Pour décrire une personne :\n\n- He is tall. = Il est grand. / She is short. = Elle est petite.\n- He has got brown hair. = Il a les cheveux bruns.\n- She has got blue eyes. = Elle a les yeux bleus.\n\n> he = il ; she = elle.",
+    "quiz": [
+     {
+      "question": "« She is tall » veut dire…",
+      "bonne": "Elle est grande",
+      "mauvaises": [
+       "Il est grand",
+       "Elle est petite"
+      ]
+     },
+     {
+      "question": "Comment dit-on « Il a les yeux verts » ?",
+      "bonne": "He has got green eyes",
+      "mauvaises": [
+       "She has got green eyes",
+       "He is green"
+      ]
+     },
+     {
+      "question": "Complète : … has got long hair. (elle)",
+      "bonne": "She",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CM1",
+  "module": "SCIENCES ET TECHNOLOGIE",
+  "ordre": 3,
+  "lecons": [
+   {
+    "titre": "Le système solaire",
+    "texte": "Le Soleil est une étoile. Huit planètes tournent autour de lui.\n\n## Les planètes, de la plus proche à la plus lointaine\nMercure, Vénus, la Terre, Mars, Jupiter, Saturne, Uranus, Neptune.\n\n## La Terre\nElle fait le tour du Soleil en un an et tourne sur elle-même en un jour.\n\n> La Terre tourne sur elle-même en 24 heures : c'est le jour et la nuit.",
+    "quiz": [
+     {
+      "question": "Le Soleil est…",
+      "bonne": "une étoile",
+      "mauvaises": [
+       "une planète",
+       "un satellite"
+      ]
+     },
+     {
+      "question": "Combien de planètes tournent autour du Soleil ?",
+      "bonne": "8",
+      "mauvaises": [
+       "9",
+       "7",
+       "12"
+      ]
+     },
+     {
+      "question": "En combien de temps la Terre fait-elle le tour du Soleil ? (en mots : un …)",
+      "bonne": "an",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "La digestion",
+    "texte": "La digestion transforme les aliments pour que le corps les utilise.\n\n## Le trajet des aliments\nbouche → œsophage → estomac → intestin grêle → gros intestin.\n\n## Ce qui se passe\nLes aliments sont broyés et transformés. Les nutriments passent dans le sang dans l'intestin grêle.\n\n> Les nutriments passent dans le sang dans l'intestin grêle.",
+    "quiz": [
+     {
+      "question": "Où commence la digestion ?",
+      "bonne": "dans la bouche",
+      "mauvaises": [
+       "dans l'estomac",
+       "dans l'intestin"
+      ]
+     },
+     {
+      "question": "Après l'œsophage, les aliments vont dans…",
+      "bonne": "l'estomac",
+      "mauvaises": [
+       "la bouche",
+       "le gros intestin"
+      ]
+     },
+     {
+      "question": "Dans quel organe les nutriments passent-ils dans le sang ? L'intestin …",
+      "bonne": "grêle",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les mélanges et l'eau",
+    "texte": "On peut mélanger des matières avec de l'eau.\n\n## Deux cas\n- Le sel ou le sucre se dissolvent : on ne les voit plus. C'est un mélange homogène.\n- Le sable ne se dissout pas : on le voit toujours. C'est un mélange hétérogène.\n\n## Séparer\nOn peut séparer le sable de l'eau avec un filtre.\n\n> Un filtre retient ce qui ne se dissout pas.",
+    "quiz": [
+     {
+      "question": "Le sucre dans l'eau…",
+      "bonne": "se dissout",
+      "mauvaises": [
+       "ne se dissout pas",
+       "flotte toujours"
+      ]
+     },
+     {
+      "question": "Quel outil sépare le sable de l'eau ?",
+      "bonne": "un filtre",
+      "mauvaises": [
+       "une cuillère",
+       "un aimant"
+      ]
+     },
+     {
+      "question": "Eau + sable : le mélange est-il homogène ou hétérogène ?",
+      "bonne": "hétérogène",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CM2",
+  "module": "FRANÇAIS",
+  "ordre": 0,
+  "lecons": [
+   {
+    "titre": "Les classes de mots",
+    "texte": "Chaque mot appartient à une classe (sa nature).\n\n## Les principales classes\n- Nom : maison, Paris.\n- Déterminant : le, une, ces.\n- Adjectif : grand, rouge.\n- Verbe : courir, être.\n- Pronom : il, nous, leur.\n- Adverbe (invariable) : vite, souvent, très.\n- Préposition (invariable) : à, de, pour, avec.\n\n> La classe d'un mot ne change pas ; sa fonction dépend de la phrase.",
+    "quiz": [
+     {
+      "question": "« rapidement » est…",
+      "bonne": "un adverbe",
+      "mauvaises": [
+       "un adjectif",
+       "un verbe"
+      ]
+     },
+     {
+      "question": "« avec » est…",
+      "bonne": "une préposition",
+      "mauvaises": [
+       "un nom",
+       "un pronom"
+      ]
+     },
+     {
+      "question": "Quelle est la classe du mot « courageux » ?",
+      "bonne": "adjectif",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le COD et le COI",
+    "texte": "Certains verbes ont un complément d'objet.\n\n## Le COD (complément d'objet direct)\nIl répond à « quoi ? » ou « qui ? » après le verbe, sans préposition : Je mange une pomme.\n\n## Le COI (complément d'objet indirect)\nIl est introduit par à ou de : Je parle à mon frère. Il se souvient de ses vacances.\n\n> COD : sans préposition. COI : avec « à » ou « de ».",
+    "quiz": [
+     {
+      "question": "Dans « Léo lit un roman », « un roman » est…",
+      "bonne": "COD",
+      "mauvaises": [
+       "COI",
+       "sujet"
+      ]
+     },
+     {
+      "question": "Dans « Elle téléphone à sa mère », « à sa mère » est…",
+      "bonne": "COI",
+      "mauvaises": [
+       "COD",
+       "sujet"
+      ]
+     },
+     {
+      "question": "Écris le COD : Nous regardons le match.",
+      "bonne": "le match",
+      "mauvaises": [
+       "Nous",
+       "regardons"
+      ]
+     }
+    ]
+   },
+   {
+    "titre": "Le passé simple",
+    "texte": "Le passé simple s'utilise surtout à l'écrit, dans les récits, pour les actions brèves.\n\n## Verbes en -er (3e personne)\nil chanta, ils chantèrent.\n\n## Autres verbes fréquents\n- être : il fut, ils furent.\n- avoir : il eut, ils eurent.\n- faire : il fit, ils firent.\n- prendre : il prit, ils prirent.\n\n> Dans un récit : imparfait pour décrire, passé simple pour les actions.",
+    "quiz": [
+     {
+      "question": "Il (marcher) → il …",
+      "bonne": "marcha",
+      "mauvaises": [
+       "marchait",
+       "marchera"
+      ]
+     },
+     {
+      "question": "Ils (être) → ils …",
+      "bonne": "furent",
+      "mauvaises": [
+       "étaient",
+       "seront"
+      ]
+     },
+     {
+      "question": "Écris : il (faire) → il …",
+      "bonne": "fit",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "L'accord du participe passé",
+    "texte": "Avec l'auxiliaire être, le participe passé s'accorde avec le sujet.\n\n## Exemples\n- Il est parti. Elle est partie.\n- Ils sont partis. Elles sont parties.\n\n## Avec avoir\nEn général, il ne s'accorde pas avec le sujet : Elles ont mangé.\n\n> Avec être, j'accorde avec le sujet ; avec avoir, en général non.",
+    "quiz": [
+     {
+      "question": "Mes sœurs sont (arriver) →",
+      "bonne": "arrivées",
+      "mauvaises": [
+       "arrivé",
+       "arrivés"
+      ]
+     },
+     {
+      "question": "Elles ont (chanter) →",
+      "bonne": "chanté",
+      "mauvaises": [
+       "chantées",
+       "chantés"
+      ]
+     },
+     {
+      "question": "Écris : La porte est (fermer) → La porte est …",
+      "bonne": "fermée",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les homophones ce / se, ces / ses",
+    "texte": "## ce / se\n- se est devant un verbe (se laver) : il se lave.\n- ce est devant un nom ou c'est : ce livre, ce qui.\n\n## ces / ses\n- ses = les siens (on peut dire « les siens ») : Il range ses affaires.\n- ces = ceux-là (on peut dire « ceux-là ») : Regarde ces oiseaux.\n\n> « se » va avec un verbe ; « ses » veut dire « les siens ».",
+    "quiz": [
+     {
+      "question": "Elle … brosse les dents.",
+      "bonne": "se",
+      "mauvaises": [
+       "ce"
+      ]
+     },
+     {
+      "question": "Tom a perdu … clés (les siennes).",
+      "bonne": "ses",
+      "mauvaises": [
+       "ces"
+      ]
+     },
+     {
+      "question": "Écris ce ou se : … matin, il fait beau.",
+      "bonne": "Ce",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Lire et comprendre un récit",
+    "texte": "Pour comprendre un récit, on repère sa structure.\n\n## Le schéma d'un récit\n1. Situation initiale : qui, où, quand.\n2. Élément déclencheur : un problème arrive.\n3. Péripéties : les actions du héros.\n4. Dénouement : le problème est résolu.\n5. Situation finale.\n\n## Exemple\nUn village vit en paix (situation initiale). Un jour, la rivière déborde (élément déclencheur)…\n\n> Le problème du récit apparaît à l'élément déclencheur.",
+    "quiz": [
+     {
+      "question": "Comment s'appelle le moment où le problème apparaît ?",
+      "bonne": "l'élément déclencheur",
+      "mauvaises": [
+       "la situation finale",
+       "le dénouement"
+      ]
+     },
+     {
+      "question": "Le moment où le problème est résolu est…",
+      "bonne": "le dénouement",
+      "mauvaises": [
+       "la situation initiale",
+       "les péripéties"
+      ]
+     },
+     {
+      "question": "Combien d'étapes a le schéma du récit ? (écris le nombre)",
+      "bonne": "5",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CM2",
+  "module": "MATHÉMATIQUES",
+  "ordre": 1,
+  "lecons": [
+   {
+    "titre": "Comparer et ranger les décimaux",
+    "texte": "Pour comparer deux nombres décimaux :\n\n## La méthode\n1. Je compare les parties entières : 12,4 < 15,1.\n2. Si elles sont égales, je compare les dixièmes, puis les centièmes : 3,42 > 3,4 car 3,42 = 3,42 et 3,4 = 3,40.\n\n## Attention\n2,9 est plus grand que 2,15 (car 2,90 > 2,15).\n\n> J'ajoute des zéros pour avoir le même nombre de chiffres après la virgule.",
+    "quiz": [
+     {
+      "question": "Quel nombre est le plus grand ?",
+      "bonne": "4,7",
+      "mauvaises": [
+       "4,65",
+       "4,07",
+       "4,6"
+      ]
+     },
+     {
+      "question": "Quel signe entre 2,5 et 2,48 ?",
+      "bonne": ">",
+      "mauvaises": [
+       "<",
+       "="
+      ]
+     },
+     {
+      "question": "Écris le plus petit : 0,8 ou 0,75 ?",
+      "bonne": "0,75",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Opérations sur les décimaux",
+    "texte": "On pose les additions et soustractions de décimaux en alignant les virgules.\n\n## Exemple : 12,5 + 3,75\nOn écrit 12,50 + 3,75 = 16,25.\n\n## Multiplier par 10, 100\nOn décale la virgule vers la droite : 3,45 × 10 = 34,5 ; 3,45 × 100 = 345.\n\n> J'aligne toujours les virgules.",
+    "quiz": [
+     {
+      "question": "4,5 + 2,3 =",
+      "bonne": "6,8",
+      "mauvaises": [
+       "6,08",
+       "68",
+       "7,8"
+      ]
+     },
+     {
+      "question": "2,6 × 10 =",
+      "bonne": "26",
+      "mauvaises": [
+       "2,60",
+       "260",
+       "0,26"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 10 − 2,5 =",
+      "bonne": "7,5",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "La proportionnalité",
+    "texte": "Deux grandeurs sont proportionnelles quand on passe de l'une à l'autre en multipliant toujours par le même nombre.\n\n## Exemple\n1 kg de pommes coûte 3 €.\n- 2 kg → 6 €\n- 5 kg → 15 €\n\n## Le passage à l'unité\n4 cahiers coûtent 8 €. 1 cahier coûte 8 ÷ 4 = 2 €. Donc 7 cahiers coûtent 14 €.\n\n> Je cherche d'abord le prix d'une unité.",
+    "quiz": [
+     {
+      "question": "3 stylos coûtent 6 €. Combien coûtent 5 stylos ?",
+      "bonne": "10 €",
+      "mauvaises": [
+       "11 €",
+       "8 €",
+       "15 €"
+      ]
+     },
+     {
+      "question": "Pour 2 gâteaux il faut 4 œufs. Pour 6 gâteaux ?",
+      "bonne": "12 œufs",
+      "mauvaises": [
+       "8 œufs",
+       "10 œufs",
+       "6 œufs"
+      ]
+     },
+     {
+      "question": "1 place de cinéma coûte 7 €. Combien pour 4 places ? (écris le nombre)",
+      "bonne": "28",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les pourcentages simples",
+    "texte": "Un pourcentage indique une part sur 100.\n\n## Exemples\n- 50 % = la moitié. 50 % de 40 = 20.\n- 25 % = le quart. 25 % de 80 = 20.\n- 10 % : on divise par 10. 10 % de 70 = 7.\n\n> 50 %, c'est la moitié ; 10 %, c'est diviser par 10.",
+    "quiz": [
+     {
+      "question": "50 % de 60 =",
+      "bonne": "30",
+      "mauvaises": [
+       "50",
+       "6",
+       "20"
+      ]
+     },
+     {
+      "question": "10 % de 200 =",
+      "bonne": "20",
+      "mauvaises": [
+       "10",
+       "2",
+       "100"
+      ]
+     },
+     {
+      "question": "Écris le résultat : 25 % de 40 =",
+      "bonne": "10",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "L'aire",
+    "texte": "L'aire mesure la surface d'une figure.\n\n## Les formules\n- Carré : côté × côté. Carré de 4 cm → 16 cm².\n- Rectangle : longueur × largeur. Rectangle de 6 cm sur 3 cm → 18 cm².\n\n## Attention\nNe pas confondre l'aire (la surface, en cm²) et le périmètre (le contour, en cm).\n\n> L'aire s'exprime en cm², m²…",
+    "quiz": [
+     {
+      "question": "Aire d'un carré de 5 cm de côté ?",
+      "bonne": "25 cm²",
+      "mauvaises": [
+       "20 cm²",
+       "10 cm²",
+       "25 cm"
+      ]
+     },
+     {
+      "question": "Aire d'un rectangle de 7 cm sur 2 cm ?",
+      "bonne": "14 cm²",
+      "mauvaises": [
+       "18 cm²",
+       "9 cm²",
+       "14 cm"
+      ]
+     },
+     {
+      "question": "Aire d'un rectangle de 10 m sur 4 m ? (écris le nombre de m²)",
+      "bonne": "40",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le cercle et le compas",
+    "texte": "Un cercle est une figure dont tous les points sont à la même distance du centre.\n\n## Le vocabulaire\n- Le centre : le point au milieu.\n- Le rayon : du centre au cercle.\n- Le diamètre : traverse le cercle en passant par le centre. Diamètre = 2 × rayon.\n\n## Tracer\nOn trace un cercle avec un compas.\n\n> Diamètre = 2 × rayon.",
+    "quiz": [
+     {
+      "question": "Un cercle a un rayon de 3 cm. Son diamètre mesure…",
+      "bonne": "6 cm",
+      "mauvaises": [
+       "3 cm",
+       "9 cm",
+       "1,5 cm"
+      ]
+     },
+     {
+      "question": "Avec quel outil trace-t-on un cercle ?",
+      "bonne": "le compas",
+      "mauvaises": [
+       "l'équerre",
+       "la règle"
+      ]
+     },
+     {
+      "question": "Diamètre de 10 cm : combien mesure le rayon ? (écris le nombre)",
+      "bonne": "5",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CM2",
+  "module": "ANGLAIS",
+  "ordre": 2,
+  "lecons": [
+   {
+    "titre": "Les pays et les nationalités",
+    "texte": "Pour dire d'où l'on vient :\n\n- I come from France. I'm French.\n- I live in the United Arab Emirates.\n- She comes from England. She's English.\n- He comes from the USA. He's American.\n\n## Attention\nEn anglais, les nationalités prennent une majuscule : French, English.\n\n> I come from… = Je viens de…",
+    "quiz": [
+     {
+      "question": "« I'm French » veut dire…",
+      "bonne": "Je suis français",
+      "mauvaises": [
+       "Je vis en France",
+       "Je parle français"
+      ]
+     },
+     {
+      "question": "Comment dit-on « Je viens d'Angleterre » ?",
+      "bonne": "I come from England",
+      "mauvaises": [
+       "I am England",
+       "I live English"
+      ]
+     },
+     {
+      "question": "Complète : I … in Dubai. (j'habite)",
+      "bonne": "live",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le présent continu",
+    "texte": "Le présent continu décrit ce qui se passe en ce moment.\n\n## Il se forme avec\nam / is / are + verbe en -ing.\n- I am reading. = Je suis en train de lire.\n- She is playing. = Elle est en train de jouer.\n- They are eating. = Ils sont en train de manger.\n\n> be + verbe en -ing = en train de.",
+    "quiz": [
+     {
+      "question": "« He is swimming » veut dire…",
+      "bonne": "Il est en train de nager",
+      "mauvaises": [
+       "Il nage tous les jours",
+       "Il a nagé"
+      ]
+     },
+     {
+      "question": "Complète : They … playing football.",
+      "bonne": "are",
+      "mauvaises": [
+       "is",
+       "am"
+      ]
+     },
+     {
+      "question": "Écris le verbe « read » avec -ing",
+      "bonne": "reading",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Le passé simple (prétérit) : was / were",
+    "texte": "Pour parler du passé avec le verbe être :\n\n- I was = j'étais\n- you were = tu étais\n- he / she was = il / elle était\n- we / they were = nous étions / ils étaient\n\n## Exemple\nYesterday, I was at the beach. = Hier, j'étais à la plage.\n\n> was avec I, he, she ; were avec you, we, they.",
+    "quiz": [
+     {
+      "question": "« I was tired » veut dire…",
+      "bonne": "J'étais fatigué",
+      "mauvaises": [
+       "Je suis fatigué",
+       "Je serai fatigué"
+      ]
+     },
+     {
+      "question": "Complète : They … at school yesterday.",
+      "bonne": "were",
+      "mauvaises": [
+       "was",
+       "is"
+      ]
+     },
+     {
+      "question": "Complète : She … happy. (était)",
+      "bonne": "was",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "niveau": "CM2",
+  "module": "SCIENCES ET TECHNOLOGIE",
+  "ordre": 3,
+  "lecons": [
+   {
+    "titre": "La respiration et la circulation",
+    "texte": "Le corps a besoin d'oxygène.\n\n## La respiration\nOn inspire de l'air par le nez. Dans les poumons, l'oxygène passe dans le sang.\n\n## La circulation\nLe cœur est un muscle qui pompe le sang. Le sang transporte l'oxygène dans tout le corps.\n\n> Les poumons prennent l'oxygène ; le cœur le distribue grâce au sang.",
+    "quiz": [
+     {
+      "question": "Dans quel organe l'oxygène passe-t-il dans le sang ?",
+      "bonne": "les poumons",
+      "mauvaises": [
+       "le cœur",
+       "l'estomac"
+      ]
+     },
+     {
+      "question": "Le cœur est…",
+      "bonne": "un muscle",
+      "mauvaises": [
+       "un os",
+       "un poumon"
+      ]
+     },
+     {
+      "question": "Qu'est-ce que le sang transporte dans le corps ? L'…",
+      "bonne": "oxygène",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les énergies",
+    "texte": "L'énergie permet de faire fonctionner des objets, de se déplacer, de chauffer.\n\n## Les sources d'énergie\n- Renouvelables (elles ne s'épuisent pas) : le soleil, le vent, l'eau.\n- Non renouvelables (elles s'épuisent) : le pétrole, le charbon, le gaz.\n\n> Le soleil, le vent et l'eau sont des énergies renouvelables.",
+    "quiz": [
+     {
+      "question": "Quelle énergie est renouvelable ?",
+      "bonne": "le vent",
+      "mauvaises": [
+       "le pétrole",
+       "le charbon"
+      ]
+     },
+     {
+      "question": "Le pétrole est une énergie…",
+      "bonne": "non renouvelable",
+      "mauvaises": [
+       "renouvelable"
+      ]
+     },
+     {
+      "question": "Quelle énergie utilisent les panneaux solaires ? Le …",
+      "bonne": "soleil",
+      "mauvaises": []
+     }
+    ]
+   },
+   {
+    "titre": "Les volcans et les séismes",
+    "texte": "La surface de la Terre est faite de grandes plaques qui bougent très lentement.\n\n## Les volcans\nIls rejettent du magma (roche fondue) venant de l'intérieur de la Terre. Quand il sort, on l'appelle la lave.\n\n## Les séismes\nCe sont des tremblements de terre, quand les plaques bougent brusquement.\n\n> La surface de la Terre est faite de plaques qui bougent.",
+    "quiz": [
+     {
+      "question": "Comment s'appelle le magma quand il sort du volcan ?",
+      "bonne": "la lave",
+      "mauvaises": [
+       "la cendre",
+       "la roche"
+      ]
+     },
+     {
+      "question": "Un séisme est…",
+      "bonne": "un tremblement de terre",
+      "mauvaises": [
+       "une éruption",
+       "une tempête"
+      ]
+     },
+     {
+      "question": "La surface de la Terre est faite de grandes …",
+      "bonne": "plaques",
+      "mauvaises": []
+     }
+    ]
+   }
+  ]
+ }
+]

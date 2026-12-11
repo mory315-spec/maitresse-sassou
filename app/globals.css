@@ -1,0 +1,194 @@
+/* Charte Maîtresse Sassou — version enfantine */
+:root {
+  --fond: #FFF8EE;
+  --vert: #2F7D6D;
+  --titre: #2B3A55;
+  --texte: #4A5368;
+  --corail: #F0806A;
+  --jaune: #FFD98A;
+  --soleil: #F6C453;
+  --menthe: #9ED9C0;
+  --menthe-clair: #DDF2EA;
+  --peche: #FDEBD3;
+  --brique: #8A3B2F;
+  --blanc: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); line-height: 1.6; }
+h1, h2, h3 { color: var(--titre); line-height: 1.2; margin: 0; }
+h1, h2 { font-weight: 300; }
+h1 strong, h2 strong { font-weight: 800; }
+a { color: var(--vert); }
+p { margin: 0; }
+
+.conteneur { max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.etroit { max-width: 560px; padding-top: 64px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 24px; }
+
+.bouton {
+  display: inline-block; background: var(--vert); color: var(--blanc); border: 0;
+  padding: 14px 26px; border-radius: 999px; font: inherit; font-weight: 700;
+  text-decoration: none; cursor: pointer;
+}
+.bouton:hover { filter: brightness(0.92); }
+.bouton:disabled { opacity: 0.6; cursor: wait; }
+.bouton-contour { background: transparent; color: var(--vert); border: 2px solid var(--vert); padding: 12px 24px; }
+.bouton-clair { background: var(--fond); color: var(--titre); }
+
+.entete { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; position: relative; z-index: 1; }
+.logo { font-weight: 800; font-size: 22px; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px; }
+.menu a:not(.bouton) { color: var(--texte); text-decoration: none; }
+.menu .bouton { padding: 12px 22px; }
+
+.pied { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 40px; padding-bottom: 40px; font-size: 14px; }
+.pied a { color: var(--texte); }
+
+.rond { position: absolute; border-radius: 50%; pointer-events: none; }
+.surtitre { letter-spacing: 0.2em; font-weight: 700; font-size: 14px; color: var(--brique); }
+.section { padding-top: 88px; padding-bottom: 88px; }
+.section-titre { font-size: 36px; text-align: center; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.carte { background: var(--blanc); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.carte h3 { font-size: 21px; color: var(--vert); }
+.carte-lien { text-decoration: none; color: var(--texte); }
+.photo { background: var(--jaune); color: var(--brique); display: flex; align-items: center; justify-content: center; font-size: 15px; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.formulaire { display: flex; flex-direction: column; gap: 12px; }
+.formulaire input { font: inherit; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--menthe); background: var(--blanc); }
+.encart { background: var(--menthe-clair); border-radius: 20px; padding: 24px; }
+.petit { font-size: 14px; }
+
+@media (max-width: 640px) {
+  .conteneur { padding-left: 20px; padding-right: 20px; }
+  .section-titre { font-size: 28px; }
+}
+
+/* Back-office : planning */
+.lien { font: inherit; background: none; border: 0; padding: 0; color: var(--vert); text-decoration: underline; cursor: pointer; text-align: left; }
+.planning { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.planning-eleves { flex: 1 1 240px; max-width: 280px; background: var(--vert); color: var(--fond); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.planning-eleves h2 { color: var(--fond); font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.planning-eleves label { font-size: 14px; }
+.eleve { font: inherit; font-weight: 700; font-size: 14px; text-align: left; cursor: grab; border-radius: 12px; padding: 12px 14px; border: 2px solid var(--fond); background: transparent; color: var(--fond); }
+.eleve-choisi { background: var(--fond); color: var(--titre); }
+.planning-semaine { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.planning-barre { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.planning-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.planning-actions .bouton { padding: 10px 18px; }
+.planning-grille-boite { overflow-x: auto; background: var(--blanc); border-radius: 20px; padding: 16px; }
+.planning-grille { display: grid; grid-template-columns: repeat(7, minmax(130px, 1fr)); gap: 10px; min-width: 940px; }
+.planning-jour { display: flex; flex-direction: column; gap: 8px; }
+.planning-jour h3 { font-size: 14px; text-align: center; text-transform: capitalize; padding-bottom: 4px; }
+.vide { text-align: center; color: #9AA0AE; }
+.creneau { border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; min-height: 76px; }
+.creneau-pris { background: var(--menthe-clair); color: var(--titre); }
+.creneau-libre { border: 2px dashed var(--jaune); }
+.creneau-cible { border-color: var(--vert); }
+.creneau-place { font: inherit; background: none; border: 0; padding: 0; text-align: left; display: flex; flex-direction: column; color: var(--texte); cursor: pointer; flex-grow: 1; }
+.creneau-place:disabled { cursor: default; }
+.formulaire-ligne { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.formulaire-ligne label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.formulaire-ligne input, .formulaire-ligne select { font: inherit; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--menthe); background: var(--blanc); }
+
+/* Espace parent */
+.espace { display: flex; flex-direction: column; gap: 28px; padding-top: 24px; padding-bottom: 96px; }
+.seance { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-top: 2px solid var(--menthe-clair); padding-top: 12px; }
+.formulaire select { font: inherit; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--menthe); background: var(--blanc); }
+
+/* Back-office : menu */
+.admin-menu { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.admin-menu a { text-decoration: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; color: var(--vert); }
+.admin-menu a.actif { background: var(--vert); color: var(--blanc); }
+
+/* Lecteur de programme */
+.lecteur { display: flex; flex-direction: column; min-height: 80vh; }
+.lecteur-barre { background: var(--blanc); padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.lecteur-progres { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+.jauge { width: 160px; height: 8px; border-radius: 99px; background: var(--peche); overflow: hidden; display: inline-block; }
+.jauge span { display: block; height: 100%; background: var(--vert); }
+.lecteur-corps { display: flex; flex-wrap: wrap; flex-grow: 1; }
+.lecteur-menu { flex: 1 1 280px; max-width: 340px; background: var(--blanc); padding: 24px 18px; display: flex; flex-direction: column; gap: 22px; }
+.lecteur-module { display: flex; flex-direction: column; gap: 4px; }
+.lecteur-module h2 { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brique); margin-bottom: 6px; }
+.lecteur-lecon { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: var(--texte); font-size: 14px; }
+.lecteur-lecon.active { background: var(--menthe-clair); color: var(--titre); font-weight: 700; }
+.pastille { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C9B8A0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--blanc); }
+.pastille.faite { background: var(--vert); border-color: var(--vert); }
+.lecteur-contenu { flex: 999 1 560px; min-width: 0; max-width: 1040px; padding: 32px 40px 80px; display: flex; flex-direction: column; gap: 24px; }
+.lecteur-video { aspect-ratio: 16 / 9; border-radius: 20px; background: var(--titre); color: var(--fond); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.lecteur-video iframe { width: 100%; height: 100%; border: 0; }
+@media (max-width: 640px) { .lecteur-contenu { padding: 24px 20px 64px; } .lecteur-menu { max-width: none; } }
+
+/* Back-office : programmes */
+.formulaire textarea, .formulaire-ligne textarea { font: inherit; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--menthe); background: var(--blanc); resize: vertical; }
+.case { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.ligne-admin { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.fleches { display: flex; gap: 6px; font-size: 18px; }
+.fleches .lien { text-decoration: none; padding: 4px 8px; }
+.lecon-admin { border-top: 2px solid var(--menthe-clair); padding: 12px 0; display: flex; flex-direction: column; gap: 12px; }
+.lecon-admin summary { cursor: pointer; font-weight: 700; color: var(--titre); }
+.lecon-admin[open] > form { margin: 12px 0; }
+
+/* Pages légales */
+.legal h2 { font-size: 20px; font-weight: 800; margin-top: 12px; }
+
+/* Planning au quart d'heure */
+.planning-selection { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 18px; }
+.planning-selection .bouton { padding: 10px 16px; }
+.grille-temps { display: flex; gap: 6px; min-width: 900px; }
+.grille-heures { width: 52px; flex: none; padding-top: 30px; display: flex; flex-direction: column; }
+.grille-heures span { font-size: 11px; font-weight: 600; color: #6B7180; padding-top: 3px; box-sizing: border-box; border-top: 1px solid transparent; }
+.grille-heures span.tranche-heure { font-size: 13px; font-weight: 800; color: var(--titre); border-top-color: #E3D3B8; }
+.grille-jour { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.grille-jour h3 { height: 22px; font-size: 14px; text-align: center; text-transform: capitalize; }
+.grille-colonne { position: relative; background: var(--fond); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.quart { height: var(--h-ligne); flex: none; border: 0; border-top: 1px solid #F3EBDD; background: transparent; padding: 3px 0 0 6px; cursor: pointer; text-align: left; font: inherit; font-size: 11px; color: #A0937A; box-sizing: border-box; }
+.quart-heure { border-top-color: #E3D3B8; }
+.quart:hover, .quart:focus-visible { background: var(--menthe-clair); }
+.cours { position: absolute; left: 4px; right: 4px; box-sizing: border-box; border-radius: 10px; padding: 3px 8px; font: inherit; text-align: left; cursor: grab; display: flex; flex-direction: column; justify-content: center; overflow: hidden; color: var(--titre); }
+.cours span, .cours strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cours .petit { font-size: 11px; color: var(--texte); }
+.cours-pris { background: var(--menthe-clair); border: 2px solid var(--menthe); }
+.cours-libre { background: var(--blanc); border: 2px dashed var(--soleil); }
+.cours-choisi { border: 2px solid var(--titre); }
+
+/* Quiz d'étape */
+.quiz { border-top: 8px solid var(--soleil); }
+.quiz fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.quiz legend { font-weight: 700; color: var(--titre); margin-bottom: 8px; }
+.quiz-choix { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz-option { font: inherit; font-weight: 700; border-radius: 999px; padding: 10px 18px; cursor: pointer; border: 2px solid var(--menthe); background: var(--blanc); color: var(--titre); }
+.quiz-option.choisie { background: var(--vert); border-color: var(--vert); color: var(--blanc); }
+.lecteur-lecon.verrouillee { color: #9AA0AE; cursor: not-allowed; }
+.pastille.ouverte { border-color: var(--soleil); color: var(--titre); }
+.choix-enfant { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix-enfant a { text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 6px 14px; background: var(--peche); color: var(--titre); }
+.choix-enfant a.actif { background: var(--jaune); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.apercu { position: absolute; left: 2px; right: 2px; box-sizing: border-box; border-radius: 10px; border: 3px dashed var(--vert); background: rgba(221, 242, 234, 0.6); padding: 4px 8px; pointer-events: none; z-index: 2; }
+.apercu span { font-size: 13px; font-weight: 800; color: var(--vert); background: var(--blanc); border-radius: 6px; padding: 1px 6px; }
+.apercu-occupe { border-color: var(--brique); background: rgba(240, 128, 106, 0.15); }
+.apercu-occupe span { color: var(--brique); }
+.cours .petit { font-size: 12px; }
+.grille-colonne { overflow: visible; }
+.cours { touch-action: none; user-select: none; }
+.cours-deplace { z-index: 5; cursor: grabbing; border: 2px solid var(--vert); box-shadow: 0 10px 24px rgba(43, 58, 85, 0.25); }
+.cours-deplace .cours-heure { font-size: 14px; font-weight: 800; color: var(--vert); }
+.cours-bloque { border-color: var(--brique); }
+.cours-bloque .cours-heure { color: var(--brique); }
+
+/* Étape : leçon puis exercices */
+.etape-onglets { display: flex; flex-wrap: wrap; gap: 10px; }
+.etape-onglets button { font: inherit; font-weight: 800; border-radius: 999px; padding: 10px 18px; cursor: pointer; border: 2px solid var(--vert); background: var(--blanc); color: var(--vert); }
+.etape-onglets button.actif { background: var(--vert); color: var(--blanc); }
+.etape-onglets button:disabled { border-color: #D8D2C6; color: #8A8F9C; cursor: not-allowed; }
+.lecon { border-top: 8px solid var(--menthe); padding: 28px 32px; gap: 16px; }
+.lecon-para { font-size: 17px; line-height: 1.7; }
+.lecon-sous-titre { font-size: 18px; color: var(--vert); margin-top: 8px; }
+.lecon-liste { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.8; }
+.lecon-retenir { background: var(--jaune); border-radius: 16px; padding: 18px 22px; display: flex; flex-direction: column; gap: 6px; color: var(--titre); font-size: 17px; }
+.quiz-libre { display: flex; flex-direction: column; gap: 8px; }
+.quiz-libre label { font-weight: 700; color: var(--titre); }
+.quiz-libre input { font: inherit; font-size: 17px; max-width: 360px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--menthe); background: var(--blanc); color: var(--titre); }

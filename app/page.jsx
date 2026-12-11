@@ -1,0 +1,195 @@
+import Link from 'next/link';
+import { NIVEAUX } from '@/lib/niveaux';
+import { CONTACT } from '@/lib/contact';
+import ListeAvis from '@/components/Avis';
+import { supabaseServeur } from '@/lib/supabase/server';
+
+const inquietudes = [
+  { titre: 'Le français', couleur: 'var(--corail)', texte: "Tu as peur que ton enfant prenne du retard en français parce qu'il ne le pratique plus assez à l'école." },
+  { titre: "L'intégration", couleur: 'var(--menthe)', texte: "Tu crains qu'il ait du mal à s'intégrer dans une nouvelle école, une nouvelle langue et une nouvelle culture." },
+  { titre: 'Les systèmes scolaires', couleur: 'var(--soleil)', texte: "Tu as peur qu'il se perde entre plusieurs langues et plusieurs systèmes scolaires différents." },
+];
+
+const etapes = [
+  { titre: 'Tu choisis un créneau', texte: 'Tu réserves un créneau libre dans le planning, directement sur le site, et tu reçois une confirmation.' },
+  { titre: 'Ton enfant se connecte', texte: 'Le jour du cours, ton enfant rejoint la séance depuis son espace élève, sans chercher de lien.' },
+  { titre: 'Tu suis ses progrès', texte: 'Après chaque séance, tu retrouves un court bilan et les exercices conseillés pour la semaine.' },
+];
+
+const expertise = [
+  { titre: 'Tous les systèmes scolaires', couleur: 'var(--corail)', points: ['Écoles françaises', 'Écoles britanniques', 'Écoles bilingues et trilingues'] },
+  { titre: "Chaque enfant tel qu'il est", couleur: 'var(--soleil)', points: ['Enfants à haut potentiel (HPI, HPE)', 'Enfants avec un TDAH', 'Enfants avec des troubles dys'] },
+  { titre: 'Quatre matières', couleur: 'var(--vert)', points: ['Français', 'Anglais', 'Arabe', 'Mathématiques'] },
+];
+
+const services = [
+  { titre: "Apprentissage de l'écriture", couleur: 'var(--corail)', texte: "Pour l'enfant qui n'a pas encore appris à écrire ou qui a des difficultés, en cursive ou en script." },
+  { titre: 'Apprentissage de la lecture', couleur: 'var(--soleil)', texte: "Pour l'enfant qui n'a pas encore appris à lire ou qui a des difficultés, avec la méthode Apili." },
+  { titre: 'Soutien scolaire', couleur: 'var(--menthe)', texte: 'Pour les élèves du CP au CM2, en lien avec ce qu\'ils travaillent en classe.' },
+  { titre: 'Apprendre à lire en anglais', couleur: 'var(--vert)', texte: "Pour l'enfant qui débute en lecture en anglais ou qui veut se renforcer." },
+];
+
+
+export default async function Accueil() {
+  const supabase = await supabaseServeur();
+  const { data, count } = await supabase.from('temoignages').select('id, auteur, texte, note', { count: 'exact' })
+    .eq('visible', true).order('ordre').limit(3);
+  const avis = data ?? [];
+  const nbAvis = count ?? avis.length;
+  return (
+    <main style={{ position: 'relative', overflow: 'hidden' }}>
+      <div aria-hidden="true" className="rond" style={{ top: -220, left: -140, width: 420, height: 420, background: 'var(--jaune)' }} />
+      <div aria-hidden="true" className="rond" style={{ top: 520, right: -160, width: 360, height: 360, background: 'var(--corail)' }} />
+      <div aria-hidden="true" className="rond" style={{ top: 280, left: '46%', width: 120, height: 120, background: 'var(--menthe)' }} />
+
+      {/* Héros */}
+      <section className="conteneur" style={{ position: 'relative', padding: '64px 32px 96px', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
+        <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <p className="surtitre">LA MAÎTRESSE DES ENFANTS DU MONDE</p>
+          <h1 style={{ fontSize: 'clamp(36px, 5vw, 52px)' }}>Ton enfant peut vraiment <strong>réussir à l'école à l'étranger</strong>.</h1>
+          <p style={{ fontSize: 19, maxWidth: 560 }}>Des cours particuliers en ligne en français, en anglais, en arabe et en mathématiques, des livrets d'apprentissage et des programmes du CP au CM2, quel que soit le système scolaire de ton enfant.</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 8 }}>
+            <Link href="/#cours" className="bouton">Réserver un premier échange</Link>
+            <Link href="/boutique" className="bouton bouton-contour">Voir les livrets</Link>
+          </div>
+        </div>
+        <div style={{ flex: '1 1 320px', display: 'flex', justifyContent: 'center' }}>
+          {/* Remplacer par <img src="/photos/sassou.jpg" alt="Maîtresse Sassou"> quand la photo sera fournie */}
+          <div className="photo" style={{ width: 400, maxWidth: '100%', aspectRatio: '4 / 5', borderRadius: '200px 200px 24px 24px' }}>Photo de Maîtresse Sassou</div>
+        </div>
+      </section>
+
+      {/* Inquiétudes */}
+      <section className="section" style={{ position: 'relative', background: 'var(--peche)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+          <h2 className="section-titre">Tu te reconnais dans <strong>l'une de ces inquiétudes</strong> ?</h2>
+          <div className="grille">
+            {inquietudes.map((i) => (
+              <div key={i.titre} className="carte" style={{ background: 'var(--fond)', borderTop: `8px solid ${i.couleur}` }}>
+                <h3>{i.titre}</h3>
+                <p>{i.texte}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* À propos */}
+      <section id="apropos" className="conteneur section" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
+        <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
+          <div className="photo" style={{ width: 360, maxWidth: '100%', aspectRatio: '1 / 1', borderRadius: '50%' }}>Photo en classe</div>
+        </div>
+        <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <h2 style={{ fontSize: 36 }}>Moi, c'est <strong>Maîtresse Sassou</strong>.</h2>
+          <p style={{ fontSize: 18 }}>Je suis enseignante, spécialisée dans la scolarité des enfants français expatriés en milieu international, et je suis moi-même maman expatriée depuis plusieurs années.</p>
+          <p style={{ fontSize: 18 }}>Je connais bien cette réalité, parce que je vois ces situations chaque jour : entre plusieurs langues, plusieurs systèmes scolaires et plusieurs cultures, les enfants peuvent vite se sentir en difficulté.</p>
+        </div>
+      </section>
+
+      {/* Pourquoi choisir */}
+      <section id="pourquoi" className="section" style={{ position: 'relative', background: 'var(--menthe-clair)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
+            <h2 className="section-titre">Pourquoi choisir <strong>mon accompagnement</strong> ?</h2>
+            <p style={{ fontSize: 18, color: 'var(--titre)' }}>Une expertise dédiée aux enfants expatriés.</p>
+          </div>
+          <div className="grille">
+            {expertise.map((e) => (
+              <div key={e.titre} className="carte" style={{ borderTop: `8px solid ${e.couleur}` }}>
+                <h3>{e.titre}</h3>
+                <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>{e.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="conteneur section" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <h2 className="section-titre">Mes <strong>services</strong></h2>
+        <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+          {services.map((x) => (
+            <div key={x.titre} className="carte">
+              <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: '50%', background: x.couleur }} />
+              <h3 style={{ color: 'var(--titre)' }}>{x.titre}</h3>
+              <p>{x.texte}</p>
+              <span className="petit" style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--brique)' }}>Cours particulier en ligne</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Cours en direct */}
+      <section id="cours" className="section" style={{ position: 'relative', background: 'var(--vert)', color: 'var(--fond)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+          <h2 className="section-titre" style={{ color: 'var(--fond)' }}>Comment se passent <strong>les cours en direct</strong> ?</h2>
+          <div className="grille">
+            {etapes.map((e, n) => (
+              <div key={e.titre} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <p style={{ fontSize: 40, fontWeight: 800, color: 'var(--jaune)' }}>{n + 1}</p>
+                <h3 style={{ color: 'var(--fond)', fontSize: 20 }}>{e.titre}</h3>
+                <p>{e.texte}</p>
+              </div>
+            ))}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            {/* Le lien vers la réservation sera branché à l'étape 3 */}
+            <Link href="/espace" className="bouton bouton-clair">Voir les créneaux disponibles</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Programmes du CP au CM2 */}
+      <section id="programmes" className="conteneur" style={{ position: 'relative', paddingTop: 96, paddingBottom: 8, display: 'flex', flexDirection: 'column', gap: 32 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', textAlign: 'center' }}>
+          <h2 className="section-titre">Les <strong>programmes</strong>, du CP au CM2</h2>
+          <p style={{ fontSize: 18, maxWidth: 680 }}>Ton enfant suit le programme de sa classe, à son rythme : une courte vidéo, puis un petit quiz pour valider chaque étape et débloquer la suivante.</p>
+        </div>
+        <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
+          {NIVEAUX.map((n) => (
+            <Link key={n.code} href="/programmes" className="carte carte-lien" style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
+              <div style={{ background: n.fond, color: n.texte, padding: '24px 20px' }}>
+                <p style={{ fontSize: 40, fontWeight: 800, lineHeight: 1 }}>{n.code}</p>
+                <p style={{ fontSize: 14, fontWeight: 700 }}>{n.age}</p>
+              </div>
+              <div style={{ padding: '18px 20px 22px', display: 'flex', flexDirection: 'column', gap: 10, flexGrow: 1 }}>
+                <p>{n.description}</p>
+                <span style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--vert)' }}>Voir le programme →</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <Link href="/programmes" className="bouton">Découvrir tous les programmes</Link>
+        </div>
+      </section>
+
+      {/* Avis des parents */}
+      {avis.length > 0 && (
+        <section id="avis" className="conteneur section" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 32 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
+            <h2 className="section-titre">Ce que disent <strong>les parents</strong></h2>
+            <p style={{ fontSize: 18, color: 'var(--titre)' }}><strong>5 / 5</strong> sur {nbAvis} avis de parents</p>
+          </div>
+          <ListeAvis avis={avis} />
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <Link href="/avis" className="bouton bouton-contour">Lire tous les avis</Link>
+          </div>
+        </section>
+      )}
+
+      {/* Contact */}
+      <section className="section" style={{ position: 'relative', background: 'var(--jaune)' }}>
+        <div className="conteneur" style={{ maxWidth: 760, display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'center', textAlign: 'center' }}>
+          <h2 style={{ fontSize: 32 }}>Dans quel <strong>pays</strong> vis-tu, et quel est le plus grand <strong>défi</strong> scolaire de ton enfant ?</h2>
+          <p style={{ fontSize: 18, color: 'var(--titre)' }}>Écris-moi : je te réponds personnellement et je te dis comment je peux t'aider.</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'center' }}>
+            <a href={CONTACT.whatsapp} className="bouton">Écrire sur WhatsApp</a>
+            <a href={`mailto:${CONTACT.email}`} className="bouton bouton-contour" style={{ borderColor: 'var(--titre)', color: 'var(--titre)' }}>{CONTACT.email}</a>
+            <Link href="/contact" className="bouton bouton-contour" style={{ borderColor: 'var(--titre)', color: 'var(--titre)' }}>Formulaire de contact</Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
