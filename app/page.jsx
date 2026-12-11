@@ -74,6 +74,31 @@ export default async function Accueil() {
           </div>
         </div>
       </section>
+      {/* Programmes du CP au CM2 */}
+      <section id="programmes" className="conteneur" style={{ position: 'relative', paddingTop: 96, paddingBottom: 96, display: 'flex', flexDirection: 'column', gap: 32 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', textAlign: 'center' }}>
+          <h2 className="section-titre">Les <strong>programmes</strong>, du CP au CM2</h2>
+          <p style={{ fontSize: 18, maxWidth: 680 }}>Ton enfant suit le programme de sa classe, à son rythme : une leçon à lire, puis un petit quiz pour valider chaque étape et débloquer la suivante.</p>
+        </div>
+        <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
+          {NIVEAUX.map((n) => (
+            <Link key={n.code} href="/programmes" className="carte carte-lien" style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
+              <div style={{ background: n.fond, color: n.texte, padding: '24px 20px' }}>
+                <p style={{ fontSize: 40, fontWeight: 800, lineHeight: 1 }}>{n.code}</p>
+                <p style={{ fontSize: 14, fontWeight: 700 }}>{n.age}</p>
+              </div>
+              <div style={{ padding: '18px 20px 22px', display: 'flex', flexDirection: 'column', gap: 10, flexGrow: 1 }}>
+                <p>{n.description}</p>
+                <span style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--vert)' }}>Voir le programme →</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <Link href="/programmes" className="bouton">Découvrir tous les programmes</Link>
+        </div>
+      </section>
+
 
       {/* À propos */}
       <section id="apropos" className="conteneur section" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
@@ -140,31 +165,6 @@ export default async function Accueil() {
             {/* Le lien vers la réservation sera branché à l'étape 3 */}
             <Link href="/espace" className="bouton bouton-clair">Voir les créneaux disponibles</Link>
           </div>
-        </div>
-      </section>
-
-      {/* Programmes du CP au CM2 */}
-      <section id="programmes" className="conteneur" style={{ position: 'relative', paddingTop: 96, paddingBottom: 8, display: 'flex', flexDirection: 'column', gap: 32 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', textAlign: 'center' }}>
-          <h2 className="section-titre">Les <strong>programmes</strong>, du CP au CM2</h2>
-          <p style={{ fontSize: 18, maxWidth: 680 }}>Ton enfant suit le programme de sa classe, à son rythme : une courte vidéo, puis un petit quiz pour valider chaque étape et débloquer la suivante.</p>
-        </div>
-        <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
-          {NIVEAUX.map((n) => (
-            <Link key={n.code} href="/programmes" className="carte carte-lien" style={{ padding: 0, overflow: 'hidden', gap: 0 }}>
-              <div style={{ background: n.fond, color: n.texte, padding: '24px 20px' }}>
-                <p style={{ fontSize: 40, fontWeight: 800, lineHeight: 1 }}>{n.code}</p>
-                <p style={{ fontSize: 14, fontWeight: 700 }}>{n.age}</p>
-              </div>
-              <div style={{ padding: '18px 20px 22px', display: 'flex', flexDirection: 'column', gap: 10, flexGrow: 1 }}>
-                <p>{n.description}</p>
-                <span style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--vert)' }}>Voir le programme →</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <Link href="/programmes" className="bouton">Découvrir tous les programmes</Link>
         </div>
       </section>
 
