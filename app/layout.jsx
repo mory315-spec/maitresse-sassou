@@ -9,6 +9,9 @@ export const metadata = {
   metadataBase: new URL('https://maitresse-sassou.com'),
   title: { default: 'Maîtresse Sassou — scolarité des enfants français expatriés', template: '%s · Maîtresse Sassou' },
   description: "Cours en direct sur Zoom, livrets d'apprentissage et programmes pour aider les enfants français expatriés à réussir à l'école à l'étranger.",
+  manifest: '/manifest.webmanifest',
+  icons: { icon: '/app-icon-192.png', apple: '/app-icon-192.png' },
+  appleWebApp: { capable: true, title: 'SassouSchool', statusBarStyle: 'default' },
 };
 
 export default function RootLayout({ children }) {
