@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maitresse-sassou",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "maitresse-sassou" }],
+  // Rappels 24 h et 1 h avant les séances : toutes les heures
+  "triggers": { "crons": ["7 * * * *"] },
+  "observability": { "enabled": true },
+  // Valeurs non secrètes. Les secrets (SUPABASE_SERVICE_ROLE_KEY, CRON_SECRET, RESEND_API_KEY, ZOOM_…)
+  // se mettent dans Cloudflare > Workers > maitresse-sassou > Settings > Variables and Secrets, en type « Secret ».
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://maitresse-sassou.com",
+    "CONTACT_EMAIL": "contact@maitressesassou.com",
+    "EMAIL_EXPEDITEUR": "Maîtresse Sassou <bonjour@maitresse-sassou.com>"
+  }
+}

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "charger-programmes": "node scripts/charger-programmes.mjs"
+    "charger-programmes": "node scripts/charger-programmes.mjs",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "next": "latest",
@@ -14,6 +16,10 @@
     "react-dom": "latest",
     "@supabase/supabase-js": "latest",
     "@supabase/ssr": "latest",
-    "server-only": "latest"
+    "server-only": "latest",
+    "@opennextjs/cloudflare": "latest"
+  },
+  "devDependencies": {
+    "wrangler": "latest"
   }
 }
