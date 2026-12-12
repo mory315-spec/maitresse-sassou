@@ -216,14 +216,14 @@ export default async function Boutique({ searchParams }) {
       </nav>
       {type !== 'programme' && (
         <section aria-labelledby="livrets-cp-titre" className="section-livrets-cp">
-          <div className="livrets-entete">
+          <header className="livrets-entete">
             <div>
               <p className="surtitre">COLLECTION DU CP AU CM2</p>
               <h2 id="livrets-cp-titre" style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}>Les livrets <strong>du CP au CM2</strong></h2>
               <p style={{ fontSize: 18 }}>Choisis la classe de ton enfant. Chaque livret contient des leçons, des exercices et les corrigés.</p>
             </div>
             <img src="/livrets/illustration-mascottes.jpg" alt="" className="livrets-mascottes" width="683" height="561" />
-          </div>
+          </header>
           {!niveauChoisi && (
             <div className="niveaux-cartes">
               {NIVEAUX.map((n) => {
