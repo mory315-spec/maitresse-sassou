@@ -237,22 +237,217 @@ body:has(.ecole-coque) { background: #F8F3EC; }
 .e-faq summary { font-weight: 900; color: var(--e-marine); font-size: 19px; cursor: pointer; }
 .e-faq p { font-size: 17px; margin: 10px 0 0; }
 
+
+/* ===== Ordinateur et tablette : version compacte (le mobile garde ses propres tailles) ===== */
+@media (min-width: 761px) {
+  .ecole-coque { grid-template-columns: 220px minmax(0, 1fr); font-size: 15px; }
+  .ecole-entete { height: 64px; box-sizing: border-box; padding: 0 20px 0 32px; }
+  .ecole-marques { gap: 20px; }
+  .ecole-logo-site img { height: 34px; }
+  .ecole-separateur { height: 32px; }
+  .ecole-titre-plateforme strong { font-size: 25px; }
+  .ecole-titre-plateforme span { font-size: 13px; }
+  .ecole-entete-actions { gap: 14px; }
+  .ecole-cloche svg { width: 21px; height: 21px; }
+  .ecole-profil-bouton { gap: 10px; font-size: 15px; padding: 3px 14px 3px 3px; }
+  .ecole-profil-bouton .ecole-avatar { width: 38px; height: 38px; }
+  .ecole-profil-bouton svg { width: 16px; height: 16px; }
+  .ecole-panneau a, .ecole-panneau button { font-size: 14px; padding: 9px 10px; }
+
+  .ecole-menu { top: 64px; height: calc(100vh - 64px); padding: 22px 12px 16px; gap: 18px; border-radius: 0 20px 0 0; }
+  .ecole-menu-marque { font-size: 19px; gap: 10px; }
+  .ecole-menu-marque img { width: 30px; height: 30px; }
+  .ecole-menu nav { gap: 4px; }
+  .ecole-menu nav a { font-size: 15px; gap: 12px; padding: 9px 12px; border-radius: 11px; }
+  .ecole-menu nav a svg { width: 20px; height: 20px; }
+  .ecole-menu hr { margin: 10px 12px; }
+  .ecole-aide { padding: 10px 12px; border-radius: 13px; gap: 10px; }
+  .ecole-aide > svg:first-child { width: 22px; height: 22px; }
+  .ecole-aide strong { font-size: 13px; }
+  .ecole-aide small { font-size: 12px; }
+
+  .ecole-contenu { padding: 22px 26px 36px; }
+  .ecole-contenu-seul { max-width: 900px; }
+
+  .e-surtitre { font-size: 13px; }
+  .e-carte { border-radius: 16px; padding: 16px 18px; }
+  .e-titre-section { font-size: 22px; margin: 20px 0 12px !important; }
+  .e-barre { height: 8px; }
+  .e-bouton { font-size: 15px; padding: 11px 20px; border-radius: 12px; gap: 8px; }
+  .e-bouton svg { width: 17px; height: 17px; }
+  .e-pastille-niveau { padding: 8px 22px; border-radius: 14px; }
+  .e-pastille-niveau strong { font-size: 28px; }
+  .e-pastille-niveau span { font-size: 14px; }
+  .e-icone-matiere { width: 48px !important; height: 48px !important; border-radius: 11px; }
+  .e-icone-matiere svg { width: 24px; height: 24px; }
+  .e-champ input, .e-champ select { padding: 10px 12px; }
+
+  .e-tdb { grid-template-columns: minmax(0, 1fr) 310px; gap: 22px; }
+  .e-tdb-haut h1 { font-size: 32px; margin: 2px 0 4px; }
+  .e-tdb-haut p.e-sous { font-size: 17px; }
+  .e-reprendre { border-radius: 20px; padding: 22px 24px; margin-top: 18px; min-height: 176px; }
+  .e-reprendre .e-surtitre { font-size: 13px; }
+  .e-reprendre h2 { font-size: 25px; margin: 6px 0; max-width: 58%; }
+  .e-reprendre p { font-size: 15px; }
+  .e-reprendre-barre { margin-top: 18px; gap: 14px; max-width: 380px; }
+  .e-reprendre-barre .e-barre { height: 11px; }
+  .e-reprendre-barre strong { font-size: 16px; }
+  .e-reprendre-image { width: 250px; height: 168px; right: 14px; }
+  .e-reprendre .e-bouton-clair { right: 18px; bottom: 18px; font-size: 14px; padding: 9px 18px; }
+  .e-matieres { gap: 14px; }
+  .e-matiere { gap: 12px; padding: 12px 14px 14px; }
+  .e-matiere-haut { gap: 12px; }
+  .e-matiere-haut h3 { font-size: 16px; }
+  .e-matiere-haut h3 svg { width: 18px; height: 18px; }
+  .e-matiere-haut p { font-size: 13px; margin-top: 4px; }
+  .e-stats { gap: 14px; margin-top: 14px; }
+  .e-stat { gap: 3px; padding: 14px 16px; }
+  .e-stat > svg { width: 26px; height: 26px; }
+  .e-stat strong { font-size: 28px; }
+  .e-stat span { font-size: 14px; }
+  .e-stat-progression h3 { font-size: 17px; gap: 10px; }
+  .e-stat-progression h3 svg { width: 22px; height: 22px; }
+  .e-stat-progression h3 span { font-size: inherit; gap: 10px !important; }
+  .e-stat-progression .e-barre { margin-top: 12px !important; }
+  .e-colonne { gap: 16px; }
+  .e-illustration { border-radius: 20px; }
+  .e-illustration img { height: 150px; }
+  .e-annee h2 { font-size: 19px; gap: 10px; margin-bottom: 10px; }
+  .e-annee h2 svg { width: 22px; height: 22px; }
+  .e-annee-liste { border-radius: 16px; padding: 2px 14px; }
+  .e-annee-liste a { gap: 12px; padding: 8px 0; }
+  .e-annee-liste strong { font-size: 14px; }
+  .e-annee-liste small { font-size: 13px; }
+  .e-annee-liste a > svg { width: 18px; height: 18px; }
+  .e-rond { width: 26px; height: 26px; }
+  .e-rond svg { width: 14px; height: 14px; }
+  .e-objectif { border-radius: 18px; padding: 16px 18px; }
+  .e-objectif-haut { gap: 12px; }
+  .e-objectif h3 { font-size: 18px; }
+  .e-objectif p { font-size: 14px; }
+  .e-objectif-etapes { margin-top: 14px; }
+  .e-objectif-etapes .point { width: 24px; height: 24px; border-width: 2px; }
+  .e-objectif-etapes .point svg { width: 13px; height: 13px; }
+  .e-objectif-etapes .trait { height: 3px; }
+  .e-objectif-etapes > span:last-child svg { width: 24px; height: 24px; }
+  .e-medaille { width: 42px; height: 42px; }
+  .e-medaille svg { width: 20px; height: 20px; }
+
+  .e-entete-page h1 { font-size: 30px; }
+  .e-entete-page p { font-size: 16px; margin-top: 4px; }
+  .e-filtres { gap: 8px; margin: 18px 0 14px; }
+  .e-filtres a { padding: 7px 18px; font-size: 14px; }
+  .e-liste { gap: 10px; }
+  .e-ligne-lecon { gap: 14px; padding: 12px 16px; }
+  .e-ligne-lecon h3 { font-size: 16px; }
+  .e-ligne-lecon small { font-size: 13px; }
+  .e-ligne-lecon .e-barre { height: 7px; margin-top: 4px; }
+  .e-statut { font-size: 13px; padding: 5px 12px; gap: 6px; }
+  .e-statut svg { width: 15px; height: 15px; }
+  .e-chevron { width: 18px; height: 18px; }
+  .e-branche { font-size: 15px; margin: 16px 0 8px; }
+  .ecole-contenu .e-titre-section[style] { font-size: 20px !important; }
+
+  .e-lecon { max-width: 760px; }
+  .e-fil { font-size: 15px; gap: 10px; }
+  .e-fil .e-icone-matiere { width: 40px !important; height: 40px !important; }
+  .e-lecon h1 { font-size: 29px; margin: 12px 0 2px; }
+  .e-lecon-num { font-size: 15px; margin-bottom: 12px; }
+  .e-etapes-noms { margin: 10px 0 14px; gap: 6px; }
+  .e-etapes-noms span { font-size: 12px; padding: 5px 10px; }
+  .e-bloc { gap: 10px; margin-bottom: 14px; }
+  .e-bloc-titre { gap: 12px; }
+  .e-bloc-titre .e-icone-matiere { width: 42px !important; height: 42px !important; }
+  .e-bloc-titre .e-icone-matiere svg { width: 22px; height: 22px; }
+  .e-bloc-titre h2 { font-size: 20px; }
+  .e-bloc p, .e-bloc li { font-size: 16px; }
+  .e-choix { gap: 9px; }
+  .e-choix button { font-size: 16px; padding: 11px 16px; gap: 12px; }
+  .e-choix button .rond { width: 20px; height: 20px; border-width: 2px; }
+  .e-choix button.choisi .rond::after { width: 9px; height: 9px; }
+  .e-saisie { font-size: 16px; padding: 11px 14px; }
+  .e-correction { font-size: 15px; padding: 12px 14px; }
+  .e-actions-lecon .e-bouton { min-width: 200px; padding: 14px; font-size: 16px; }
+  .e-lien-simple { font-size: 14px; }
+  .e-lecon .e-medaille[style] { width: 62px !important; height: 62px !important; }
+  .e-lecon h2[style] { font-size: 24px !important; }
+
+  .e-niveaux { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .e-niveau { padding: 14px 16px; gap: 10px; }
+  .e-niveau-haut { gap: 12px; }
+  .e-niveau-haut .code { font-size: 19px; padding: 6px 14px; border-radius: 11px; }
+  .e-niveau-haut .age { font-size: 15px; }
+  .e-niveau p { font-size: 14px; }
+  .e-niveau .e-bouton-ligne { font-size: 14px; padding: 9px; }
+  .e-niveau-coche { width: 26px; height: 26px; }
+  .e-ligne-matiere { gap: 10px; padding: 12px 16px; }
+  .e-ligne-matiere > div:first-child { gap: 14px; }
+  .e-ligne-matiere h3 { font-size: 17px; }
+  .e-ligne-matiere h3 svg { width: 18px; height: 18px; }
+  .e-ligne-matiere p { font-size: 14px; }
+  .e-gros-bouton { padding: 15px; font-size: 17px; border-radius: 14px; margin-top: 14px; }
+
+  .e-duo { gap: 14px; }
+  .e-semaine { padding: 14px 18px; }
+  .e-semaine > div { gap: 10px; font-size: 14px; }
+  .e-semaine > div > svg { width: 24px; height: 24px; }
+  .e-semaine strong { font-size: 26px; }
+  .e-badges { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .e-badge { padding: 16px 10px; gap: 8px; }
+  .e-badge-forme { width: 62px; height: 62px; }
+  .e-badge-forme svg { width: 26px; height: 26px; }
+  .e-badge strong { font-size: 15px; }
+  .e-badge small { font-size: 12px; }
+  .e-tableau { font-size: 14px; }
+  .e-tableau th { font-size: 13px; }
+  .e-tableau th, .e-tableau td { padding: 9px 6px; }
+
+  .e-enfant-ligne { gap: 16px; padding: 12px 0; }
+  .e-enfant-ligne .ecole-avatar { width: 68px; height: 68px; }
+  .e-enfant-ligne h3 { font-size: 20px; gap: 12px; }
+  .e-enfant-ligne p { font-size: 14px; }
+  .e-enfant-ligne > svg { width: 20px; height: 20px; }
+  .e-badge-niveau { font-size: 14px; padding: 3px 10px; border-radius: 8px; }
+  .e-trio { gap: 12px; }
+  .e-trio .e-carte { padding: 14px 16px; gap: 6px; }
+  .e-trio .e-carte > svg { width: 26px; height: 26px; }
+  .e-trio strong { font-size: 21px; }
+  .e-trio span { font-size: 14px; }
+  .e-action { gap: 14px; padding: 12px 16px; font-size: 17px; }
+  .e-action-icone { width: 50px; height: 42px; border-radius: 10px; }
+  .e-action-icone svg { width: 22px; height: 22px; }
+  .e-avatars-choix img { width: 64px; height: 64px; }
+  .e-enfants-choix { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .e-enfant-carte { padding: 18px 14px; gap: 10px; }
+  .e-enfant-carte .ecole-avatar { width: 80px; height: 80px; }
+  .e-enfant-carte strong { font-size: 18px; }
+  .e-faq details { padding: 13px 18px; border-radius: 14px; margin-bottom: 10px; }
+  .e-faq summary { font-size: 16px; }
+  .e-faq p { font-size: 15px; }
+
+  /* Tailles écrites directement dans certaines pages (profil, parent) */
+  .ecole-contenu h1[style] { font-size: 28px !important; }
+  .ecole-contenu h2[style] { font-size: 22px !important; }
+  .ecole-contenu p[style] { font-size: 15px !important; }
+  .ecole-contenu .e-carte > .ecole-avatar { width: 76px; height: 76px; }
+}
+
 /* ===== Tablette ===== */
-@media (max-width: 1280px) {
+@media (min-width: 761px) and (max-width: 1180px) {
   .e-tdb { grid-template-columns: minmax(0, 1fr); }
   .e-colonne { display: grid; grid-template-columns: 1fr 1fr; }
   .e-colonne .e-illustration { display: none; }
-  .e-reprendre-image { width: 300px; }
+  .e-reprendre-image { width: 220px; }
 }
-@media (max-width: 1100px) {
-  .ecole-coque { grid-template-columns: 96px minmax(0, 1fr); }
+@media (min-width: 761px) and (max-width: 1024px) {
+  .ecole-coque { grid-template-columns: 76px minmax(0, 1fr); }
   .ecole-menu { padding: 24px 10px; align-items: center; }
   .ecole-menu-marque span, .ecole-menu nav a { font-size: 0; }
-  .ecole-menu nav a { justify-content: center; padding: 14px; gap: 0; }
-  .ecole-menu nav a svg { width: 28px; height: 28px; }
+  .ecole-menu nav a { justify-content: center; padding: 11px; gap: 0; }
+  .ecole-menu nav a svg { width: 22px; height: 22px; }
   .ecole-aide span, .ecole-aide > svg:last-child { display: none; }
   .ecole-aide { justify-content: center; }
-  .ecole-titre-plateforme strong { font-size: 30px; }
+  .ecole-titre-plateforme strong { font-size: 22px; }
   .e-stats { grid-template-columns: 1fr 1fr; }
   .e-stat-progression { grid-column: 1 / -1; }
 }
