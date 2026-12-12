@@ -6,6 +6,9 @@ import { chargerReglages } from '@/lib/site/charger';
 import { cssTheme } from '@/lib/site/defauts';
 import './globals.css';
 
+// Les réglages du site (menu, couleurs) sont lus à chaque visite : pas de page figée au déploiement
+export const dynamic = 'force-dynamic';
+
 const nunito = Nunito({ subsets: ['latin'], weight: ['300', '400', '600', '700', '800'] });
 
 export const metadata = {
