@@ -195,9 +195,9 @@ export default async function Accueil() {
           </div>
           <div className="carte" style={{ borderTop: '8px solid var(--soleil)' }}>
             <h3>Cours particulier en ligne</h3>
-            <p className="offre-prix" style={{ fontSize: 24 }}>Tarif à renseigner</p>
-            <p>45 minutes de cours individuel en ligne.</p>
-            <Link href="/#services" className="bouton bouton-contour" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>En savoir plus</Link>
+            <p className="offre-prix" style={{ fontSize: 24 }}>Sur mesure</p>
+            <p>45 minutes de cours individuel en ligne. Le tarif est défini ensemble au téléphone, selon les besoins de ton enfant et le nombre de séances.</p>
+            <Link href="/appel-decouverte" className="bouton bouton-contour" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>Réserver l'appel gratuit</Link>
           </div>
         </div>
       </section>
