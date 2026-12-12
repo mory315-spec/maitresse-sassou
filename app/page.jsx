@@ -11,6 +11,12 @@ const expertise = [
   { titre: 'Quatre matières', couleur: 'var(--vert)', points: ['Français', 'Anglais', 'Arabe', 'Mathématiques'] },
 ];
 
+const inquietudes = [
+  { titre: 'Le français', couleur: 'var(--corail)', texte: "Tu as peur que ton enfant prenne du retard en français parce qu'il ne le pratique plus assez à l'école." },
+  { titre: "L'intégration", couleur: 'var(--menthe)', texte: "Tu crains qu'il ait du mal à s'intégrer dans une nouvelle école, une nouvelle langue et une nouvelle culture." },
+  { titre: 'Les systèmes scolaires', couleur: 'var(--soleil)', texte: "Tu as peur qu'il se perde entre plusieurs langues et plusieurs systèmes scolaires différents." },
+];
+
 const Ic = ({ children }) => <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>;
 const ACCOMPAGNEMENTS = [
   { id: 'ecriture', titre: "Apprentissage de l'écriture", texte: "Pour l'enfant qui n'a pas encore appris à écrire ou qui a des difficultés, en cursive ou en script.", fond: '#F0876A', couleurIcone: '#fff', pastille: '#FBE0D6', textePastille: '#8A3B2F', icone: <Ic><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6" /><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 8 16l1.2-4z" /></Ic> },
@@ -61,29 +67,18 @@ export default async function Accueil() {
         </div>
       </section>
 
-      {/* SassouSchool */}
-      <section className="conteneur" style={{ paddingBottom: 72 }}>
-        <div className="bloc-ecole">
-          <div className="bloc-ecole-texte">
-            <p className="bloc-ecole-surtitre">L'école en ligne</p>
-            <h2>SassouSchool</h2>
-            <p className="bloc-ecole-intro">Tout un univers pour apprendre, s'entraîner et progresser du CP au CM2.</p>
-            <ul className="bloc-ecole-atouts">
-              <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg>Leçons</li>
-              <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z" /></svg>Exercices</li>
-              <li><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="1" /><rect x="9.75" y="8" width="4.5" height="13" rx="1" /><rect x="16.5" y="3" width="4.5" height="18" rx="1" /></svg>Suivi scolaire</li>
-            </ul>
-            <div className="bloc-ecole-niveaux">
-              {[['CP', '#F6CDBF'], ['CE1', '#F7DF96'], ['CE2', '#CFE6DA'], ['CM1', '#F6CDBF'], ['CM2', '#CFE6DA']].map(([n, c]) => <Link key={n} href="/sassouschool" style={{ background: c }}>{n}</Link>)}
-            </div>
-            <Link href="/ecole" className="bouton bloc-ecole-bouton">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></svg>
-              Entrer dans SassouSchool
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-            </Link>
-            <Link href="/connexion?suite=/ecole" className="bloc-ecole-connexion">Déjà inscrit ? Se connecter</Link>
+      {/* Inquiétudes */}
+      <section className="section" style={{ position: 'relative', background: 'var(--peche)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+          <h2 className="section-titre">Tu te reconnais dans <strong>l'une de ces inquiétudes</strong> ?</h2>
+          <div className="grille">
+            {inquietudes.map((i) => (
+              <div key={i.titre} className="carte" style={{ background: 'var(--fond)', borderTop: `8px solid ${i.couleur}` }}>
+                <h3>{i.titre}</h3>
+                <p>{i.texte}</p>
+              </div>
+            ))}
           </div>
-          <img src="/sassouschool-mascottes.jpg" alt="Le renard et la chouette, mascottes de SassouSchool, lisent un livre" className="bloc-ecole-image" width="500" height="290" />
         </div>
       </section>
 
