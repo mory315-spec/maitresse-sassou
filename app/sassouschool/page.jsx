@@ -37,9 +37,12 @@ export default async function SassouSchool() {
           <div className="ecole-chiffres">
             <span><strong>5</strong> classes, du CP au CM2</span>
             {total > 0 && <span><strong>{total}</strong> leçons avec quiz</span>}
-            <span><strong>Accès libre</strong> pour le moment</span>
+            <span><strong>Un compte parent</strong> pour tous vos enfants</span>
           </div>
-          <Link href="/programmes" className="bouton bouton-clair" style={{ alignSelf: 'flex-start' }}>Choisir la classe de mon enfant</Link>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <Link href="/ecole" className="bouton bouton-clair">Entrer dans SassouSchool</Link>
+            <Link href="/inscription" className="bouton" style={{ border: '2px solid #fff' }}>Créer un compte parent</Link>
+          </div>
         </div>
       </section>
 
@@ -82,7 +85,7 @@ export default async function SassouSchool() {
           <p style={{ color: 'var(--titre)' }}>Tu veux un accompagnement en plus du programme ? Maîtresse Sassou donne aussi des cours particuliers en direct.</p>
           <Link href="/appel-decouverte" className="bouton">Réserver un appel gratuit</Link>
         </div>
-        <Link href="/programmes" className="bouton" style={{ alignSelf: 'center' }}>Voir les programmes →</Link>
+        <Link href="/ecole" className="bouton" style={{ alignSelf: 'center' }}>Entrer dans SassouSchool →</Link>
       </section>
     </main>
   );

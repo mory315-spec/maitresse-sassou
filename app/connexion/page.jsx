@@ -40,6 +40,7 @@ export default function Connexion() {
         <button className="bouton" disabled={etat === 'envoi'}>{etat === 'envoi' ? 'Connexion…' : 'Se connecter'}</button>
         {etat === 'erreur' && <p role="alert">Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.</p>}
       </form>
+      <p className="petit">Pas encore de compte ? <a href="/inscription">Créer un compte parent</a></p>
       <div className="connexion-premiere-fois">
         <p className="petit">Compte déjà créé mais pas encore de mot de passe ? Utilise une seule fois ton ancien lien de connexion, puis définis ton mot de passe dans « Mon espace ».</p>
         <button type="button" className="lien" onClick={premiereConnexion} disabled={etat === 'envoi-lien'}>Recevoir mon lien de première connexion</button>

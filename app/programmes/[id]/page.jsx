@@ -13,6 +13,8 @@ import PresentationProgramme from '@/components/PresentationProgramme';
 export default async function ParcoursEleve({ params, searchParams }) {
   const { id } = await params;
   const { lecon: leconDemandee, enfant: enfantDemande } = await searchParams;
+  // Les leçons se suivent désormais dans SassouSchool (compte parent)
+  if (leconDemandee) redirect(`/ecole/lecons/${leconDemandee}`);
   const moi = await utilisateurConnecte();
   if (!moi && !PROGRAMMES_OUVERTS) redirect(`/connexion?suite=/programmes/${id}`);
   const admin = moi?.profil?.role === 'admin';
@@ -37,7 +39,7 @@ export default async function ParcoursEleve({ params, searchParams }) {
   if (!leconDemandee && !enfantDemande) {
     const v = enfant ? await etapesValidees(enfant.id) : new Set();
     const suite = etapes[enfant ? premiereOuverte(etapes, v) : 0];
-    return <PresentationProgramme parcours={parcours} lienDebut={`/programmes/${id}?lecon=${suite.id}${enfant ? `&enfant=${enfant.id}` : ''}`} />;
+    return <PresentationProgramme parcours={parcours} lienDebut={`/ecole/lecons/${suite.id}`} />;
   }
 
   const validees = enfant ? await etapesValidees(enfant.id) : new Set();

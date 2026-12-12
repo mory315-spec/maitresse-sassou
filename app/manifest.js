@@ -2,8 +2,8 @@ export default function manifest() {
   return {
     name: 'Maîtresse Sassou · SassouSchool',
     short_name: 'SassouSchool',
-    description: 'Programmes, cours et planning Maîtresse Sassou',
-    start_url: '/espace',
+    description: "SassouSchool, l'école en ligne de Maîtresse Sassou",
+    start_url: '/ecole',
     scope: '/',
     display: 'standalone',
     background_color: '#FFF8EE',

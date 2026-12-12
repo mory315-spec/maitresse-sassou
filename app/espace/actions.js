@@ -34,5 +34,6 @@ export async function modifierProfil(formData) {
 export async function deconnexion(formData) {
   const { supabase } = await connecte();
   await supabase.auth.signOut();
-  redirect(formData?.get?.('vers') === 'admin' ? '/connexion?suite=/admin' : '/');
+  const vers = formData?.get?.('vers');
+  redirect(vers === 'admin' ? '/connexion?suite=/admin' : vers === 'ecole' ? '/connexion?suite=/ecole' : '/');
 }
