@@ -132,6 +132,26 @@ export default async function Accueil() {
       </section>
 
 
+      {/* Livrets */}
+      <section id="livrets" className="section" style={{ position: 'relative', background: 'var(--peche)' }}>
+        <div className="conteneur livrets-accueil">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}>
+            <h2 style={{ fontSize: 36 }}>Des <strong>livrets d'apprentissage</strong> pour progresser</h2>
+            <p style={{ fontSize: 18 }}>Des livrets pédagogiques du CP au CE2, à retrouver dans la boutique. Le CM1 et le CM2 arrivent bientôt.</p>
+            <Link href="/boutique" className="bouton">Voir les livrets</Link>
+          </div>
+          <Link href="/boutique" className="carte livrets-accueil-carte" aria-label="Voir les livrets dans la boutique">
+            <div className="livrets-accueil-couvertures">
+              {['francais-1', 'maths-1', 'anglais'].map((m) => (
+                <img key={m} src={`/livrets/couverture-cp-${m}.jpg`} alt="" width="683" height="1000" loading="lazy" />
+              ))}
+            </div>
+            <h3>Les livrets de Maîtresse Sassou</h3>
+            <p className="petit">Français, mathématiques et anglais, à imprimer à la maison.</p>
+          </Link>
+        </div>
+      </section>
+
       {/* Accompagnements */}
       <section id="services" className="accomp">
         <div className="conteneur">
@@ -170,26 +190,6 @@ export default async function Accueil() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Livrets */}
-      <section id="livrets" className="section" style={{ position: 'relative', background: 'var(--peche)' }}>
-        <div className="conteneur livrets-accueil">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}>
-            <h2 style={{ fontSize: 36 }}>Des <strong>livrets d'apprentissage</strong> pour progresser</h2>
-            <p style={{ fontSize: 18 }}>Des livrets pédagogiques du CP au CE2, à retrouver dans la boutique. Le CM1 et le CM2 arrivent bientôt.</p>
-            <Link href="/boutique" className="bouton">Voir les livrets</Link>
-          </div>
-          <Link href="/boutique" className="carte livrets-accueil-carte" aria-label="Voir les livrets dans la boutique">
-            <div className="livrets-accueil-couvertures">
-              {['francais-1', 'maths-1', 'anglais'].map((m) => (
-                <img key={m} src={`/livrets/couverture-cp-${m}.jpg`} alt="" width="683" height="1000" loading="lazy" />
-              ))}
-            </div>
-            <h3>Les livrets de Maîtresse Sassou</h3>
-            <p className="petit">Français, mathématiques et anglais, à imprimer à la maison.</p>
-          </Link>
         </div>
       </section>
 
