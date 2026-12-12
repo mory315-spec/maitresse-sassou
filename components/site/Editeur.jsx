@@ -347,8 +347,8 @@ export default function Editeur({ accueil: a0, theme: t0 }) {
           <button type="button" className={appareil === 'mobile' ? 'actif' : ''} onClick={() => setAppareil('mobile')} title="Téléphone">📱</button>
         </div>
         <div className="ed-droite">
-          <button type="button" className="ed-icone-btn" title="Annuler" disabled={!avant.current.length} onClick={annuler}>↶</button>
-          <button type="button" className="ed-icone-btn" title="Rétablir" disabled={!apres.current.length} onClick={retablir}>↷</button>
+          <button type="button" className="ed-icone-btn" title="Annuler (Ctrl+Z)" disabled={!avant.current.length} onClick={annuler}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></svg></button>
+          <button type="button" className="ed-icone-btn" title="Rétablir" disabled={!apres.current.length} onClick={retablir}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 14 5-5-5-5" /><path d="M20 9H9a5 5 0 0 0 0 10h3" /></svg></button>
           <a href="/" target="_blank" rel="noreferrer" className="ed-btn">Voir le site</a>
           {statut && <span className="ed-statut">{statut}</span>}
           <button type="button" className="ed-enregistrer" disabled={!modifie || statut === 'Enregistrement…'} onClick={enregistrer}>Enregistrer</button>
