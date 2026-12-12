@@ -120,22 +120,6 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
 
   return (
     <div className="planning">
-      <aside className="planning-eleves">
-        <h2>Mes élèves</h2>
-        <p className="petit">Glisse un prénom à n'importe quel quart d'heure, ou sur un créneau « Libre ». Tu peux aussi cliquer sur le prénom, puis sur l'heure.</p>
-        {enfants.length === 0 && <p className="petit">Aucun élève pour l'instant.</p>}
-        {enfants.map((e) => (
-          <button key={e.id} type="button" draggable
-            onDragStart={(ev) => { glisse.current = { decalage: H_LIGNE / 2, id: null }; ev.dataTransfer.setData('text/plain', `e:${e.id}`); }}
-            onDragEnd={finGlisse}
-            onClick={() => { setCoursChoisi(null); setEleveChoisi(eleveChoisi === e.id ? null : e.id); }}
-            className={`eleve ${eleveChoisi === e.id ? 'eleve-choisi' : ''}`} aria-pressed={eleveChoisi === e.id}>
-            {e.prenom}{e.niveau ? ` · ${e.niveau}` : ''}
-          </button>
-        ))}
-        <AjoutEleve onAjout={(v) => lancer(ajouterEleve, v, 'Élève ajouté.')} />
-      </aside>
-
       <section className="planning-semaine">
         <div className="planning-barre">
           <div>
@@ -194,75 +178,92 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
           </div>
         )}
 
-        <div className="planning-grille-boite">
-          <div className="grille-temps" ref={grille} style={{ '--h-ligne': `${H_LIGNE}px` }}>
-            <div className="grille-heures" aria-hidden="true">
-              {Array.from({ length: NB }, (_, i) => (
-                <span key={i} className={i % 4 === 0 ? 'tranche-heure' : ''} style={{ height: H_LIGNE }}>{joli(heureDe(i))}</span>
+        <div className="planning-corps">
+          <aside className="planning-eleves">
+            <h2>Mes élèves</h2>
+            <p className="petit">Glisse un prénom à n'importe quel quart d'heure, ou sur un créneau « Libre ». Tu peux aussi cliquer sur le prénom, puis sur l'heure.</p>
+            {enfants.length === 0 && <p className="petit">Aucun élève pour l'instant.</p>}
+            {enfants.map((e) => (
+              <button key={e.id} type="button" draggable
+                onDragStart={(ev) => { glisse.current = { decalage: H_LIGNE / 2, id: null }; ev.dataTransfer.setData('text/plain', `e:${e.id}`); }}
+                onDragEnd={finGlisse}
+                onClick={() => { setCoursChoisi(null); setEleveChoisi(eleveChoisi === e.id ? null : e.id); }}
+                className={`eleve ${eleveChoisi === e.id ? 'eleve-choisi' : ''}`} aria-pressed={eleveChoisi === e.id}>
+                {e.prenom}{e.niveau ? ` · ${e.niveau}` : ''}
+              </button>
+            ))}
+            <AjoutEleve onAjout={(v) => lancer(ajouterEleve, v, 'Élève ajouté.')} />
+          </aside>
+          <div className="planning-grille-boite">
+            <div className="grille-temps" ref={grille} style={{ '--h-ligne': `${H_LIGNE}px` }}>
+              <div className="grille-heures" aria-hidden="true">
+                {Array.from({ length: NB }, (_, i) => (
+                  <span key={i} className={i % 4 === 0 ? 'tranche-heure' : ''} style={{ height: H_LIGNE }}>{joli(heureDe(i))}</span>
+                ))}
+              </div>
+              {colonnes.map((col) => (
+                <div key={col.jour} className="grille-jour">
+                  <h3>{col.libelle}</h3>
+                  <div className="grille-colonne" data-col={col.jour} style={{ height: NB * H_LIGNE }}
+                    onDragOver={(ev) => {
+                      ev.preventDefault();
+                      const i = quartVise(ev);
+                      if (apercu?.jour !== col.jour || apercu?.i !== i) setApercu({ jour: col.jour, i });
+                    }}
+                    onDragLeave={(ev) => { if (!ev.currentTarget.contains(ev.relatedTarget)) setApercu(null); }}
+                    onDrop={(ev) => { ev.preventDefault(); const i = quartVise(ev); const v = ev.dataTransfer.getData('text/plain'); finGlisse(); surQuart(col.jour, i, v); }}>
+                    {Array.from({ length: NB }, (_, i) => (
+                      <button key={i} type="button" className={`quart ${i % 4 === 0 ? 'quart-heure' : ''}`}
+                        aria-label={`${col.libelle} à ${joli(heureDe(i))}`}
+                        onClick={() => surQuart(col.jour, i)}>
+                        <span aria-hidden="true">{joli(heureDe(i))}</span>
+                      </button>
+                    ))}
+                    {apercu?.jour === col.jour && (() => {
+                      const ok = libreA(col.jour, apercu.i);
+                      return (
+                        <div aria-hidden="true" className={`apercu ${ok ? '' : 'apercu-occupe'}`} style={{ top: apercu.i * H_LIGNE, height: (DUREE / PAS) * H_LIGNE }}>
+                          <span>{joli(heureDe(apercu.i))} – {joli(heureDe(apercu.i + DUREE / PAS))}{ok ? '' : ' · occupé'}</span>
+                        </div>
+                      );
+                    })()}
+                    {col.creneaux.map((c) => {
+                      const d = deplace?.id === c.id && deplace.bouge ? deplace : null;
+                      const debutMin = d ? DEBUT * 60 + d.i * PAS : c.minutes;
+                      const haut = ((debutMin - DEBUT * 60) / PAS) * H_LIGNE;
+                      if (haut < 0 || haut >= NB * H_LIGNE) return null;
+                      const fin = debutMin + c.duree;
+                      const ok = d ? librePour(d.jour, d.i, c.id, c.duree) : true;
+                      const appel = c.type === 'decouverte';
+                      const P = pointeur.current;
+                      const dx = d && P ? P.cols.find((k) => k.jour === d.jour).left - P.cols.find((k) => k.jour === col.jour).left : 0;
+                      const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}h${String(m % 60).padStart(2, '0')}`;
+                      return (
+                        <button key={c.id} type="button"
+                          className={`cours ${appel ? 'cours-appel' : ''} ${c.statut === 'reserve' ? 'cours-pris' : 'cours-libre'} ${coursChoisi === c.id ? 'cours-choisi' : ''} ${d ? (ok ? 'cours-deplace' : 'cours-deplace cours-bloque') : ''}`}
+                          style={{ top: haut + 2, height: (c.duree / PAS) * H_LIGNE - 4, transform: dx ? `translateX(${dx}px)` : undefined }}
+                          onPointerDown={(ev) => pointeurBas(ev, c, col.jour)}
+                          onPointerMove={pointeurBouge}
+                          onPointerUp={() => pointeurHaut(c)}
+                          onPointerCancel={() => { pointeur.current = null; setDeplace(null); }}
+                          onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); surCours(c); } }}
+                          onDragOver={(ev) => {
+                            // Un élève glissé depuis la liste sur un créneau libre
+                            if (c.statut === 'libre' && !appel) { ev.preventDefault(); ev.stopPropagation(); setApercu(null); }
+                          }}
+                          onDrop={(ev) => {
+                            const v = ev.dataTransfer.getData('text/plain');
+                            if (v.startsWith('e:') && c.statut === 'libre' && !appel) { ev.preventDefault(); ev.stopPropagation(); finGlisse(); surCours(c, v); }
+                          }}>
+                          <span className="petit cours-heure">{hhmm(debutMin)} – {hhmm(fin)}{ok ? '' : ' · occupé'}</span>
+                          <strong>{appel ? (c.contact?.prenom ? `Appel · ${c.contact.prenom}` : 'Appel libre') : (c.prenom ?? 'Libre')}</strong>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               ))}
             </div>
-            {colonnes.map((col) => (
-              <div key={col.jour} className="grille-jour">
-                <h3>{col.libelle}</h3>
-                <div className="grille-colonne" data-col={col.jour} style={{ height: NB * H_LIGNE }}
-                  onDragOver={(ev) => {
-                    ev.preventDefault();
-                    const i = quartVise(ev);
-                    if (apercu?.jour !== col.jour || apercu?.i !== i) setApercu({ jour: col.jour, i });
-                  }}
-                  onDragLeave={(ev) => { if (!ev.currentTarget.contains(ev.relatedTarget)) setApercu(null); }}
-                  onDrop={(ev) => { ev.preventDefault(); const i = quartVise(ev); const v = ev.dataTransfer.getData('text/plain'); finGlisse(); surQuart(col.jour, i, v); }}>
-                  {Array.from({ length: NB }, (_, i) => (
-                    <button key={i} type="button" className={`quart ${i % 4 === 0 ? 'quart-heure' : ''}`}
-                      aria-label={`${col.libelle} à ${joli(heureDe(i))}`}
-                      onClick={() => surQuart(col.jour, i)}>
-                      <span aria-hidden="true">{joli(heureDe(i))}</span>
-                    </button>
-                  ))}
-                  {apercu?.jour === col.jour && (() => {
-                    const ok = libreA(col.jour, apercu.i);
-                    return (
-                      <div aria-hidden="true" className={`apercu ${ok ? '' : 'apercu-occupe'}`} style={{ top: apercu.i * H_LIGNE, height: (DUREE / PAS) * H_LIGNE }}>
-                        <span>{joli(heureDe(apercu.i))} – {joli(heureDe(apercu.i + DUREE / PAS))}{ok ? '' : ' · occupé'}</span>
-                      </div>
-                    );
-                  })()}
-                  {col.creneaux.map((c) => {
-                    const d = deplace?.id === c.id && deplace.bouge ? deplace : null;
-                    const debutMin = d ? DEBUT * 60 + d.i * PAS : c.minutes;
-                    const haut = ((debutMin - DEBUT * 60) / PAS) * H_LIGNE;
-                    if (haut < 0 || haut >= NB * H_LIGNE) return null;
-                    const fin = debutMin + c.duree;
-                    const ok = d ? librePour(d.jour, d.i, c.id, c.duree) : true;
-                    const appel = c.type === 'decouverte';
-                    const P = pointeur.current;
-                    const dx = d && P ? P.cols.find((k) => k.jour === d.jour).left - P.cols.find((k) => k.jour === col.jour).left : 0;
-                    const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}h${String(m % 60).padStart(2, '0')}`;
-                    return (
-                      <button key={c.id} type="button"
-                        className={`cours ${appel ? 'cours-appel' : ''} ${c.statut === 'reserve' ? 'cours-pris' : 'cours-libre'} ${coursChoisi === c.id ? 'cours-choisi' : ''} ${d ? (ok ? 'cours-deplace' : 'cours-deplace cours-bloque') : ''}`}
-                        style={{ top: haut + 2, height: (c.duree / PAS) * H_LIGNE - 4, transform: dx ? `translateX(${dx}px)` : undefined }}
-                        onPointerDown={(ev) => pointeurBas(ev, c, col.jour)}
-                        onPointerMove={pointeurBouge}
-                        onPointerUp={() => pointeurHaut(c)}
-                        onPointerCancel={() => { pointeur.current = null; setDeplace(null); }}
-                        onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); surCours(c); } }}
-                        onDragOver={(ev) => {
-                          // Un élève glissé depuis la liste sur un créneau libre
-                          if (c.statut === 'libre' && !appel) { ev.preventDefault(); ev.stopPropagation(); setApercu(null); }
-                        }}
-                        onDrop={(ev) => {
-                          const v = ev.dataTransfer.getData('text/plain');
-                          if (v.startsWith('e:') && c.statut === 'libre' && !appel) { ev.preventDefault(); ev.stopPropagation(); finGlisse(); surCours(c, v); }
-                        }}>
-                        <span className="petit cours-heure">{hhmm(debutMin)} – {hhmm(fin)}{ok ? '' : ' · occupé'}</span>
-                        <strong>{appel ? (c.contact?.prenom ? `Appel · ${c.contact.prenom}` : 'Appel libre') : (c.prenom ?? 'Libre')}</strong>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
         <div className="planning-mobile">
