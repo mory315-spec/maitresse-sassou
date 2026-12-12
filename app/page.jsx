@@ -11,12 +11,6 @@ const inquietudes = [
   { titre: 'Les systèmes scolaires', couleur: 'var(--soleil)', texte: "Tu as peur qu'il se perde entre plusieurs langues et plusieurs systèmes scolaires différents." },
 ];
 
-const etapes = [
-  { titre: 'Tu choisis un créneau', texte: 'Tu réserves un créneau libre dans le planning, directement sur le site, et tu reçois une confirmation.' },
-  { titre: 'Ton enfant se connecte', texte: 'Le jour du cours, ton enfant rejoint la séance depuis son espace SassouSchool, sans chercher de lien.' },
-  { titre: 'Tu suis ses progrès', texte: 'Après chaque séance, tu retrouves un court bilan et les exercices conseillés pour la semaine.' },
-];
-
 const expertise = [
   { titre: 'Tous les systèmes scolaires', couleur: 'var(--corail)', points: ['Écoles françaises', 'Écoles britanniques', 'Écoles bilingues et trilingues'] },
   { titre: "Chaque enfant tel qu'il est", couleur: 'var(--soleil)', points: ['Enfants à haut potentiel (HPI, HPE)', 'Enfants avec un TDAH', 'Enfants avec des troubles dys'] },
@@ -139,27 +133,6 @@ export default async function Accueil() {
                 <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>{e.points.map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Cours en direct */}
-      <section id="cours" className="section" style={{ position: 'relative', background: 'var(--vert)', color: 'var(--fond)' }}>
-        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
-          <h2 className="section-titre" style={{ color: 'var(--fond)' }}>Comment ça <strong>fonctionne</strong> ?</h2>
-          <div className="grille etapes-cours">
-            {etapes.map((e, n) => (
-              <div key={e.titre} className="etape-cours">
-                <p className="etape-numero">{n + 1}</p>
-                <div>
-                <h3 style={{ color: 'var(--fond)', fontSize: 20 }}>{e.titre}</h3>
-                <p>{e.texte}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Link href="/appel-decouverte" className="bouton bouton-clair">Voir les créneaux disponibles</Link>
           </div>
         </div>
       </section>
