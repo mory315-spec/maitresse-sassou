@@ -375,3 +375,19 @@ p { margin: 0; }
 .livrets-matiere-titre span { font-size: 14px; font-weight: 400; color: var(--texte); }
 .livrets-matiere .livrets-grille { grid-template-columns: repeat(auto-fill, minmax(190px, 220px)); }
 @media (max-width: 520px) { .livrets-matiere .livrets-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Boutique : choix de la classe */
+.livrets-entete { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; justify-content: space-between; }
+.livrets-entete > div { flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px; }
+.livrets-mascottes { width: 300px; max-width: 100%; height: auto; border-radius: 20px; mix-blend-mode: multiply; }
+.niveaux-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.niveau-carte { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 14px; background: var(--blanc); border: 1px solid #ece4d8; border-radius: 20px; text-align: center; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+.niveau-carte:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.07); }
+.niveau-pastille { font-weight: 800; font-size: 26px; padding: 4px 22px; border-radius: 999px; }
+.niveau-age { color: var(--titre); }
+.niveau-compte { display: flex; flex-direction: column; gap: 2px; background: var(--peche); border-radius: 12px; padding: 8px 10px; width: 100%; font-size: 12px; }
+.niveau-compte strong { font-size: 17px; color: var(--titre); }
+.niveau-bouton { width: 100%; padding: 10px; font-size: 15px; }
+.livrets-atouts { list-style: none; margin: 8px 0 0; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-around; background: var(--blanc); border: 1px solid #ece4d8; border-radius: 16px; }
+.livrets-atouts li { display: flex; align-items: center; gap: 10px; color: var(--titre); }
+@media (max-width: 520px) { .niveaux-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .livrets-mascottes { width: 200px; } }
