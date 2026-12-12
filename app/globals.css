@@ -292,3 +292,26 @@ p { margin: 0; }
   #programmes .carte-lien p { overflow-wrap: break-word; }
   #services .bouton { width: 100%; }
 }
+
+/* Accueil V2 : étapes, livrets, offres, FAQ */
+.etape-cours { display: flex; flex-direction: column; gap: 10px; }
+.etape-cours > div { display: flex; flex-direction: column; gap: 8px; }
+.etape-numero { font-size: 40px; font-weight: 800; line-height: 1; color: var(--jaune); }
+.livrets-accueil { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.livrets-accueil > div { flex: 1 1 320px; }
+.livrets-accueil-carte { flex: 1 1 320px; align-items: center; text-align: center; text-decoration: none; color: inherit; }
+.livrets-accueil-couvertures { display: flex; justify-content: center; gap: 12px; }
+.livrets-accueil-couvertures img { width: 30%; max-width: 110px; height: auto; border-radius: 8px; box-shadow: 0 6px 16px rgba(43,58,85,.14); }
+.offres-accueil { grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; }
+.offre-prix { font-size: 32px; font-weight: 800; color: var(--titre); }
+.faq-accueil { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.faq-question { padding: 20px 24px; gap: 0; }
+.faq-question summary { cursor: pointer; font-weight: 700; color: var(--titre); list-style-position: outside; }
+.faq-question[open] summary { margin-bottom: 10px; }
+@media (max-width: 760px) {
+  .etape-cours { flex-direction: row; align-items: flex-start; gap: 14px; }
+  .etape-numero { font-size: 30px; }
+  .livrets-accueil { gap: 20px; }
+  .faq-accueil { grid-template-columns: minmax(0,1fr); }
+  .offres-accueil { grid-template-columns: minmax(0,1fr) !important; }
+}

@@ -29,6 +29,14 @@ const services = [
   { titre: 'Apprendre à lire en anglais', couleur: 'var(--vert)', texte: "Pour l'enfant qui débute en lecture en anglais ou qui veut se renforcer." },
 ];
 
+const faq = [
+  { question: 'Comment se déroule un cours en ligne ?', reponse: "Le cours dure 45 minutes, en direct sur Zoom, en tête-à-tête avec ton enfant. Tu reçois le lien de connexion par e-mail avant la séance." },
+  { question: 'Mon enfant est dans une école britannique, est-ce adapté ?', reponse: "Oui. J'accompagne les enfants scolarisés dans les écoles françaises, britanniques, bilingues et trilingues, et j'adapte le travail à ce qu'ils font en classe." },
+  { question: 'Quel matériel faut-il prévoir ?', reponse: "Un ordinateur ou une tablette avec une caméra et un micro, une connexion internet, et de quoi écrire : un cahier, un crayon et une gomme." },
+  { question: 'Comment suivre les progrès de mon enfant ?', reponse: "Après chaque séance, je te fais un court bilan et je te conseille des exercices pour la semaine. Dans les programmes, ton enfant voit les étapes qu'il a terminées." },
+  { question: 'Est-il possible de déplacer une séance ?', reponse: "Oui. Préviens-moi le plus tôt possible par WhatsApp ou par e-mail, et nous choisissons ensemble un autre créneau." },
+  { question: 'Comment fonctionnent les programmes et les livrets ?', reponse: "Les programmes se suivent en ligne : ton enfant lit une leçon, puis fait un petit quiz pour passer à l'étape suivante. Les livrets sont des PDF illustrés à imprimer, avec les exercices et les corrigés." },
+];
 
 export default async function Accueil() {
   const supabase = await supabaseServeur();
@@ -76,6 +84,73 @@ export default async function Accueil() {
           </div>
         </div>
       </section>
+      {/* À propos */}
+      <section id="apropos" className="conteneur section" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
+        <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
+          <img src="/sassou-classe-ia.jpg" alt="Une enseignante accompagne des élèves en classe" loading="lazy" style={{ display: 'block', width: 360, maxWidth: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: '50%' }} />
+        </div>
+        <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <h2 style={{ fontSize: 36 }}>Moi, c'est <strong>Maîtresse Sassou</strong>.</h2>
+          <p style={{ fontSize: 18 }}>Je suis enseignante, spécialisée dans la scolarité des enfants français expatriés en milieu international, et je suis moi-même maman expatriée depuis plusieurs années.</p>
+          <p style={{ fontSize: 18 }}>Je connais bien cette réalité, parce que je vois ces situations chaque jour : entre plusieurs langues, plusieurs systèmes scolaires et plusieurs cultures, les enfants peuvent vite se sentir en difficulté.</p>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="conteneur section" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <h2 className="section-titre">Mes <strong>services</strong></h2>
+        <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
+          {services.map((x) => (
+            <div key={x.titre} className="carte">
+              <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: '50%', background: x.couleur }} />
+              <h3 style={{ color: 'var(--titre)' }}>{x.titre}</h3>
+              <p>{x.texte}</p>
+              <span className="petit" style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--brique)' }}>Cours particulier en ligne</span>
+              <Link href="/appel-decouverte" className="bouton bouton-contour" style={{ textAlign: 'center' }}>Demander un appel gratuit de 15 min</Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pourquoi choisir */}
+      <section id="pourquoi" className="section" style={{ position: 'relative', background: 'var(--menthe-clair)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
+            <h2 className="section-titre">Pourquoi choisir <strong>mon accompagnement</strong> ?</h2>
+            <p style={{ fontSize: 18, color: 'var(--titre)' }}>Une expertise dédiée aux enfants expatriés.</p>
+          </div>
+          <div className="grille">
+            {expertise.map((e) => (
+              <div key={e.titre} className="carte" style={{ borderTop: `8px solid ${e.couleur}` }}>
+                <h3>{e.titre}</h3>
+                <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>{e.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cours en direct */}
+      <section id="cours" className="section" style={{ position: 'relative', background: 'var(--vert)', color: 'var(--fond)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+          <h2 className="section-titre" style={{ color: 'var(--fond)' }}>Comment ça <strong>fonctionne</strong> ?</h2>
+          <div className="grille etapes-cours">
+            {etapes.map((e, n) => (
+              <div key={e.titre} className="etape-cours">
+                <p className="etape-numero">{n + 1}</p>
+                <div>
+                <h3 style={{ color: 'var(--fond)', fontSize: 20 }}>{e.titre}</h3>
+                <p>{e.texte}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <Link href="/appel-decouverte" className="bouton bouton-clair">Voir les créneaux disponibles</Link>
+          </div>
+        </div>
+      </section>
+
       {/* Programmes du CP au CM2 */}
       <section id="programmes" className="conteneur" style={{ position: 'relative', paddingTop: 96, paddingBottom: 96, display: 'flex', flexDirection: 'column', gap: 32 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', textAlign: 'center' }}>
@@ -102,85 +177,87 @@ export default async function Accueil() {
       </section>
 
 
-      {/* À propos */}
-      <section id="apropos" className="conteneur section" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
-        <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
-          <img src="/sassou-classe-ia.jpg" alt="Une enseignante accompagne des élèves en classe" loading="lazy" style={{ display: 'block', width: 360, maxWidth: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: '50%' }} />
-        </div>
-        <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <h2 style={{ fontSize: 36 }}>Moi, c'est <strong>Maîtresse Sassou</strong>.</h2>
-          <p style={{ fontSize: 18 }}>Je suis enseignante, spécialisée dans la scolarité des enfants français expatriés en milieu international, et je suis moi-même maman expatriée depuis plusieurs années.</p>
-          <p style={{ fontSize: 18 }}>Je connais bien cette réalité, parce que je vois ces situations chaque jour : entre plusieurs langues, plusieurs systèmes scolaires et plusieurs cultures, les enfants peuvent vite se sentir en difficulté.</p>
-        </div>
-      </section>
-
-      {/* Pourquoi choisir */}
-      <section id="pourquoi" className="section" style={{ position: 'relative', background: 'var(--menthe-clair)' }}>
-        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
-            <h2 className="section-titre">Pourquoi choisir <strong>mon accompagnement</strong> ?</h2>
-            <p style={{ fontSize: 18, color: 'var(--titre)' }}>Une expertise dédiée aux enfants expatriés.</p>
+      {/* Livrets */}
+      <section id="livrets" className="section" style={{ position: 'relative', background: 'var(--peche)' }}>
+        <div className="conteneur livrets-accueil">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}>
+            <h2 style={{ fontSize: 36 }}>Des <strong>livrets d'apprentissage</strong> pour progresser</h2>
+            <p style={{ fontSize: 18 }}>Des supports pédagogiques du CP au CM2, à retrouver dans la boutique.</p>
+            <Link href="/boutique" className="bouton">Voir les livrets</Link>
           </div>
-          <div className="grille">
-            {expertise.map((e) => (
-              <div key={e.titre} className="carte" style={{ borderTop: `8px solid ${e.couleur}` }}>
-                <h3>{e.titre}</h3>
-                <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>{e.points.map((x) => <li key={x}>{x}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section id="services" className="conteneur section" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 36 }}>
-        <h2 className="section-titre">Mes <strong>services</strong></h2>
-        <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
-          {services.map((x) => (
-            <div key={x.titre} className="carte">
-              <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: '50%', background: x.couleur }} />
-              <h3 style={{ color: 'var(--titre)' }}>{x.titre}</h3>
-              <p>{x.texte}</p>
-              <span className="petit" style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--brique)' }}>Cours particulier en ligne</span>
-              <Link href="/appel-decouverte" className="bouton bouton-contour" style={{ textAlign: 'center' }}>Demander un appel gratuit de 15 min</Link>
+          <Link href="/boutique" className="carte livrets-accueil-carte" aria-label="Voir les livrets dans la boutique">
+            <div className="livrets-accueil-couvertures">
+              {['francais', 'maths', 'anglais'].map((m) => (
+                <img key={m} src={`/livrets/couverture-cp-${m}.jpg`} alt="" width="683" height="1000" loading="lazy" />
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Cours en direct */}
-      <section id="cours" className="section" style={{ position: 'relative', background: 'var(--vert)', color: 'var(--fond)' }}>
-        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
-          <h2 className="section-titre" style={{ color: 'var(--fond)' }}>Comment se passent <strong>les cours en direct</strong> ?</h2>
-          <div className="grille">
-            {etapes.map((e, n) => (
-              <div key={e.titre} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <p style={{ fontSize: 40, fontWeight: 800, color: 'var(--jaune)' }}>{n + 1}</p>
-                <h3 style={{ color: 'var(--fond)', fontSize: 20 }}>{e.titre}</h3>
-                <p>{e.texte}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            {/* Le lien vers la réservation sera branché à l'étape 3 */}
-            <Link href="/espace" className="bouton bouton-clair">Voir les créneaux disponibles</Link>
-          </div>
+            <h3>Les livrets de Maîtresse Sassou</h3>
+            <p className="petit">Français, mathématiques et anglais, du CP au CM2, à imprimer à la maison.</p>
+          </Link>
         </div>
       </section>
 
       {/* Avis des parents */}
-      {avis.length > 0 && (
-        <section id="avis" className="conteneur section" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 32 }}>
+      <section id="avis" className="section" style={{ position: 'relative', background: 'var(--menthe-clair)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
-            <h2 className="section-titre">Ce que disent <strong>les parents</strong></h2>
-            <p style={{ fontSize: 18, color: 'var(--titre)' }}><strong>5 / 5</strong> sur {nbAvis} avis de parents</p>
+            <h2 className="section-titre">Ils me font <strong>confiance</strong></h2>
+            <p style={{ fontSize: 18, color: 'var(--titre)' }}>{avis.length ? <><strong>5 / 5</strong> sur {nbAvis} avis de parents</> : 'Les témoignages des parents'}</p>
           </div>
-          <ListeAvis avis={avis} />
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Link href="/avis" className="bouton bouton-contour">Lire tous les avis</Link>
+          {avis.length > 0 ? (
+            <>
+              <ListeAvis avis={avis} />
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <Link href="/avis" className="bouton bouton-contour">Lire tous les avis</Link>
+              </div>
+            </>
+          ) : (
+            <div className="grille">
+              {[1, 2, 3].map((n) => (
+                <figure key={n} className="carte" style={{ margin: 0 }}>
+                  <span aria-hidden="true" style={{ fontSize: 44, lineHeight: 1, color: 'var(--menthe)', fontWeight: 800 }}>“</span>
+                  <blockquote style={{ margin: 0 }}>Emplacement pour un témoignage authentique.</blockquote>
+                  <figcaption className="petit">Avis à intégrer</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Offres */}
+      <section id="offres" className="conteneur section" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <h2 className="section-titre">Un accompagnement <strong>adapté à ton enfant</strong></h2>
+        <div className="grille offres-accueil">
+          <div className="carte" style={{ borderTop: '8px solid var(--menthe)' }}>
+            <h3>Appel découverte</h3>
+            <p className="offre-prix">Gratuit</p>
+            <p>15 minutes pour échanger sur les besoins de ton enfant.</p>
+            <Link href="/appel-decouverte" className="bouton" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>Réserver un appel gratuit</Link>
           </div>
-        </section>
-      )}
+          <div className="carte" style={{ borderTop: '8px solid var(--soleil)' }}>
+            <h3>Cours particulier en ligne</h3>
+            <p className="offre-prix" style={{ fontSize: 24 }}>Tarif à renseigner</p>
+            <p>45 minutes de cours individuel en ligne.</p>
+            <Link href="/#services" className="bouton bouton-contour" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>En savoir plus</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Questions fréquentes */}
+      <section id="faq" className="section" style={{ position: 'relative', background: 'var(--menthe-clair)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+          <h2 className="section-titre">Tes <strong>questions fréquentes</strong></h2>
+          <div className="faq-accueil">
+            {faq.map((q) => (
+              <details key={q.question} className="carte faq-question">
+                <summary>{q.question}</summary>
+                <p>{q.reponse}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Contact */}
       <section className="section" style={{ position: 'relative', background: 'var(--jaune)' }}>
