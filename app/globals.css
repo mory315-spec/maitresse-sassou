@@ -473,3 +473,24 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
 .ecole-niveau strong { font-size: 34px; line-height: 1; }
 .niveau-bientot { opacity: .6; cursor: default; }
 .niveau-bientot:hover { transform: none; box-shadow: none; }
+
+/* Bloc SassouSchool de l'accueil */
+.bloc-ecole { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; background: #F7F0E6; border: 1px solid #EDE3D4; border-radius: 28px; padding: 34px 48px; }
+.bloc-ecole-texte { flex: 1 1 420px; max-width: 580px; display: flex; flex-direction: column; }
+.bloc-ecole-surtitre { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--vert); }
+.bloc-ecole h2 { margin: 6px 0 8px; font-size: clamp(32px, 4vw, 42px); font-weight: 900; color: var(--vert); line-height: 1.05; }
+.bloc-ecole-intro { margin: 0; font-size: 17px; color: #1F2A4D; line-height: 1.45; }
+.bloc-ecole-atouts { list-style: none; margin: 20px 0 0; padding: 0 0 18px; display: flex; flex-wrap: wrap; gap: 12px 48px; border-bottom: 1px solid #E3D7C5; }
+.bloc-ecole-atouts li { display: flex; align-items: center; gap: 12px; font-size: 16px; color: #1F2A4D; }
+.bloc-ecole-atouts svg { color: var(--vert); }
+.bloc-ecole-niveaux { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 20px 0 16px; }
+.bloc-ecole-niveaux a { text-align: center; padding: 10px 0; border-radius: 10px; font-weight: 700; color: #1F2A4D; text-decoration: none; }
+.bloc-ecole-bouton { display: flex !important; align-items: center; justify-content: center; gap: 12px; border-radius: 999px !important; padding: 15px 20px !important; font-size: 17px; font-weight: 700; }
+.bloc-ecole-connexion { align-self: center; margin-top: 12px; font-size: 14px; color: var(--vert); text-decoration: underline; }
+.bloc-ecole-image { flex: 1 1 320px; max-width: 500px; width: 100%; height: auto; display: block; margin: 0 auto; mix-blend-mode: multiply; }
+@media (max-width: 760px) {
+  .bloc-ecole { padding: 24px 20px; border-radius: 22px; }
+  .bloc-ecole-image { order: -1; max-width: 340px; }
+  .bloc-ecole-atouts { gap: 10px 22px; }
+  .bloc-ecole-niveaux { gap: 8px; }
+}
