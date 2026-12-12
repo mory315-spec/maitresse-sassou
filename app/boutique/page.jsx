@@ -104,6 +104,15 @@ const AUTRES_LIVRETS = [
     "slug": "ce1-francais-ecriture"
   },
   {
+    "titre": "Mon livret de Français CE1 · Grammaire",
+    "matiere": "Français",
+    "niveau": "CE1",
+    "description": "La phrase et la ponctuation, les types et formes de phrases, le verbe et le sujet, les compléments, noms, déterminants et adjectifs, le groupe nominal, les accords, les pronoms. Livret annuel.",
+    "pages": 106,
+    "prixCentimes": 990,
+    "slug": "ce1-francais-grammaire"
+  },
+  {
     "titre": "Mon livret de Français CE1 · Orthographe",
     "matiere": "Français",
     "niveau": "CE1",
@@ -149,11 +158,11 @@ const AUTRES_LIVRETS = [
     "slug": "ce1-maths"
   },
   {
-    "titre": "Mon livret d'Anglais CE1",
+    "titre": "Mon livret d'Anglais CE1 · Livret annuel",
     "matiere": "Anglais",
     "niveau": "CE1",
-    "description": "Au programme : La famille, Les animaux, Dire comment on va.",
-    "pages": 5,
+    "description": "20 thèmes pour écouter, parler et jouer : se présenter, les nombres, les couleurs, la famille, les animaux, le corps, les aliments, la météo, la maison, les fêtes. Livret annuel.",
+    "pages": 124,
     "prixCentimes": 990,
     "slug": "ce1-anglais"
   },
