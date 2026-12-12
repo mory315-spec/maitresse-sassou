@@ -52,7 +52,7 @@ const AUTRES_LIVRETS = [
     "slug": "ce1-maths"
   },
   {
-    "titre": "Mon livret de Anglais CE1",
+    "titre": "Mon livret d'Anglais CE1",
     "matiere": "Anglais",
     "niveau": "CE1",
     "description": "Au programme : La famille, Les animaux, Dire comment on va.",
@@ -79,7 +79,7 @@ const AUTRES_LIVRETS = [
     "slug": "ce2-maths"
   },
   {
-    "titre": "Mon livret de Anglais CE2",
+    "titre": "Mon livret d'Anglais CE2",
     "matiere": "Anglais",
     "niveau": "CE2",
     "description": "Au programme : Les parties du corps, Ce que j'aime, L'heure en anglais.",
@@ -106,7 +106,7 @@ const AUTRES_LIVRETS = [
     "slug": "cm1-maths"
   },
   {
-    "titre": "Mon livret de Anglais CM1",
+    "titre": "Mon livret d'Anglais CM1",
     "matiere": "Anglais",
     "niveau": "CM1",
     "description": "Au programme : Ma journée, Les vêtements, Décrire quelqu'un.",
@@ -133,7 +133,7 @@ const AUTRES_LIVRETS = [
     "slug": "cm2-maths"
   },
   {
-    "titre": "Mon livret de Anglais CM2",
+    "titre": "Mon livret d'Anglais CM2",
     "matiere": "Anglais",
     "niveau": "CM2",
     "description": "Au programme : Les pays et les nationalités, Le présent continu, Le passé simple (prétérit) : was / were.",
@@ -172,7 +172,7 @@ export default async function Boutique({ searchParams }) {
               <article key={livret.slug} className="carte livret-cp-carte">
                 <img
                   src={`/livrets/couverture-${livret.niveau ? "" : "cp-"}${livret.slug}.jpg`}
-                  alt={`Couverture du livret de ${livret.matiere} ${livret.niveau || "CP"}`}
+                  alt={`Couverture du livret ${livret.matiere === "Anglais" ? "d'" : "de "}${livret.matiere} ${livret.niveau || "CP"}`}
                   className="livret-cp-couverture"
                   width="683"
                   height="1000"
