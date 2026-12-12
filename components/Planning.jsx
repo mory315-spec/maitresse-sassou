@@ -122,20 +122,24 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
     <div className="planning">
       <section className="planning-semaine">
         <div className="planning-barre">
-          <div>
+          <div className="planning-titre">
             <h1 style={{ fontSize: 30 }}>Ma <strong>semaine</strong></h1>
             <p className="petit">{titreSemaine} · heure de {fuseau.split('/')[1]?.replace('_', ' ') ?? fuseau}</p>
-            <div className="mode-choix" role="group" aria-label="Un clic sur une heure vide crée">
-              <span className="petit">Un clic sur une heure vide crée :</span>
-              <button type="button" aria-pressed={mode === 'cours'} className={`bouton ${mode === 'cours' ? '' : 'bouton-contour'}`} onClick={() => setMode('cours')}>Cours {DUREE} min</button>
-              <button type="button" aria-pressed={mode === 'decouverte'} className={`bouton ${mode === 'decouverte' ? '' : 'bouton-contour'}`} onClick={() => setMode('decouverte')}>Appel découverte 15 min</button>
-            </div>
           </div>
-          <div className="planning-actions">
+          <div className="planning-nav-semaine">
             <Link href={`/admin?semaine=${semainePrecedente}`} className="bouton bouton-contour">← Précédente</Link>
             <Link href={`/admin?semaine=${semaineSuivante}`} className="bouton bouton-contour">Suivante →</Link>
-            <button type="button" className="bouton" onClick={() => setFormOuvert(!formOuvert)}>+ Plusieurs créneaux</button>
           </div>
+        </div>
+        <div className="planning-outils">
+          <div className="mode-choix" role="group" aria-label="Un clic sur une heure vide crée">
+            <span className="petit">Un clic sur une heure vide crée :</span>
+            <div className="segment">
+              <button type="button" aria-pressed={mode === 'cours'} className={mode === 'cours' ? 'actif' : ''} onClick={() => setMode('cours')}>Cours {DUREE} min</button>
+              <button type="button" aria-pressed={mode === 'decouverte'} className={mode === 'decouverte' ? 'actif' : ''} onClick={() => setMode('decouverte')}>Appel découverte 15 min</button>
+            </div>
+          </div>
+          <button type="button" className="bouton" onClick={() => setFormOuvert(!formOuvert)}>+ Plusieurs créneaux</button>
         </div>
 
         {formOuvert && (

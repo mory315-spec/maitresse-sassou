@@ -431,3 +431,14 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
 .planning-corps .planning-eleves { flex: 0 0 230px; max-width: 230px; position: sticky; top: 16px; }
 .planning-corps .planning-grille-boite { flex: 1 1 auto; min-width: 0; }
 @media (max-width: 860px) { .planning-corps { flex-direction: column; } .planning-corps .planning-eleves { position: static; flex: 1 1 auto; max-width: none; width: 100%; } }
+
+/* Planning : barre d'outils rangée */
+.planning-barre { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.planning-titre { display: flex; flex-direction: column; gap: 4px; }
+.planning-nav-semaine { display: flex; gap: 8px; }
+.planning-nav-semaine .bouton, .planning-outils > .bouton { padding: 8px 16px; font-size: 15px; }
+.planning-outils { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; background: var(--blanc); border: 1px solid #e8e2d8; border-radius: 14px; padding: 10px 14px; }
+.planning-outils .mode-choix { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
+.segment { display: inline-flex; background: #f1ece4; border-radius: 999px; padding: 3px; }
+.segment button { border: 0; background: none; font: inherit; font-weight: 700; font-size: 14px; color: var(--titre); padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.segment button.actif { background: var(--vert); color: #fff; }
