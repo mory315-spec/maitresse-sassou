@@ -391,3 +391,5 @@ p { margin: 0; }
 .livrets-atouts { list-style: none; margin: 8px 0 0; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-around; background: var(--blanc); border: 1px solid #ece4d8; border-radius: 16px; }
 .livrets-atouts li { display: flex; align-items: center; gap: 10px; color: var(--titre); }
 @media (max-width: 520px) { .niveaux-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .livrets-mascottes { width: 200px; } }
+.section-livrets-cp > .livrets-entete { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 24px; }
+.livrets-mascottes { -webkit-mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%); }
