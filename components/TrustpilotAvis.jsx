@@ -11,7 +11,7 @@ export default function TrustpilotAvis() {
   }, []);
   return (
     <>
-      <Script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" strategy="lazyOnload"
+      <Script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" strategy="afterInteractive"
         onLoad={() => { if (ref.current) window.Trustpilot?.loadFromElement(ref.current, true); }} />
       <div ref={ref} className="trustpilot-widget" data-locale="fr-FR" data-template-id="56278e9abfbbba0bdcd568bc"
         data-businessunit-id="6b1cfbd6c52a7e1fc3d4020c" data-style-height="52px" data-style-width="100%"

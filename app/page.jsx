@@ -97,6 +97,18 @@ export default async function Accueil() {
         </div>
       </section>
 
+      {/* Avis des parents */}
+      <section id="avis" className="section" style={{ position: 'relative', background: 'var(--menthe-clair)' }}>
+        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
+            <h2 className="section-titre">Ils me font <strong>confiance</strong></h2>
+            <p style={{ fontSize: 18, color: 'var(--titre)' }}>{avis.length ? <><strong>{(avis.reduce((t, a) => t + (a.note || 5), 0) / avis.length).toFixed(1).replace('.0', '').replace('.', ',')} / 5</strong> sur {nbAvis} avis de parents</> : 'Les témoignages des parents'}</p>
+          </div>
+          <TrustpilotAvis />
+          <AvisCarrousel avis={avis} />
+        </div>
+      </section>
+
       {/* Services */}
       <section id="services" className="conteneur section" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 36 }}>
         <h2 className="section-titre">Mes <strong>services</strong></h2>
@@ -195,18 +207,6 @@ export default async function Accueil() {
             <h3>Les livrets de Maîtresse Sassou</h3>
             <p className="petit">Français, mathématiques et anglais, du CP au CM2, à imprimer à la maison.</p>
           </Link>
-        </div>
-      </section>
-
-      {/* Avis des parents */}
-      <section id="avis" className="section" style={{ position: 'relative', background: 'var(--menthe-clair)' }}>
-        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
-            <h2 className="section-titre">Ils me font <strong>confiance</strong></h2>
-            <p style={{ fontSize: 18, color: 'var(--titre)' }}>{avis.length ? <><strong>{(avis.reduce((t, a) => t + (a.note || 5), 0) / avis.length).toFixed(1).replace('.0', '').replace('.', ',')} / 5</strong> sur {nbAvis} avis de parents</> : 'Les témoignages des parents'}</p>
-          </div>
-          <TrustpilotAvis />
-          <AvisCarrousel avis={avis} />
         </div>
       </section>
 
