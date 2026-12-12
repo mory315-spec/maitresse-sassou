@@ -93,6 +93,29 @@ export default async function Accueil() {
         </div>
       </section>
 
+      {/* Accompagnements */}
+      <section id="services" className="accomp">
+        <div className="conteneur">
+          <p className="accomp-surtitre">Nos accompagnements</p>
+          <h2 className="accomp-titre">Un accompagnement complet pour la <span>réussite</span> de ton enfant</h2>
+          <p className="accomp-intro">Cours particuliers, apprentissage de la lecture et de l'écriture, soutien scolaire et anglais : des solutions adaptées à chaque besoin, du CP au CM2.</p>
+          <div className="accomp-grille">
+            {ACCOMPAGNEMENTS.map((x) => (
+              <article key={x.id} className="accomp-carte">
+                <img src={`/accompagnements/${x.id}.jpg`} alt="" width="314" height="196" />
+                <div className="accomp-tete">
+                  <span className="accomp-icone" style={{ background: x.fond, color: x.couleurIcone }}>{x.icone}</span>
+                  <h3>{x.titre}</h3>
+                </div>
+                <p>{x.texte}</p>
+                <span className="accomp-pastille" style={{ background: x.pastille, color: x.textePastille }}>Cours particulier en ligne</span>
+                <Link href="/appel-decouverte" className="accomp-bouton">Demander un appel gratuit (15 min) →</Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Avis des parents */}
       <section id="avis" className="section" style={{ position: 'relative', background: 'var(--menthe-clair)' }}>
         <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
@@ -148,29 +171,6 @@ export default async function Accueil() {
             <h3>Les livrets de Maîtresse Sassou</h3>
             <p className="petit">Français, mathématiques et anglais, à imprimer à la maison.</p>
           </Link>
-        </div>
-      </section>
-
-      {/* Accompagnements */}
-      <section id="services" className="accomp">
-        <div className="conteneur">
-          <p className="accomp-surtitre">Nos accompagnements</p>
-          <h2 className="accomp-titre">Un accompagnement complet pour la <span>réussite</span> de ton enfant</h2>
-          <p className="accomp-intro">Cours particuliers, apprentissage de la lecture et de l'écriture, soutien scolaire et anglais : des solutions adaptées à chaque besoin, du CP au CM2.</p>
-          <div className="accomp-grille">
-            {ACCOMPAGNEMENTS.map((x) => (
-              <article key={x.id} className="accomp-carte">
-                <img src={`/accompagnements/${x.id}.jpg`} alt="" width="314" height="196" />
-                <div className="accomp-tete">
-                  <span className="accomp-icone" style={{ background: x.fond, color: x.couleurIcone }}>{x.icone}</span>
-                  <h3>{x.titre}</h3>
-                </div>
-                <p>{x.texte}</p>
-                <span className="accomp-pastille" style={{ background: x.pastille, color: x.textePastille }}>Cours particulier en ligne</span>
-                <Link href="/appel-decouverte" className="accomp-bouton">Demander un appel gratuit (15 min) →</Link>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
