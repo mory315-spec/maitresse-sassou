@@ -27,7 +27,7 @@ const AGES = { CP: '6-7 ans', CE1: '7-8 ans', CE2: '8-9 ans', CM1: '9-10 ans', C
 const titreCourt = (t) => t.includes('·') ? t.split('·').pop().trim() : 'Livret';
 const LIVRETS_CP = [
   {
-    titre: 'Mon livret de Français CP · Livret 1 sur 3',
+    titre: 'Mon livret de Français CP · Je découvre',
     matiere: 'Français',
     description: 'Je découvre (septembre à décembre) : l\'alphabet, les premiers sons de a à oi, la phrase, un ou une, un ou plusieurs. Une leçon avant chaque notion.',
     pages: 93,
@@ -35,7 +35,7 @@ const LIVRETS_CP = [
     slug: 'francais-1',
   },
   {
-    titre: 'Mon livret de Français CP · Livret 2 sur 3',
+    titre: 'Mon livret de Français CP · Je progresse',
     matiere: 'Français',
     description: 'Je progresse (janvier à mars) : c, qu et k, g et gu, au et eau, an et en, le nom, le verbe, masculin et féminin, la ponctuation, petits textes.',
     pages: 108,
@@ -43,7 +43,7 @@ const LIVRETS_CP = [
     slug: 'francais-2',
   },
   {
-    titre: 'Mon livret de Français CP · Livret 3 sur 3',
+    titre: 'Mon livret de Français CP · Je réussis',
     matiere: 'Français',
     description: 'Je réussis (avril à juin) : gn, ill, ail et eil, er et ez, les lettres muettes, les adjectifs, il et elle, être et avoir au présent, lecture fluide.',
     pages: 114,
@@ -51,7 +51,7 @@ const LIVRETS_CP = [
     slug: 'francais-3',
   },
   {
-    titre: 'Mon livret de Mathématiques CP · Livret 1 sur 3',
+    titre: 'Mon livret de Mathématiques CP · Je découvre',
     matiere: 'Mathématiques',
     description: 'Je découvre (septembre à décembre) : compter jusqu\'à 10 puis 59, additionner, soustraire, dizaines et unités, compléments à 10, longueurs, euros, solides.',
     pages: 107,
@@ -59,7 +59,7 @@ const LIVRETS_CP = [
     slug: 'maths-1',
   },
   {
-    titre: 'Mon livret de Mathématiques CP · Livret 2 sur 3',
+    titre: 'Mon livret de Mathématiques CP · Je progresse',
     matiere: 'Mathématiques',
     description: 'Je progresse (janvier à mars) : les nombres jusqu\'à 100, calculer avec les dizaines, les tables d\'addition, les masses, se repérer, mesurer avec une règle.',
     pages: 110,
@@ -67,7 +67,7 @@ const LIVRETS_CP = [
     slug: 'maths-2',
   },
   {
-    titre: 'Mon livret de Mathématiques CP · Livret 3 sur 3',
+    titre: 'Mon livret de Mathématiques CP · Je réussis',
     matiere: 'Mathématiques',
     description: 'Je réussis (avril à juin) : poser l\'addition avec retenue, la monnaie, partager, lire l\'heure, figures sur quadrillage, diagrammes, suivre un plan.',
     pages: 129,
@@ -75,7 +75,7 @@ const LIVRETS_CP = [
     slug: 'maths-3',
   },
   {
-    titre: "Mon livret d'Anglais CP · Livret annuel",
+    titre: "Mon livret d'Anglais CP · Je découvre",
     matiere: 'Anglais',
     description: "Je découvre (septembre à juin) : 20 thèmes pour écouter, parler et jouer : dire bonjour, les nombres, les couleurs, la famille, les animaux, le corps, les aliments, la météo, les vêtements.",
     pages: 121,
@@ -158,7 +158,7 @@ const AUTRES_LIVRETS = [
     "slug": "ce1-maths"
   },
   {
-    "titre": "Mon livret d'Anglais CE1 · Livret annuel",
+    "titre": "Mon livret d'Anglais CE1 · J'écoute et je parle",
     "matiere": "Anglais",
     "niveau": "CE1",
     "description": "20 thèmes pour écouter, parler et jouer : se présenter, les nombres, les couleurs, la famille, les animaux, le corps, les aliments, la météo, la maison, les fêtes. Livret annuel.",
@@ -318,7 +318,7 @@ export default async function Boutique({ searchParams }) {
                         <a href={`/livrets/apercu-livret-${livret.niveau ? "" : "cp-"}${livret.slug}.pdf`} target="_blank" rel="noopener noreferrer" aria-label={`Aperçu : ${livret.titre}`}>
                           <img src={`/livrets/couverture-${livret.niveau ? "" : "cp-"}${livret.slug}.jpg`} alt="" className="livret-couverture" width="683" height="966" loading="lazy" />
                         </a>
-                        <h4>{livret.matiere} · {titreCourt(livret.titre)}</h4>
+                        <h4>{livret.titre.includes('·') ? `${livret.matiere} · ${titreCourt(livret.titre)}` : livret.matiere}</h4>
                         <div className="livret-bas">
                           <strong className="livret-prix">{prix(livret.prixCentimes)}</strong>
                           <a href={`/livrets/apercu-livret-${livret.niveau ? "" : "cp-"}${livret.slug}.pdf`} target="_blank" rel="noopener noreferrer" className="petit">Aperçu gratuit</a>
