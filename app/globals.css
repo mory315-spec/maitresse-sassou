@@ -370,3 +370,8 @@ p { margin: 0; }
 .livret-prix { color: var(--titre); font-size: 18px; }
 .livret-commander { text-align: center; padding: 9px 12px; font-size: 15px; }
 @media (max-width: 520px) { .livrets-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .livret-resume { display: none; } }
+.livrets-matiere { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+.livrets-matiere-titre { font-size: 19px; color: var(--vert); }
+.livrets-matiere-titre span { font-size: 14px; font-weight: 400; color: var(--texte); }
+.livrets-matiere .livrets-grille { grid-template-columns: repeat(auto-fill, minmax(190px, 220px)); }
+@media (max-width: 520px) { .livrets-matiere .livrets-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
