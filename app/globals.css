@@ -453,3 +453,7 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
 .livret-bas .petit { font-size: 12px; }
 .livret-prix { font-size: 15px; }
 .livret-commander { padding: 6px 10px; font-size: 13px; }
+.heros-boutons { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 8px; }
+.heros-boutons .bouton { min-width: 330px; text-align: center; }
+.lien-fleche { color: var(--vert); font-weight: 700; padding-left: 6px; }
+@media (max-width: 520px) { .heros-boutons, .heros-boutons .bouton { width: 100%; min-width: 0; } }

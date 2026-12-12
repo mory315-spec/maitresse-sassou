@@ -53,9 +53,10 @@ export default async function Accueil() {
           <p className="surtitre">LA MAÎTRESSE DES ENFANTS DU MONDE</p>
           <h1 style={{ fontSize: 'clamp(36px, 5vw, 52px)' }}>Où qu'il vive dans le monde, ton enfant peut <strong>réussir à l'école</strong>.</h1>
           <p style={{ fontSize: 19, maxWidth: 560 }}>Des cours particuliers en ligne de français, d'anglais, d'arabe et de mathématiques, des livrets d'apprentissage et des programmes du CP au CM2, quel que soit le système scolaire de ton enfant.</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 8 }}>
+          <div className="heros-boutons">
             <Link href="/appel-decouverte" className="bouton">Réserver un appel gratuit (15 min)</Link>
-            <Link href="/boutique" className="bouton bouton-contour">Voir les livrets</Link>
+            <Link href="/programmes" className="bouton bouton-contour">Découvrir SassouSchool</Link>
+            <Link href="/boutique" className="lien-fleche">Voir les livrets →</Link>
           </div>
         </div>
         <div style={{ flex: '1 1 320px', display: 'flex', justifyContent: 'center' }}>
