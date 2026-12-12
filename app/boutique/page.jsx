@@ -24,7 +24,7 @@ const TYPES = { livret: 'Livret', programme: 'Programme vidéo', seance: 'Séanc
 const prix = (c, d) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: (d || 'eur').toUpperCase() }).format(c / 100);
 const NIVEAUX_LIVRETS = ['CP', 'CE1', 'CE2', 'CM1', 'CM2'];
 const AGES = { CP: '6-7 ans', CE1: '7-8 ans', CE2: '8-9 ans', CM1: '9-10 ans', CM2: '10-11 ans' };
-const titreCourt = (t) => t.includes('·') ? t.split('·').pop().trim() : t.replace(/^Mon livret (de |d')/, '');
+const titreCourt = (t) => t.includes('·') ? t.split('·').pop().trim() : 'Livret';
 const LIVRETS_CP = [
   {
     titre: 'Mon livret de Français CP · Livret 1 sur 3',
@@ -298,21 +298,18 @@ export default async function Boutique({ searchParams }) {
           {NIVEAUX_LIVRETS.filter((n) => n === niveauChoisi).map((niveau) => (
             <div key={niveau} id={`livrets-${niveau}`} className="livrets-groupe">
               <h3 className="livrets-groupe-titre">{niveau} <span>· {AGES[niveau]}</span></h3>
-              {['Français', 'Mathématiques', 'Anglais'].map((matiere) => {
-                const liste = [...LIVRETS_CP, ...AUTRES_LIVRETS].filter((l) => (l.niveau || 'CP') === niveau && l.matiere === matiere);
-                if (!liste.length) return null;
+              {(() => {
+                const ordre = ['Français', 'Mathématiques', 'Anglais'];
+                const liste = [...LIVRETS_CP, ...AUTRES_LIVRETS].filter((l) => (l.niveau || 'CP') === niveau).sort((x, y) => ordre.indexOf(x.matiere) - ordre.indexOf(y.matiere));
                 return (
-                  <div key={matiere} className="livrets-matiere">
-                    <h4 className="livrets-matiere-titre">{matiere} <span>· {liste.length} livret{liste.length > 1 ? 's' : ''}</span></h4>
+                  <div className="livrets-matiere">
                     <div className="livrets-grille">
                       {liste.map((livret) => (
                       <article key={livret.slug} className="livret-carte">
                         <a href={`/livrets/apercu-livret-${livret.niveau ? "" : "cp-"}${livret.slug}.pdf`} target="_blank" rel="noopener noreferrer" aria-label={`Aperçu : ${livret.titre}`}>
                           <img src={`/livrets/couverture-${livret.niveau ? "" : "cp-"}${livret.slug}.jpg`} alt="" className="livret-couverture" width="683" height="966" loading="lazy" />
                         </a>
-                        <h4>{titreCourt(livret.titre)}</h4>
-                        <p className="livret-infos">{livret.pages} pages · corrigés inclus</p>
-                        <p className="livret-resume">{livret.description}</p>
+                        <h4>{livret.matiere} · {titreCourt(livret.titre)}</h4>
                         <div className="livret-bas">
                           <strong className="livret-prix">{prix(livret.prixCentimes)}</strong>
                           <a href={`/livrets/apercu-livret-${livret.niveau ? "" : "cp-"}${livret.slug}.pdf`} target="_blank" rel="noopener noreferrer" className="petit">Aperçu gratuit</a>
@@ -323,7 +320,7 @@ export default async function Boutique({ searchParams }) {
                     </div>
                   </div>
                 );
-              })}
+              })()}
             </div>
           ))}
           <ul className="livrets-atouts">
