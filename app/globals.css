@@ -315,3 +315,18 @@ p { margin: 0; }
   .faq-accueil { grid-template-columns: minmax(0,1fr); }
   .offres-accueil { grid-template-columns: minmax(0,1fr) !important; }
 }
+
+/* Avis façon Trustpilot */
+.tp-bloc { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; }
+.tp-lire-tout { font-weight: 800; color: var(--titre); text-decoration: none; font-size: 18px; }
+.tp-piste { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; padding-bottom: 12px; }
+.tp-carte { scroll-snap-align: start; background: var(--blanc); border: 1px solid #e5e0d8; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.tp-entete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tp-etoiles { display: flex; gap: 3px; }
+.tp-etoiles span { width: 26px; height: 26px; display: grid; place-items: center; color: #fff; font-size: 18px; line-height: 1; }
+.tp-pays { font-size: 14px; color: var(--texte); white-space: nowrap; }
+.tp-carte h3 { font-size: 19px; color: var(--titre); }
+.tp-texte { margin: 0; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tp-auteur { font-weight: 800; color: var(--titre); margin-top: auto; }
+.tp-lien { font-size: 14px; color: var(--texte); }
+@media (max-width: 760px) { .tp-piste { grid-auto-columns: 85%; } }

@@ -34,6 +34,14 @@ export default async function AdminAvis() {
               <textarea id={`tx-${a.id}`} name="texte" rows={5} defaultValue={a.texte} required />
               <label htmlFor={`or-${a.id}`}>Ordre</label>
               <input id={`or-${a.id}`} name="ordre" type="number" defaultValue={a.ordre} />
+              <label htmlFor={`ti-${a.id}`}>Titre (facultatif)</label>
+              <input id={`ti-${a.id}`} name="titre" defaultValue={a.titre ?? ''} />
+              <label htmlFor={`pa-${a.id}`}>Pays (facultatif, ex. France)</label>
+              <input id={`pa-${a.id}`} name="pays" defaultValue={a.pays ?? ''} />
+              <label htmlFor={`no-${a.id}`}>Note sur 5</label>
+              <input id={`no-${a.id}`} name="note" type="number" min="1" max="5" defaultValue={a.note ?? 5} />
+              <label htmlFor={`li-${a.id}`}>Lien de l'avis sur Trustpilot (facultatif)</label>
+              <input id={`li-${a.id}`} name="lien" type="url" placeholder="https://fr.trustpilot.com/reviews/…" defaultValue={a.lien ?? ''} />
               <label className="case"><input type="checkbox" name="visible" defaultChecked={a.visible} /> Visible sur le site</label>
               <button className="bouton bouton-contour">Enregistrer</button>
             </form>

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { NIVEAUX } from '@/lib/niveaux';
 import { CONTACT } from '@/lib/contact';
-import ListeAvis from '@/components/Avis';
 import TrustpilotAvis from '@/components/TrustpilotAvis';
+import AvisCarrousel from '@/components/AvisCarrousel';
 import { supabaseServeur } from '@/lib/supabase/server';
 
 const inquietudes = [
@@ -43,8 +43,8 @@ export default async function Accueil() {
   const supabase = await supabaseServeur();
   const { data: progs } = await supabase.from('programmes').select('id, niveau').eq('publie', true);
   const idNiveau = Object.fromEntries((progs ?? []).map((p) => [p.niveau, p.id]));
-  const { data, count } = await supabase.from('temoignages').select('id, auteur, texte, note', { count: 'exact' })
-    .eq('visible', true).order('ordre').limit(3);
+  const { data, count } = await supabase.from('temoignages').select('id, auteur, texte, note, titre, pays, lien', { count: 'exact' })
+    .eq('visible', true).order('ordre').limit(15);
   const avis = data ?? [];
   const nbAvis = count ?? avis.length;
   return (
@@ -203,27 +203,10 @@ export default async function Accueil() {
         <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
             <h2 className="section-titre">Ils me font <strong>confiance</strong></h2>
-            <p style={{ fontSize: 18, color: 'var(--titre)' }}>{avis.length ? <><strong>5 / 5</strong> sur {nbAvis} avis de parents</> : 'Les témoignages des parents'}</p>
+            <p style={{ fontSize: 18, color: 'var(--titre)' }}>{avis.length ? <><strong>{(avis.reduce((t, a) => t + (a.note || 5), 0) / avis.length).toFixed(1).replace('.0', '').replace('.', ',')} / 5</strong> sur {nbAvis} avis de parents</> : 'Les témoignages des parents'}</p>
           </div>
-          {avis.length > 0 ? (
-            <>
-              <ListeAvis avis={avis} />
-              <div style={{ display: 'flex', justifyContent: 'center' }}>
-                <Link href="/avis" className="bouton bouton-contour">Lire tous les avis</Link>
-              </div>
-            </>
-          ) : (
-            <div className="grille">
-              {[1, 2, 3].map((n) => (
-                <figure key={n} className="carte" style={{ margin: 0 }}>
-                  <span aria-hidden="true" style={{ fontSize: 44, lineHeight: 1, color: 'var(--menthe)', fontWeight: 800 }}>“</span>
-                  <blockquote style={{ margin: 0 }}>Emplacement pour un témoignage authentique.</blockquote>
-                  <figcaption className="petit">Avis à intégrer</figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
           <TrustpilotAvis />
+          <AvisCarrousel avis={avis} />
         </div>
       </section>
 

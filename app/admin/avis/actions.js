@@ -29,6 +29,9 @@ export async function majAvis(f) {
   await base.from('temoignages').update({
     auteur: txt(f, 'auteur'), texte: txt(f, 'texte'), visible: f.get('visible') === 'on',
     ordre: parseInt(txt(f, 'ordre'), 10) || 0,
+    titre: txt(f, 'titre') || null, pays: txt(f, 'pays') || null,
+    note: Math.min(5, Math.max(1, parseInt(txt(f, 'note'), 10) || 5)),
+    lien: /^https:\/\/([a-z]+\.)?trustpilot\.com\//.test(txt(f, 'lien')) ? txt(f, 'lien') : null,
   }).eq('id', txt(f, 'id'));
   rafraichir();
 }
