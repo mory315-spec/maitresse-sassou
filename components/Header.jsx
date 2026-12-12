@@ -20,7 +20,6 @@ export default function Header() {
         <span aria-hidden="true">{ouvert ? '×' : '☰'}</span>
       </button>
       <nav id="navigation-site" aria-label="Menu principal" className={ouvert ? 'menu menu-ouvert' : 'menu'} onClick={e => { if (e.target.closest('a')) ouvrir(false); }}>
-        <Link href="/#cours">Cours en direct</Link>
         <Link href="/boutique">Boutique</Link>
         <Link href="/programmes">Programmes</Link>
         <Link href="/#services">Services</Link>
