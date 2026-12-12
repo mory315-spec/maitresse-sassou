@@ -29,7 +29,7 @@ export default function AdminBarre() {
         ))}
         <hr />
         <Link href="/"><span aria-hidden="true">🌐</span>Voir le site</Link>
-        <Link href="/programmes"><span aria-hidden="true">🎓</span>SassouSchool</Link>
+        <Link href="/sassouschool"><span aria-hidden="true">🎓</span>SassouSchool</Link>
         <Link href="/espace#mot-de-passe"><span aria-hidden="true">🔑</span>Mon mot de passe</Link>
         <form action={deconnexion}><input type="hidden" name="vers" value="admin" /><button type="submit" className="admin-deconnexion"><span aria-hidden="true">🚪</span>Se déconnecter</button></form>
       </nav>

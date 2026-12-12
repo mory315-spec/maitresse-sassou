@@ -25,7 +25,7 @@ export default function Header() {
         <Link href="/avis">Avis</Link>
         <Link href="/a-propos">À propos</Link>
         <Link href="/appel-decouverte" className="bouton bouton-contour">Appel gratuit</Link>
-        <Link href="/programmes" className="bouton">SassouSchool</Link>
+        <Link href="/sassouschool" className="bouton">SassouSchool</Link>
       </nav>
     <style jsx global>{`
         .menu-declencheur { display: none; }

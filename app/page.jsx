@@ -55,7 +55,7 @@ export default async function Accueil() {
           <p style={{ fontSize: 19, maxWidth: 560 }}>Des cours particuliers en ligne de français, d'anglais, d'arabe et de mathématiques, des livrets d'apprentissage et des programmes du CP au CM2, quel que soit le système scolaire de ton enfant.</p>
           <div className="heros-boutons">
             <Link href="/appel-decouverte" className="bouton">Réserver un appel gratuit (15 min)</Link>
-            <Link href="/programmes" className="bouton bouton-contour">Découvrir SassouSchool</Link>
+            <Link href="/sassouschool" className="bouton bouton-contour">Découvrir SassouSchool</Link>
             <Link href="/boutique" className="lien-fleche">Voir les livrets →</Link>
           </div>
         </div>
