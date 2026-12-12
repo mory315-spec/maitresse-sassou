@@ -13,7 +13,7 @@
   // se mettent dans Cloudflare > Workers > maitresse-sassou > Settings > Variables and Secrets, en type « Secret ».
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://maitresse-sassou.com",
-    "CONTACT_EMAIL": "contact@maitressesassou.com",
+    "CONTACT_EMAIL": "contact@maitresse-sassou.com",
     "EMAIL_EXPEDITEUR": "Maîtresse Sassou <bonjour@maitresse-sassou.com>"
   }
 }
