@@ -5,6 +5,9 @@ export const metadata = { title: 'Boutique' };
 
 const TYPES = { livret: 'Livret', programme: 'Programme vidéo', seance: 'Séance', forfait: 'Forfait' };
 const prix = (c, d) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: (d || 'eur').toUpperCase() }).format(c / 100);
+const NIVEAUX_LIVRETS = ['CP', 'CE1', 'CE2', 'CM1', 'CM2'];
+const AGES = { CP: '6-7 ans', CE1: '7-8 ans', CE2: '8-9 ans', CM1: '9-10 ans', CM2: '10-11 ans' };
+const titreCourt = (t) => t.replace(/^Mon livret (de |d')/, '').replace(/ (CP|CE1|CE2|CM1|CM2)\b/, '');
 const LIVRETS_CP = [
   {
     titre: 'Mon livret de Français CP · Livret 1 sur 3',
@@ -197,31 +200,34 @@ export default async function Boutique({ searchParams }) {
           <div>
             <p className="surtitre">COLLECTION DU CP AU CM2</p>
             <h2 id="livrets-cp-titre" style={{ fontSize: 32 }}>Les livrets <strong>du CP au CM2</strong></h2>
-            <p>Une notion, une illustration et trois activités par étape. Corrigés inclus.</p>
+            <p>Choisis la classe de ton enfant. Chaque livret contient des leçons, des exercices et les corrigés.</p>
           </div>
-          <div className="grille">
-            {[...LIVRETS_CP, ...AUTRES_LIVRETS].map((livret) => (
-              <article key={livret.slug} className="carte livret-cp-carte">
-                <img
-                  src={`/livrets/couverture-${livret.niveau ? "" : "cp-"}${livret.slug}.jpg`}
-                  alt={`Couverture du ${livret.titre.replace('Mon livret', 'livret')}`}
-                  className="livret-cp-couverture"
-                  width="683"
-                  height="1000"
-                />
-                <p className="surtitre" style={{ fontSize: 12 }}>LIVRET ILLUSTRÉ · {livret.niveau || "CP"} · PDF</p>
-                <h3>{livret.titre}</h3>
-                <p className="petit">{livret.description}</p>
-                <p className="petit">{livret.pages} pages · exercices et corrigés · à imprimer</p>
-                <div className="livret-cp-actions">
-                  <strong className="livret-cp-prix">{prix(livret.prixCentimes)}</strong>
-                  <a href={`/livrets/apercu-livret-${livret.niveau ? "" : "cp-"}${livret.slug}.pdf`} target="_blank" rel="noopener noreferrer">Voir l'aperçu gratuit</a>
-                  <Link href={`/contact?sujet=${encodeURIComponent(`Commande – ${livret.titre}`)}`} className="bouton">Commander ce livret</Link>
-                  <span className="petit">Envoi du PDF complet après confirmation du paiement.</span>
-                </div>
-              </article>
-            ))}
-          </div>
+          <nav className="livrets-niveaux" aria-label="Choisir une classe">
+            {NIVEAUX_LIVRETS.map((n) => <a key={n} href={`#livrets-${n}`} className="bouton bouton-contour">{n}</a>)}
+          </nav>
+          {NIVEAUX_LIVRETS.map((niveau) => (
+            <div key={niveau} id={`livrets-${niveau}`} className="livrets-groupe">
+              <h3 className="livrets-groupe-titre">{niveau} <span>· {AGES[niveau]}</span></h3>
+              <div className="livrets-grille">
+                {[...LIVRETS_CP, ...AUTRES_LIVRETS].filter((l) => (l.niveau || 'CP') === niveau).map((livret) => (
+                  <article key={livret.slug} className="livret-carte">
+                    <a href={`/livrets/apercu-livret-${livret.niveau ? "" : "cp-"}${livret.slug}.pdf`} target="_blank" rel="noopener noreferrer" aria-label={`Aperçu : ${livret.titre}`}>
+                      <img src={`/livrets/couverture-${livret.niveau ? "" : "cp-"}${livret.slug}.jpg`} alt="" className="livret-couverture" width="683" height="966" loading="lazy" />
+                    </a>
+                    <h4>{titreCourt(livret.titre)}</h4>
+                    <p className="livret-infos">{livret.pages} pages · corrigés inclus</p>
+                    <p className="livret-resume">{livret.description}</p>
+                    <div className="livret-bas">
+                      <strong className="livret-prix">{prix(livret.prixCentimes)}</strong>
+                      <a href={`/livrets/apercu-livret-${livret.niveau ? "" : "cp-"}${livret.slug}.pdf`} target="_blank" rel="noopener noreferrer" className="petit">Aperçu gratuit</a>
+                    </div>
+                    <Link href={`/contact?sujet=${encodeURIComponent(`Commande – ${livret.titre}`)}`} className="bouton livret-commander">Commander</Link>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p className="petit">Les livrets sont des PDF à imprimer. Le PDF complet est envoyé après confirmation du paiement.</p>
         </section>
       )}
       {!produits?.length && type === 'programme' && <p className="encart">Les programmes arrivent bientôt.</p>}
