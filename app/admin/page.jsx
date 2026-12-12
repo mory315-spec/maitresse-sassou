@@ -5,6 +5,7 @@ import { jourLocal, heureLocale, lundiDe, ajouterJours, libelleJour } from '@/li
 import Planning from '@/components/Planning';
 import AdminMenu from '@/components/AdminMenu';
 import ActiverNotifications from '@/components/ActiverNotifications';
+import StatsDirect from '@/components/StatsDirect';
 
 export const metadata = { title: 'Back-office' };
 
@@ -48,8 +49,9 @@ export default async function Admin({ searchParams }) {
   }));
 
   return (
-    <main className="conteneur" style={{ paddingBottom: 80 }}>
-      <AdminMenu actif="/admin" />
+    <main style={{ paddingBottom: 80 }}>
+      <h1 style={{ fontSize: 30 }}>Bonjour <strong>Sassou</strong></h1>
+      <StatsDirect />
       <ActiverNotifications />
       <Planning
         colonnes={colonnes}

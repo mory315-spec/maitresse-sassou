@@ -1,6 +1,7 @@
 import { Nunito } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SuiviVisites from '@/components/SuiviVisites';
 import './globals.css';
 
 const nunito = Nunito({ subsets: ['latin'], weight: ['300', '400', '600', '700', '800'] });
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <SuiviVisites />
       </body>
     </html>
   );

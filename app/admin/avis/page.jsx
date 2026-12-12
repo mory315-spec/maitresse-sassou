@@ -14,7 +14,7 @@ export default async function AdminAvis() {
   const { data: avis } = await supabaseAdmin().from('temoignages').select('*').order('ordre');
 
   return (
-    <main className="conteneur espace" style={{ paddingTop: 0 }}>
+    <main className=" espace" style={{ paddingTop: 0 }}>
       <AdminMenu actif="/admin/avis" />
       <form action={importerAvis} className="carte formulaire">
         <h2 style={{ fontSize: 18 }}>Ajouter des avis</h2>

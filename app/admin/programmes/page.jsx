@@ -58,7 +58,7 @@ export default async function AdminProgrammes({ searchParams }) {
   const modules = choisi ? [...choisi.modules].sort((a, b) => a.ordre - b.ordre) : [];
 
   return (
-    <main className="conteneur espace" style={{ paddingTop: 0 }}>
+    <main className=" espace" style={{ paddingTop: 0 }}>
       <AdminMenu actif="/admin/programmes" />
       <div className="planning">
         <aside className="carte" style={{ flex: '1 1 240px', maxWidth: 300 }}>

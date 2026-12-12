@@ -46,7 +46,7 @@ export default async function AdminBoutique() {
   ]);
 
   return (
-    <main className="conteneur espace" style={{ paddingTop: 0 }}>
+    <main className=" espace" style={{ paddingTop: 0 }}>
       <AdminMenu actif="/admin/boutique" />
       <p className="encart">Le paiement en ligne n'est pas encore branché : dans la boutique, le bouton « Je le veux » envoie le parent vers la page Contact.</p>
       <div className="grille">
