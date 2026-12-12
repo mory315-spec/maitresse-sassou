@@ -5,12 +5,6 @@ import TrustpilotAvis from '@/components/TrustpilotAvis';
 import AvisCarrousel from '@/components/AvisCarrousel';
 import { supabaseServeur } from '@/lib/supabase/server';
 
-const inquietudes = [
-  { titre: 'Le français', couleur: 'var(--corail)', texte: "Tu as peur que ton enfant prenne du retard en français parce qu'il ne le pratique plus assez à l'école." },
-  { titre: "L'intégration", couleur: 'var(--menthe)', texte: "Tu crains qu'il ait du mal à s'intégrer dans une nouvelle école, une nouvelle langue et une nouvelle culture." },
-  { titre: 'Les systèmes scolaires', couleur: 'var(--soleil)', texte: "Tu as peur qu'il se perde entre plusieurs langues et plusieurs systèmes scolaires différents." },
-];
-
 const expertise = [
   { titre: 'Tous les systèmes scolaires', couleur: 'var(--corail)', points: ['Écoles françaises', 'Écoles britanniques', 'Écoles bilingues et trilingues'] },
   { titre: "Chaque enfant tel qu'il est", couleur: 'var(--soleil)', points: ['Enfants à haut potentiel (HPI, HPE)', 'Enfants avec un TDAH', 'Enfants avec des troubles dys'] },
@@ -92,20 +86,6 @@ export default async function Accueil() {
         </div>
       </section>
 
-      {/* Inquiétudes */}
-      <section className="section" style={{ position: 'relative', background: 'var(--peche)' }}>
-        <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
-          <h2 className="section-titre">Tu te reconnais dans <strong>l'une de ces inquiétudes</strong> ?</h2>
-          <div className="grille">
-            {inquietudes.map((i) => (
-              <div key={i.titre} className="carte" style={{ background: 'var(--fond)', borderTop: `8px solid ${i.couleur}` }}>
-                <h3>{i.titre}</h3>
-                <p>{i.texte}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
       {/* À propos */}
       <section id="apropos" className="conteneur section" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
         <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
