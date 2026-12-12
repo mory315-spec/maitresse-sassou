@@ -183,6 +183,105 @@ const AUTRES_LIVRETS = [
     "pages": 124,
     "prixCentimes": 990,
     "slug": "ce1-anglais"
+  },
+  {
+    "titre": "Mon livret de Français CE2 · Lecture",
+    "matiere": "Français",
+    "niveau": "CE2",
+    "description": "Lire avec fluidité, comprendre un récit, retrouver de qui on parle, les indices cachés, les documentaires, les recettes, la poésie et le théâtre, résumer. Livret annuel.",
+    "pages": 64,
+    "prixCentimes": 990,
+    "slug": "ce2-francais-lecture"
+  },
+  {
+    "titre": "Mon livret de Français CE2 · Écriture",
+    "matiere": "Français",
+    "niveau": "CE2",
+    "description": "La cursive, la copie et la dictée, construire un paragraphe, raconter, décrire, écrire un dialogue, expliquer, relire et améliorer. Livret annuel.",
+    "pages": 58,
+    "prixCentimes": 990,
+    "slug": "ce2-francais-ecriture"
+  },
+  {
+    "titre": "Mon livret de Français CE2 · Grammaire",
+    "matiere": "Français",
+    "niveau": "CE2",
+    "description": "La phrase, la ponctuation, les types et formes de phrases, le verbe, le sujet, les compléments, la nature des mots, l'adverbe, les accords, les paroles rapportées. Livret annuel.",
+    "pages": 118,
+    "prixCentimes": 990,
+    "slug": "ce2-francais-grammaire"
+  },
+  {
+    "titre": "Mon livret de Français CE2 · Orthographe",
+    "matiere": "Français",
+    "niveau": "CE2",
+    "description": "Les sons s et z, c et ç, g, gu et ge, m devant m, b, p, les lettres muettes, le pluriel, le féminin, les accords, les mots invariables, la dictée. Livret annuel.",
+    "pages": 64,
+    "prixCentimes": 990,
+    "slug": "ce2-francais-orthographe"
+  },
+  {
+    "titre": "Mon livret de Français CE2 · Conjugaison",
+    "matiere": "Français",
+    "niveau": "CE2",
+    "description": "Le présent, l'imparfait, le futur et le passé composé des verbes chanter, être, avoir, aller, faire, dire, venir, pouvoir, voir, vouloir et prendre. Livret annuel.",
+    "pages": 100,
+    "prixCentimes": 990,
+    "slug": "ce2-francais-conjugaison"
+  },
+  {
+    "titre": "Mon livret de Français CE2 · Vocabulaire",
+    "matiere": "Français",
+    "niveau": "CE2",
+    "description": "Le dictionnaire, les familles de mots, préfixes et suffixes, synonymes et antonymes, mots généraux et précis, les sens d'un mot, enrichir son vocabulaire. Livret annuel.",
+    "pages": 64,
+    "prixCentimes": 990,
+    "slug": "ce2-francais-vocabulaire"
+  },
+  {
+    "titre": "Mon livret de Français CE2 · Oral",
+    "matiere": "Français",
+    "niveau": "CE2",
+    "description": "Écouter pour comprendre, parler clairement, raconter, présenter un sujet, participer à une discussion, réciter et jouer un texte. Livret annuel.",
+    "pages": 40,
+    "prixCentimes": 990,
+    "slug": "ce2-francais-oral"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CE2 · Je découvre",
+    "matiere": "Mathématiques",
+    "niveau": "CE2",
+    "description": "Septembre à décembre : les nombres jusqu'à 10 000, la droite graduée, l'addition et la soustraction posées, les tables, les fractions, les euros, les angles.",
+    "pages": 120,
+    "prixCentimes": 990,
+    "slug": "ce2-maths-1"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CE2 · Je progresse",
+    "matiere": "Mathématiques",
+    "niveau": "CE2",
+    "description": "Janvier à mars : comparer et additionner des fractions, multiplier par 10 et 100, comprendre la division, les partages avec reste, les prix, les masses, les solides.",
+    "pages": 108,
+    "prixCentimes": 990,
+    "slug": "ce2-maths-2"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CE2 · Je réussis",
+    "matiere": "Mathématiques",
+    "niveau": "CE2",
+    "description": "Avril à juin : la multiplication posée, les problèmes en plusieurs étapes, le périmètre, les contenances, l'heure et les durées, le cercle, la symétrie, les diagrammes.",
+    "pages": 114,
+    "prixCentimes": 990,
+    "slug": "ce2-maths-3"
+  },
+  {
+    "titre": "Mon livret d'Anglais CE2 · J'écoute et je parle",
+    "matiere": "Anglais",
+    "niveau": "CE2",
+    "description": "18 thèmes : se présenter, les émotions, la famille, compter jusqu'à 100, les animaux, le calendrier, la météo, la journée, la maison, la ville, les pays anglophones. Livret annuel.",
+    "pages": 112,
+    "prixCentimes": 990,
+    "slug": "ce2-anglais"
   }
 ];
 

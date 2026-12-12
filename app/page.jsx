@@ -169,7 +169,7 @@ export default async function Accueil() {
         <div className="conteneur livrets-accueil">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}>
             <h2 style={{ fontSize: 36 }}>Des <strong>livrets d'apprentissage</strong> pour progresser</h2>
-            <p style={{ fontSize: 18 }}>Des livrets pédagogiques pour le CP et le CE1, à retrouver dans la boutique. Les autres classes arrivent bientôt.</p>
+            <p style={{ fontSize: 18 }}>Des livrets pédagogiques du CP au CE2, à retrouver dans la boutique. Le CM1 et le CM2 arrivent bientôt.</p>
             <Link href="/boutique" className="bouton">Voir les livrets</Link>
           </div>
           <Link href="/boutique" className="carte livrets-accueil-carte" aria-label="Voir les livrets dans la boutique">
