@@ -29,6 +29,7 @@ export default function AdminBarre() {
         <hr />
         <Link href="/"><span aria-hidden="true">🌐</span>Voir le site</Link>
         <Link href="/programmes"><span aria-hidden="true">🎓</span>SassouSchool</Link>
+        <Link href="/espace#mot-de-passe"><span aria-hidden="true">🔑</span>Mon mot de passe</Link>
       </nav>
     </aside>
   );

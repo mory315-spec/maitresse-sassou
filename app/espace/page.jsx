@@ -122,7 +122,7 @@ export default async function EspaceParent() {
             </select>
             <button className="bouton">Enregistrer</button>
           </form>
-          <ChangerMotDePasse />
+          <div id="mot-de-passe" style={{ scrollMarginTop: 90 }}><ChangerMotDePasse /></div>
         </section>
       </div>
     </main>
