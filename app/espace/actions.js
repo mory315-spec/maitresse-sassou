@@ -31,8 +31,8 @@ export async function modifierProfil(formData) {
   revalidatePath('/espace');
 }
 
-export async function deconnexion() {
+export async function deconnexion(formData) {
   const { supabase } = await connecte();
   await supabase.auth.signOut();
-  redirect('/');
+  redirect(formData?.get?.('vers') === 'admin' ? '/connexion?suite=/admin' : '/');
 }
