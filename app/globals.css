@@ -524,3 +524,7 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
   .accomp-intro { font-size: 16px; }
   .accomp-grille { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
 }
+
+.heros-bouton { display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; font-weight: 700; }
+.heros-appel { color: #1F2A4D !important; }
+.heros-appel svg { color: var(--vert); }

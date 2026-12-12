@@ -55,9 +55,8 @@ export default async function Accueil() {
           <h1 style={{ fontSize: 'clamp(36px, 5vw, 52px)' }}>Où qu'il vive dans le monde, ton enfant peut <strong>réussir à l'école</strong>.</h1>
           <p style={{ fontSize: 19, maxWidth: 560 }}>Des cours particuliers en ligne de français, d'anglais, d'arabe et de mathématiques, des livrets d'apprentissage et des programmes du CP au CM2, quel que soit le système scolaire de ton enfant.</p>
           <div className="heros-boutons">
-            <Link href="/appel-decouverte" className="bouton">Réserver un appel gratuit (15 min)</Link>
-            <Link href="/sassouschool" className="bouton bouton-contour">Découvrir SassouSchool</Link>
-            <Link href="/boutique" className="lien-fleche">Voir les livrets →</Link>
+            <Link href="/sassouschool" className="bouton heros-bouton"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></svg>Découvrir SassouSchool<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></Link>
+            <Link href="/appel-decouverte" className="bouton bouton-contour heros-bouton heros-appel"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>Réserver un appel gratuit (15 min)</Link>
           </div>
         </div>
         <div style={{ flex: '1 1 320px', display: 'flex', justifyContent: 'center' }}>
