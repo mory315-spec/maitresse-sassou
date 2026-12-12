@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Services · Maîtresse Sassou',
+  title: 'Services',
   description: "Cours particuliers en ligne pour les enfants expatriés : écriture, lecture, soutien scolaire du CP au CM2 et lecture en anglais.",
 };
 

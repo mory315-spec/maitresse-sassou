@@ -23,7 +23,7 @@ export default function Header() {
         <Link href="/boutique">Boutique</Link>
         <Link href="/services">Services</Link>
         <Link href="/avis">Avis</Link>
-        <Link href="/#apropos">À propos</Link>
+        <Link href="/a-propos">À propos</Link>
         <Link href="/appel-decouverte" className="bouton bouton-contour">Appel gratuit</Link>
         <Link href="/programmes" className="bouton">SassouSchool</Link>
       </nav>
