@@ -149,13 +149,31 @@ const AUTRES_LIVRETS = [
     "slug": "ce1-francais-oral"
   },
   {
-    "titre": "Mon livret de Mathématiques CE1",
+    "titre": "Mon livret de Mathématiques CE1 · Je découvre",
     "matiere": "Mathématiques",
     "niveau": "CE1",
-    "description": "Au programme : Les nombres jusqu'à 1 000, L'addition posée, La soustraction posée.",
-    "pages": 8,
+    "description": "Je découvre (septembre à décembre) : les nombres jusqu'à 1 000, l'addition posée, les longueurs, la multiplication, les fractions, les euros, les tables de 2, 5 et 10.",
+    "pages": 142,
     "prixCentimes": 990,
-    "slug": "ce1-maths"
+    "slug": "ce1-maths-1"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CE1 · Je progresse",
+    "matiere": "Mathématiques",
+    "niveau": "CE1",
+    "description": "Je progresse (janvier à mars) : la soustraction posée, les tables de 3 et 4, les masses, les prix, les angles, les figures, le partage, l'heure.",
+    "pages": 106,
+    "prixCentimes": 990,
+    "slug": "ce1-maths-2"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CE1 · Je réussis",
+    "matiere": "Mathématiques",
+    "niveau": "CE1",
+    "description": "Je réussis (avril à juin) : les tables de 6 à 9, multiplier par 10 et 100, les fractions, les problèmes à deux étapes, le compas, les durées, les diagrammes.",
+    "pages": 106,
+    "prixCentimes": 990,
+    "slug": "ce1-maths-3"
   },
   {
     "titre": "Mon livret d'Anglais CE1 · J'écoute et je parle",
@@ -165,87 +183,6 @@ const AUTRES_LIVRETS = [
     "pages": 124,
     "prixCentimes": 990,
     "slug": "ce1-anglais"
-  },
-  {
-    "titre": "Mon livret de Français CE2",
-    "matiere": "Français",
-    "niveau": "CE2",
-    "description": "Au programme : Le sujet du verbe, L'accord sujet-verbe, L'adjectif.",
-    "pages": 8,
-    "prixCentimes": 990,
-    "slug": "ce2-francais"
-  },
-  {
-    "titre": "Mon livret de Mathématiques CE2",
-    "matiere": "Mathématiques",
-    "niveau": "CE2",
-    "description": "Au programme : Les nombres jusqu'à 10 000, Les tables de multiplication, La multiplication posée.",
-    "pages": 8,
-    "prixCentimes": 990,
-    "slug": "ce2-maths"
-  },
-  {
-    "titre": "Mon livret d'Anglais CE2",
-    "matiere": "Anglais",
-    "niveau": "CE2",
-    "description": "Au programme : Les parties du corps, Ce que j'aime, L'heure en anglais.",
-    "pages": 5,
-    "prixCentimes": 990,
-    "slug": "ce2-anglais"
-  },
-  {
-    "titre": "Mon livret de Français CM1",
-    "matiere": "Français",
-    "niveau": "CM1",
-    "description": "Au programme : Les compléments circonstanciels, L'imparfait, Le futur simple.",
-    "pages": 8,
-    "prixCentimes": 990,
-    "slug": "cm1-francais"
-  },
-  {
-    "titre": "Mon livret de Mathématiques CM1",
-    "matiere": "Mathématiques",
-    "niveau": "CM1",
-    "description": "Au programme : Les grands nombres, Les fractions, Les nombres décimaux.",
-    "pages": 8,
-    "prixCentimes": 990,
-    "slug": "cm1-maths"
-  },
-  {
-    "titre": "Mon livret d'Anglais CM1",
-    "matiere": "Anglais",
-    "niveau": "CM1",
-    "description": "Au programme : Ma journée, Les vêtements, Décrire quelqu'un.",
-    "pages": 5,
-    "prixCentimes": 990,
-    "slug": "cm1-anglais"
-  },
-  {
-    "titre": "Mon livret de Français CM2",
-    "matiere": "Français",
-    "niveau": "CM2",
-    "description": "Au programme : Les classes de mots, Le COD et le COI, Le passé simple.",
-    "pages": 8,
-    "prixCentimes": 990,
-    "slug": "cm2-francais"
-  },
-  {
-    "titre": "Mon livret de Mathématiques CM2",
-    "matiere": "Mathématiques",
-    "niveau": "CM2",
-    "description": "Au programme : Comparer et ranger les décimaux, Opérations sur les décimaux, La proportionnalité.",
-    "pages": 8,
-    "prixCentimes": 990,
-    "slug": "cm2-maths"
-  },
-  {
-    "titre": "Mon livret d'Anglais CM2",
-    "matiere": "Anglais",
-    "niveau": "CM2",
-    "description": "Au programme : Les pays et les nationalités, Le présent continu, Le passé simple (prétérit) : was / were.",
-    "pages": 5,
-    "prixCentimes": 990,
-    "slug": "cm2-anglais"
   }
 ];
 
@@ -284,6 +221,14 @@ export default async function Boutique({ searchParams }) {
                 const liste = tous.filter((l) => (l.niveau || 'CP') === n.code);
                 const detail = ['Français', 'Mathématiques', 'Anglais'].map((m) => [m, liste.filter((l) => l.matiere === m).length]).filter(([, c]) => c);
                 return (
+                  liste.length === 0 ? (
+                  <div key={n.code} className="niveau-carte niveau-bientot" aria-disabled="true">
+                    <span className="niveau-pastille" style={{ background: n.fond, color: n.texte }}>{n.code}</span>
+                    <span className="niveau-age">{n.age}</span>
+                    <Livres couleur={n.fond} />
+                    <span className="niveau-compte"><strong>Bientôt</strong><span>Livrets en préparation</span></span>
+                  </div>
+                  ) : (
                   <Link key={n.code} href={`/boutique?niveau=${n.code}#livrets-${n.code}`} className="niveau-carte">
                     <span className="niveau-pastille" style={{ background: n.fond, color: n.texte }}>{n.code}</span>
                     <span className="niveau-age">{n.age}</span>
@@ -294,6 +239,7 @@ export default async function Boutique({ searchParams }) {
                     </span>
                     <span className="bouton niveau-bouton">Découvrir →</span>
                   </Link>
+                  )
                 );
               })}
             </div>
@@ -301,7 +247,7 @@ export default async function Boutique({ searchParams }) {
           {niveauChoisi && (
             <nav className="livrets-niveaux" aria-label="Choisir une classe">
               <Link href="/boutique" className="bouton bouton-contour">← Toutes les classes</Link>
-              {NIVEAUX_LIVRETS.map((n) => <Link key={n} href={`/boutique?niveau=${n}#livrets-${n}`} className={`bouton ${n === niveauChoisi ? '' : 'bouton-contour'}`}>{n}</Link>)}
+              {NIVEAUX_LIVRETS.filter((n) => tous.some((l) => (l.niveau || 'CP') === n)).map((n) => <Link key={n} href={`/boutique?niveau=${n}#livrets-${n}`} className={`bouton ${n === niveauChoisi ? '' : 'bouton-contour'}`}>{n}</Link>)}
             </nav>
           )}
           {NIVEAUX_LIVRETS.filter((n) => n === niveauChoisi).map((niveau) => (

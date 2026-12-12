@@ -471,3 +471,5 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
 .ecole-niveau { display: flex; flex-direction: column; gap: 4px; padding: 22px 18px; border-radius: 18px; text-decoration: none; transition: transform .15s; }
 .ecole-niveau:hover { transform: translateY(-3px); }
 .ecole-niveau strong { font-size: 34px; line-height: 1; }
+.niveau-bientot { opacity: .6; cursor: default; }
+.niveau-bientot:hover { transform: none; box-shadow: none; }

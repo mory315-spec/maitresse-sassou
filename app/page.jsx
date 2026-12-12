@@ -169,17 +169,17 @@ export default async function Accueil() {
         <div className="conteneur livrets-accueil">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start' }}>
             <h2 style={{ fontSize: 36 }}>Des <strong>livrets d'apprentissage</strong> pour progresser</h2>
-            <p style={{ fontSize: 18 }}>Des supports pédagogiques du CP au CM2, à retrouver dans la boutique.</p>
+            <p style={{ fontSize: 18 }}>Des livrets pédagogiques pour le CP et le CE1, à retrouver dans la boutique. Les autres classes arrivent bientôt.</p>
             <Link href="/boutique" className="bouton">Voir les livrets</Link>
           </div>
           <Link href="/boutique" className="carte livrets-accueil-carte" aria-label="Voir les livrets dans la boutique">
             <div className="livrets-accueil-couvertures">
-              {['francais', 'maths', 'anglais'].map((m) => (
+              {['francais-1', 'maths-1', 'anglais'].map((m) => (
                 <img key={m} src={`/livrets/couverture-cp-${m}.jpg`} alt="" width="683" height="1000" loading="lazy" />
               ))}
             </div>
             <h3>Les livrets de Maîtresse Sassou</h3>
-            <p className="petit">Français, mathématiques et anglais, du CP au CM2, à imprimer à la maison.</p>
+            <p className="petit">Français, mathématiques et anglais, à imprimer à la maison.</p>
           </Link>
         </div>
       </section>
