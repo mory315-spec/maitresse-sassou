@@ -448,3 +448,5 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
 @media (max-width: 520px) { .heros-boutons, .heros-boutons .bouton { width: 100%; min-width: 0; } }
 .admin-deconnexion { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: rgba(255,255,255,.85); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-align: left; }
 .admin-deconnexion:hover { background: rgba(255,255,255,.08); color: #fff; }
+.stat-lieux { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid #eee6da; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.stat-lieux li { display: flex; justify-content: space-between; gap: 8px; color: var(--titre); }
