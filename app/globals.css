@@ -450,3 +450,14 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
 .admin-deconnexion:hover { background: rgba(255,255,255,.08); color: #fff; }
 .stat-lieux { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid #eee6da; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .stat-lieux li { display: flex; justify-content: space-between; gap: 8px; color: var(--titre); }
+/* Boutique : cartes sans espace vide */
+.livret-carte { gap: 8px; }
+.livret-carte h4 { font-size: 15px; line-height: 1.3; margin: 2px 0 0; min-height: calc(2 * 1.3em); }
+.livret-bas { margin-top: 0; padding-top: 0; }
+@media (max-width: 520px) {
+  .livret-carte { padding: 8px; gap: 6px; }
+  .livret-carte h4 { font-size: 14px; }
+  .livret-bas { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .livret-prix { font-size: 16px; }
+  .livret-commander { padding: 8px 10px; font-size: 14px; }
+}
