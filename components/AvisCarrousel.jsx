@@ -15,9 +15,10 @@ export default function AvisCarrousel({ avis = [] }) {
   return (
     <div className="tp-bloc">
       {avis.some((a) => a.lien) && <a href={AVIS_TRUSTPILOT} target="_blank" rel="noopener noreferrer" className="tp-lire-tout">Lire les avis sur Trustpilot ↗</a>}
-      <div className="tp-piste" tabIndex={0} aria-label="Faire défiler les avis">
-        {cartes.map((a, i) => (
-          <article key={a.id} className="tp-carte" aria-label={`${i + 1} / ${cartes.length}`}>
+      <div className="tp-piste" aria-label="Avis des parents (défilement automatique, s'arrête au survol)">
+        <div className="tp-ruban" style={{ animationDuration: `${cartes.length * 6}s` }}>
+        {[...cartes, ...cartes].map((a, i) => (
+          <article key={`${a.id}-${i}`} className="tp-carte" aria-hidden={i >= cartes.length ? 'true' : undefined}>
             <div className="tp-entete">
               <Etoiles note={a.note} vide={a.vide} couleur={a.lien ? '#00b67a' : 'var(--soleil)'} />
             </div>
@@ -36,6 +37,7 @@ export default function AvisCarrousel({ avis = [] }) {
             )}
           </article>
         ))}
+        </div>
       </div>
     </div>
   );
