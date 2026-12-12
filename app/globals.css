@@ -528,3 +528,6 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
 .heros-bouton { display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; font-weight: 700; }
 .heros-appel { color: #1F2A4D !important; }
 .heros-appel svg { color: var(--vert); }
+
+.planning-eleves .eleve { touch-action: none; user-select: none; -webkit-user-select: none; }
+.eleve-fantome { position: fixed; z-index: 100; pointer-events: none; transform: translate(-50%, -120%); background: var(--vert); color: #fff; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.2); white-space: nowrap; }

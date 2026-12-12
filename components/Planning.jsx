@@ -28,6 +28,8 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
   const [deplace, setDeplace] = useState(null); // { id, jour, i, bouge } : cours déplacé au pointeur
   const pointeur = useRef(null); // { x, y, cols, attrape }
   const grille = useRef(null);
+  const [eleveGlisse, setEleveGlisse] = useState(null); // { id, prenom, x, y, bouge } : prénom glissé au pointeur
+  const eleveP = useRef(null);
 
   const tous = colonnes.flatMap((c) => c.creneaux);
   const reserves = tous.filter((c) => c.statut === 'reserve').length;
@@ -118,8 +120,49 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
     if (!donnee) setCoursChoisi(coursChoisi === c.id ? null : c.id);
   }
 
+  // Glisser un prénom de la liste vers la grille, à la souris ou au doigt (tous navigateurs)
+  function colonneSous(x, y) {
+    for (const el of grille.current?.querySelectorAll('[data-col]') ?? []) {
+      const r = el.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return { jour: el.dataset.col, top: r.top };
+    }
+    return null;
+  }
+  function eleveBas(ev, e) {
+    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+    ev.currentTarget.setPointerCapture(ev.pointerId);
+    eleveP.current = { id: e.id, x: ev.clientX, y: ev.clientY };
+    setEleveGlisse({ id: e.id, prenom: e.prenom, x: ev.clientX, y: ev.clientY, bouge: false });
+  }
+  function eleveBouge(ev) {
+    const P = eleveP.current;
+    if (!P) return;
+    if (!eleveGlisse?.bouge && Math.abs(ev.clientX - P.x) + Math.abs(ev.clientY - P.y) < 5) return;
+    setEleveGlisse((g) => g && { ...g, x: ev.clientX, y: ev.clientY, bouge: true });
+    const col = colonneSous(ev.clientX, ev.clientY);
+    if (!col) return setApercu(null);
+    const i = Math.max(0, Math.min(NB - DUREE / PAS, Math.round((ev.clientY - col.top - H_LIGNE / 2) / H_LIGNE)));
+    if (apercu?.jour !== col.jour || apercu?.i !== i) setApercu({ jour: col.jour, i });
+  }
+  function eleveHaut(ev, e) {
+    const g = eleveGlisse;
+    eleveP.current = null; setEleveGlisse(null); setApercu(null);
+    if (!g?.bouge) { setCoursChoisi(null); setEleveChoisi(eleveChoisi === e.id ? null : e.id); return; }
+    const col = colonneSous(ev.clientX, ev.clientY);
+    if (!col) return;
+    const minute = DEBUT * 60 + ((ev.clientY - col.top) / H_LIGNE) * PAS;
+    const sous = colonnes.find((c) => c.jour === col.jour)?.creneaux.find((c) => c.minutes <= minute && minute < c.minutes + c.duree);
+    if (sous) {
+      if (sous.statut === 'libre' && sous.type !== 'decouverte') return surCours(sous, `e:${e.id}`);
+      return setMessage('Ce créneau est déjà pris.');
+    }
+    const i = Math.max(0, Math.min(NB - DUREE / PAS, Math.round((ev.clientY - col.top - H_LIGNE / 2) / H_LIGNE)));
+    surQuart(col.jour, i, `e:${e.id}`);
+  }
+
   return (
     <div className="planning">
+      {eleveGlisse?.bouge && <div className="eleve-fantome" style={{ left: eleveGlisse.x, top: eleveGlisse.y }} aria-hidden="true">{eleveGlisse.prenom}</div>}
       <section className="planning-semaine">
         <div className="planning-barre">
           <div className="planning-titre">
@@ -188,10 +231,12 @@ export default function Planning({ colonnes, enfants, fuseau, semainePrecedente,
             <p className="petit">Glisse un prénom à n'importe quel quart d'heure, ou sur un créneau « Libre ». Tu peux aussi cliquer sur le prénom, puis sur l'heure.</p>
             {enfants.length === 0 && <p className="petit">Aucun élève pour l'instant.</p>}
             {enfants.map((e) => (
-              <button key={e.id} type="button" draggable
-                onDragStart={(ev) => { glisse.current = { decalage: H_LIGNE / 2, id: null }; ev.dataTransfer.setData('text/plain', `e:${e.id}`); }}
-                onDragEnd={finGlisse}
-                onClick={() => { setCoursChoisi(null); setEleveChoisi(eleveChoisi === e.id ? null : e.id); }}
+              <button key={e.id} type="button"
+                onPointerDown={(ev) => eleveBas(ev, e)}
+                onPointerMove={eleveBouge}
+                onPointerUp={(ev) => eleveHaut(ev, e)}
+                onPointerCancel={() => { eleveP.current = null; setEleveGlisse(null); setApercu(null); }}
+                onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setCoursChoisi(null); setEleveChoisi(eleveChoisi === e.id ? null : e.id); } }}
                 className={`eleve ${eleveChoisi === e.id ? 'eleve-choisi' : ''}`} aria-pressed={eleveChoisi === e.id}>
                 {e.prenom}{e.niveau ? ` · ${e.niveau}` : ''}
               </button>
