@@ -21,12 +21,11 @@ export default function Header() {
       </button>
       <nav id="navigation-site" aria-label="Menu principal" className={ouvert ? 'menu menu-ouvert' : 'menu'} onClick={e => { if (e.target.closest('a')) ouvrir(false); }}>
         <Link href="/boutique">Boutique</Link>
-        <Link href="/programmes">Programmes</Link>
         <Link href="/#services">Services</Link>
         <Link href="/avis">Avis</Link>
         <Link href="/#apropos">À propos</Link>
         <Link href="/appel-decouverte" className="bouton bouton-contour">Appel gratuit</Link>
-        <Link href="/espace" className="bouton">SassouSchool</Link>
+        <Link href="/programmes" className="bouton">SassouSchool</Link>
       </nav>
     <style jsx global>{`
         .menu-declencheur { display: none; }

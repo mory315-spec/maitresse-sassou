@@ -24,8 +24,6 @@ export default async function EspaceParent() {
         <p>Découvre les programmes du CP au CM2, lis les leçons et fais les exercices directement, sans créer de compte.</p>
         <div className="planning-actions">
           <Link href="/programmes" className="bouton">Ouvrir les programmes</Link>
-          <Link href="/boutique" className="bouton bouton-contour">Voir les livrets</Link>
-          <Link href="/connexion?suite=/espace" className="bouton bouton-contour">Accéder à mon compte</Link>
         </div>
       </div>
     </main>
