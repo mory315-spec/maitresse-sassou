@@ -266,3 +266,29 @@ p { margin: 0; }
 .complement-lecon h3 { color: var(--titre); font-size: 1.15rem; margin: 0 0 .7rem; }
 .complement-lecon p { line-height: 1.65; margin: .6rem 0; }
 .complement-lecon p:last-child { font-weight: 600; color: var(--titre); }
+
+/* Accueil mobile */
+@media (max-width: 760px) {
+  main:has(> #apropos) { --gouttiere: clamp(16px,4.6vw,28px); }
+  main:has(> #apropos) .conteneur { padding-inline: var(--gouttiere) !important; }
+  main:has(> #apropos) section { padding-block: 30px !important; }
+  main:has(> #apropos) section .conteneur, main:has(> #apropos) section.conteneur { gap: 18px !important; }
+  main:has(> #apropos) .section-titre { text-align: center; font-size: clamp(25px,6vw,32px); }
+  main:has(> #apropos) .rond { display: none; }
+  main:has(> #apropos) .rond:first-child { display: block; width: 73vw !important; height: 73vw !important; top: -30vw !important; left: -24vw !important; }
+  main:has(> #apropos) section:first-of-type, #apropos.conteneur { display: grid !important; grid-template-columns: minmax(0,1fr); }
+  main:has(> #apropos) section:first-of-type > div:first-child { gap: 14px !important; }
+  main:has(> #apropos) section:first-of-type h1 { font-size: clamp(29px,7.4vw,40px) !important; }
+  main:has(> #apropos) section:first-of-type > div:first-child > div,
+  main:has(> #apropos) section:last-of-type .conteneur > div { flex-direction: column; align-items: flex-start; gap: 8px !important; }
+  main:has(> #apropos) section:last-of-type .conteneur > div { align-items: center; }
+  main:has(> #apropos) section:first-of-type > div:last-child > div,
+  #apropos img { width: 100% !important; aspect-ratio: 1.68 !important; border-radius: 27vw 27vw 22px 22px !important; }
+  main:has(> #apropos) .grille { grid-template-columns: minmax(0,1fr) !important; gap: 12px; }
+  main:has(> #apropos) .carte { border-radius: 20px; padding: 17px; }
+  main:has(> #apropos) #programmes .grille { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #programmes .carte-lien:last-child { grid-column: 1/-1; display: grid; grid-template-columns: 30% 1fr; }
+  #programmes .carte-lien > div { padding: 13px !important; }
+  #programmes .carte-lien p { overflow-wrap: break-word; }
+  #services .bouton { width: 100%; }
+}
