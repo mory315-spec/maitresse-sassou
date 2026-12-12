@@ -494,3 +494,33 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
   .bloc-ecole-atouts { gap: 10px 22px; }
   .bloc-ecole-niveaux { gap: 8px; }
 }
+
+/* Accompagnements (accueil) */
+.accomp { position: relative; overflow: hidden; padding: 72px 0 96px; background: #FBF6EF; }
+.accomp::before, .accomp::after { content: ""; position: absolute; bottom: -180px; width: 900px; height: 360px; border-radius: 50%; background: #E3EFE3; z-index: 0; }
+.accomp::before { left: -320px; } .accomp::after { right: -360px; bottom: -150px; }
+.accomp .conteneur { position: relative; z-index: 1; text-align: center; }
+.accomp-surtitre { display: inline-flex; align-items: center; gap: 24px; margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; color: var(--vert); }
+.accomp-surtitre::before, .accomp-surtitre::after { content: ""; width: 64px; height: 1.5px; background: var(--vert); opacity: .7; }
+.accomp-titre { margin: 14px auto 0; font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; color: #1F2A4D; line-height: 1.2; }
+.accomp-titre span { position: relative; display: inline-block; }
+.accomp-titre span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 8px; border-radius: 50%; border-bottom: 3px solid #8ED3B0; }
+.accomp-intro { margin: 22px auto 0; max-width: 820px; font-size: 18px; color: #3E4660; line-height: 1.55; }
+.accomp-grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 48px; text-align: left; }
+.accomp-carte { display: flex; flex-direction: column; background: #FEF8F3; border-radius: 28px; padding: 8px 22px 26px; box-shadow: 0 6px 24px rgba(31,42,77,.05); }
+.accomp-carte img { width: 100%; height: auto; display: block; -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 70%, transparent 100%); }
+.accomp-tete { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+.accomp-icone { flex: none; width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; }
+.accomp-tete h3 { margin: 0; font-size: 21px; font-weight: 800; color: #1F2A4D; line-height: 1.25; }
+.accomp-carte p { margin: 16px 0 0; font-size: 16px; color: #3E4660; line-height: 1.55; flex: 1; }
+.accomp-pastille { align-self: center; margin-top: 18px; padding: 7px 18px; border-radius: 999px; font-size: 15px; }
+.accomp-bouton { margin-top: 24px; display: block; text-align: center; padding: 12px 16px; border: 2px solid var(--vert); border-radius: 20px; color: #1F5D50; font-weight: 800; font-size: 16px; line-height: 1.4; text-decoration: none; background: #fff; }
+.accomp-bouton:hover { background: #EEF6F1; }
+@media (max-width: 1100px) { .accomp-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .accomp { padding: 48px 0 64px; }
+  .accomp-surtitre { font-size: 12px; gap: 12px; letter-spacing: .22em; }
+  .accomp-surtitre::before, .accomp-surtitre::after { width: 32px; }
+  .accomp-intro { font-size: 16px; }
+  .accomp-grille { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
+}

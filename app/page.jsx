@@ -11,11 +11,12 @@ const expertise = [
   { titre: 'Quatre matières', couleur: 'var(--vert)', points: ['Français', 'Anglais', 'Arabe', 'Mathématiques'] },
 ];
 
-const services = [
-  { titre: "Apprentissage de l'écriture", couleur: 'var(--corail)', texte: "Pour l'enfant qui n'a pas encore appris à écrire ou qui a des difficultés, en cursive ou en script." },
-  { titre: 'Apprentissage de la lecture', couleur: 'var(--soleil)', texte: "Pour l'enfant qui n'a pas encore appris à lire ou qui a des difficultés, avec la méthode Apili." },
-  { titre: 'Soutien scolaire', couleur: 'var(--menthe)', texte: 'Pour les élèves du CP au CM2, en lien avec ce qu\'ils travaillent en classe.' },
-  { titre: 'Apprendre à lire en anglais', couleur: 'var(--vert)', texte: "Pour l'enfant qui débute en lecture en anglais ou qui veut se renforcer." },
+const Ic = ({ children }) => <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>;
+const ACCOMPAGNEMENTS = [
+  { id: 'ecriture', titre: "Apprentissage de l'écriture", texte: "Pour l'enfant qui n'a pas encore appris à écrire ou qui a des difficultés, en cursive ou en script.", fond: '#F0876A', couleurIcone: '#fff', pastille: '#FBE0D6', textePastille: '#8A3B2F', icone: <Ic><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6" /><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 8 16l1.2-4z" /></Ic> },
+  { id: 'lecture', titre: 'Apprentissage de la lecture', texte: "Pour l'enfant qui n'a pas encore appris à lire ou qui a des difficultés, avec la méthode Apili.", fond: '#F5C64E', couleurIcone: '#fff', pastille: '#FCF0CC', textePastille: '#7A5A12', icone: <Ic><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></Ic> },
+  { id: 'soutien', titre: 'Soutien scolaire', texte: "Pour les élèves du CP au CM2, en lien avec ce qu'ils travaillent en classe.", fond: '#8ED3B0', couleurIcone: '#fff', pastille: '#DDF1E6', textePastille: '#1F6E55', icone: <Ic><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></Ic> },
+  { id: 'anglais', titre: 'Apprendre à lire en anglais', texte: "Pour l'enfant qui débute en lecture en anglais ou qui veut se renforcer.", fond: '#2F7D6D', couleurIcone: '#fff', pastille: '#DDEDE5', textePastille: '#1F5D50', icone: <Ic><path d="M3 14v-2a9 9 0 0 1 18 0v2" /><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z" /><path d="M3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z" /><path d="M18 17v1a3 3 0 0 1-3 3h-2" /></Ic> },
 ];
 
 const faq = [
@@ -136,19 +137,26 @@ export default async function Accueil() {
       </section>
 
 
-      {/* Services */}
-      <section id="services" className="conteneur section" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 36 }}>
-        <h2 className="section-titre">Mes <strong>services</strong></h2>
-        <div className="grille" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))' }}>
-          {services.map((x) => (
-            <div key={x.titre} className="carte">
-              <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: '50%', background: x.couleur }} />
-              <h3 style={{ color: 'var(--titre)' }}>{x.titre}</h3>
-              <p>{x.texte}</p>
-              <span className="petit" style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--brique)' }}>Cours particulier en ligne</span>
-              <Link href="/appel-decouverte" className="bouton bouton-contour" style={{ textAlign: 'center' }}>Demander un appel gratuit de 15 min</Link>
-            </div>
-          ))}
+      {/* Accompagnements */}
+      <section id="services" className="accomp">
+        <div className="conteneur">
+          <p className="accomp-surtitre">Nos accompagnements</p>
+          <h2 className="accomp-titre">Un accompagnement complet pour la <span>réussite</span> de ton enfant</h2>
+          <p className="accomp-intro">Cours particuliers, apprentissage de la lecture et de l'écriture, soutien scolaire et anglais : des solutions adaptées à chaque besoin, du CP au CM2.</p>
+          <div className="accomp-grille">
+            {ACCOMPAGNEMENTS.map((x) => (
+              <article key={x.id} className="accomp-carte">
+                <img src={`/accompagnements/${x.id}.jpg`} alt="" width="314" height="196" />
+                <div className="accomp-tete">
+                  <span className="accomp-icone" style={{ background: x.fond, color: x.couleurIcone }}>{x.icone}</span>
+                  <h3>{x.titre}</h3>
+                </div>
+                <p>{x.texte}</p>
+                <span className="accomp-pastille" style={{ background: x.pastille, color: x.textePastille }}>Cours particulier en ligne</span>
+                <Link href="/appel-decouverte" className="accomp-bouton">Demander un appel gratuit (15 min) →</Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
