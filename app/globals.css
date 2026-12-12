@@ -319,12 +319,7 @@ p { margin: 0; }
 /* Avis façon Trustpilot */
 .tp-bloc { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; }
 .tp-lire-tout { font-weight: 800; color: var(--titre); text-decoration: none; font-size: 18px; }
-.tp-piste { overflow: hidden; width: 100%; padding-bottom: 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.tp-ruban { display: flex; gap: 20px; width: max-content; animation: tp-defile 90s linear infinite; }
-.tp-ruban .tp-carte { width: 320px; flex: none; }
-.tp-piste:hover .tp-ruban, .tp-piste:focus-within .tp-ruban { animation-play-state: paused; }
-@keyframes tp-defile { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
-@media (prefers-reduced-motion: reduce) { .tp-piste { overflow-x: auto; } .tp-ruban { animation: none; } }
+.tp-piste { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, calc((100% - 40px) / 3)); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; padding-bottom: 12px; scrollbar-width: thin; }
 .tp-carte { scroll-snap-align: start; background: var(--blanc); border: 1px solid #e5e0d8; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .tp-entete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .tp-etoiles { display: flex; gap: 3px; }
@@ -334,7 +329,7 @@ p { margin: 0; }
 .tp-texte { margin: 0; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .tp-auteur { font-weight: 800; color: var(--titre); margin-top: auto; }
 .tp-lien { font-size: 14px; color: var(--texte); }
-@media (max-width: 760px) { .tp-ruban .tp-carte { width: 270px; } }
+@media (max-width: 760px) { .tp-piste { grid-auto-columns: 85%; } }
 
 /* Présentation d'un programme */
 .prog-hero { display: flex; flex-direction: column; gap: 16px; padding-top: 48px; padding-bottom: 56px; }
