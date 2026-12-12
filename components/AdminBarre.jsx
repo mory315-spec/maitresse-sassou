@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { deconnexion } from '@/app/espace/actions';
 
 const LIENS = [
   ['/admin', 'Accueil et planning', '🏠'],
@@ -30,6 +31,7 @@ export default function AdminBarre() {
         <Link href="/"><span aria-hidden="true">🌐</span>Voir le site</Link>
         <Link href="/programmes"><span aria-hidden="true">🎓</span>SassouSchool</Link>
         <Link href="/espace#mot-de-passe"><span aria-hidden="true">🔑</span>Mon mot de passe</Link>
+        <form action={deconnexion}><button type="submit" className="admin-deconnexion"><span aria-hidden="true">🚪</span>Se déconnecter</button></form>
       </nav>
     </aside>
   );

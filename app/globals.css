@@ -446,3 +446,5 @@ body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none
 .heros-boutons .bouton { min-width: 330px; text-align: center; }
 .lien-fleche { color: var(--vert); font-weight: 700; padding-left: 6px; }
 @media (max-width: 520px) { .heros-boutons, .heros-boutons .bouton { width: 100%; min-width: 0; } }
+.admin-deconnexion { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: rgba(255,255,255,.85); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-align: left; }
+.admin-deconnexion:hover { background: rgba(255,255,255,.08); color: #fff; }
