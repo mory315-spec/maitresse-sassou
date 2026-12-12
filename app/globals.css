@@ -347,3 +347,9 @@ p { margin: 0; }
 .prog-encart { position: sticky; top: 24px; gap: 14px; }
 .prog-encart ul { margin: 0; padding-left: 20px; line-height: 1.8; }
 @media (max-width: 860px) { .prog-corps { grid-template-columns: minmax(0, 1fr); } .prog-encart { position: static; } }
+
+/* Page Services */
+.service-detail { gap: 16px; padding: 32px; }
+.service-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.service-colonnes h3 { font-size: 19px; color: var(--titre); margin-bottom: 8px; }
+.service-colonnes ul { margin: 0; padding-left: 20px; line-height: 1.8; }
