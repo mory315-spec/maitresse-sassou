@@ -105,10 +105,7 @@ export default async function Accueil() {
       {/* À propos */}
       <section id="apropos" className="conteneur section" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
         <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
-          <figure style={{ width: 360, maxWidth: '100%', margin: 0 }}>
-            <img src="/sassou-classe-ia.jpg" alt="Illustration générée par IA : une enseignante accompagne des élèves en classe" loading="lazy" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: '50%' }} />
-            <figcaption className="petit" style={{ marginTop: 10, textAlign: 'center' }}>Illustration créée par IA</figcaption>
-          </figure>
+          <img src="/sassou-classe-ia.jpg" alt="Une enseignante accompagne des élèves en classe" loading="lazy" style={{ display: 'block', width: 360, maxWidth: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: '50%' }} />
         </div>
         <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
           <h2 style={{ fontSize: 36 }}>Moi, c'est <strong>Maîtresse Sassou</strong>.</h2>
@@ -145,6 +142,7 @@ export default async function Accueil() {
               <h3 style={{ color: 'var(--titre)' }}>{x.titre}</h3>
               <p>{x.texte}</p>
               <span className="petit" style={{ marginTop: 'auto', fontWeight: 700, color: 'var(--brique)' }}>Cours particulier en ligne</span>
+              <Link href="/appel-decouverte" className="bouton bouton-contour" style={{ textAlign: 'center' }}>Demander un appel gratuit de 15 min</Link>
             </div>
           ))}
         </div>

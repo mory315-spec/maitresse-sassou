@@ -7,6 +7,7 @@ import { chargerParcours, etapesValidees, premiereOuverte, melanger } from '@/li
 import Etape from '@/components/Etape';
 import TexteLecon from '@/lib/lecon';
 import { PROGRAMMES_OUVERTS } from '@/lib/acces';
+import { COMPLEMENTS_CP } from '@/lib/complements-cp';
 
 export default async function ParcoursEleve({ params, searchParams }) {
   const { id } = await params;
@@ -111,6 +112,12 @@ export default async function ParcoursEleve({ params, searchParams }) {
           >
             <h2 style={{ fontSize: 22 }}>La leçon</h2>
             {detail?.texte ? <TexteLecon texte={detail.texte} /> : <p>La leçon de cette étape arrive bientôt.</p>}
+            {parcours.niveau === 'CP' && COMPLEMENTS_CP[courante.titre] && (
+              <section className="complement-lecon" aria-label="Exemple et entraînement guidé">
+                <h3>Je comprends, puis j’essaie</h3>
+                {COMPLEMENTS_CP[courante.titre].map((paragraphe, i) => <p key={i}>{paragraphe}</p>)}
+              </section>
+            )}
             {lecteur && (
               <div className="lecteur-video">
                 <iframe src={lecteur} title={`Vidéo : ${courante.titre}`} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />

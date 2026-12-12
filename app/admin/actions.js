@@ -1,11 +1,13 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
 import { utilisateurConnecte } from '@/lib/supabase/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { creerReunion, supprimerReunion, deplacerReunion } from '@/lib/zoom';
 import { localVersUtc } from '@/lib/temps';
-import { emailSeanceReservee, emailSeanceAnnulee, emailSeanceDeplacee, emailAppelReserve } from '@/lib/email';
+import { emailSeanceReservee, emailSeanceAnnulee, emailSeanceDeplacee, emailAppelReserve, emailAdminSeance } from '@/lib/email';
+import { notifierCours } from '@/lib/push';
 
 const DUREES = { cours: 45, decouverte: 15 };
 
@@ -50,12 +52,13 @@ export async function placerEnfant({ creneauId, enfantId }) {
     await db.from('creneaux').update({ zoom_id: zoom.id, zoom_lien: zoom.lien }).eq('id', creneauId);
   } catch (err) {
     // La séance reste réservée ; le lien pourra être recréé avec « Recréer le lien Zoom »
+    after(() => Promise.allSettled([emailAdminSeance(creneauId), notifierCours(creneauId)]));
     revalidatePath('/admin');
-    return { ok: false, erreur: `Séance réservée, mais ${err.message}.` };
+    return { ok: false, creneauId, erreur: `Séance réservée, mais ${err.message}.` };
   }
-  await emailSeanceReservee(creneauId).catch(() => {});
+  after(() => Promise.allSettled([emailSeanceReservee(creneauId), emailAdminSeance(creneauId), notifierCours(creneauId)]));
   revalidatePath('/admin');
-  return { ok: true };
+  return { ok: true, creneauId };
 }
 
 export async function recreerZoom({ creneauId }) {
@@ -69,7 +72,29 @@ export async function recreerZoom({ creneauId }) {
   } catch (err) {
     return { ok: false, erreur: err.message };
   }
-  await (c.type === 'decouverte' ? emailAppelReserve(creneauId) : emailSeanceReservee(creneauId)).catch(() => {});
+  after(() => Promise.allSettled([
+    c.type === 'decouverte' ? emailAppelReserve(creneauId) : emailSeanceReservee(creneauId),
+    emailAdminSeance(creneauId, 'avec un nouveau lien Zoom'),
+  ]));
+  revalidatePath('/admin');
+  return { ok: true };
+}
+
+export async function enregistrerZoomLien({ creneauId, lien }) {
+  await verifierAdmin();
+  let url;
+  try { url = new URL(String(lien ?? '').trim()); } catch { return { ok: false, erreur: 'Entre un lien Zoom valide.' }; }
+  if (url.protocol !== 'https:' || !(url.hostname === 'zoom.us' || url.hostname.endsWith('.zoom.us'))) {
+    return { ok: false, erreur: 'Le lien doit venir de Zoom.' };
+  }
+  const db = supabaseAdmin();
+  const { data: c } = await db.from('creneaux').update({ zoom_lien: url.toString() })
+    .eq('id', creneauId).eq('statut', 'reserve').select('id, type').maybeSingle();
+  if (!c) return { ok: false, erreur: 'Cours réservé introuvable.' };
+  after(() => Promise.allSettled([
+    c.type === 'decouverte' ? emailAppelReserve(creneauId) : emailSeanceReservee(creneauId),
+    emailAdminSeance(creneauId, 'avec un lien Zoom'),
+  ]));
   revalidatePath('/admin');
   return { ok: true };
 }
@@ -79,7 +104,7 @@ export async function libererCreneau({ creneauId }) {
   await verifierAdmin();
   const db = supabaseAdmin();
   const { data: c } = await db.from('creneaux').select('zoom_id').eq('id', creneauId).single();
-  await emailSeanceAnnulee(creneauId).catch(() => {});
+  await Promise.allSettled([emailSeanceAnnulee(creneauId), emailAdminSeance(creneauId, 'annulé')]);
   try { await supprimerReunion(c?.zoom_id); } catch { /* la réunion sera à supprimer à la main dans Zoom */ }
   await db.from('creneaux').update({ statut: 'libre', enfant_id: null, contact: null, zoom_id: null, zoom_lien: null, rappel_24h: false, rappel_1h: false }).eq('id', creneauId);
   revalidatePath('/admin');
@@ -94,11 +119,11 @@ export async function supprimerCreneau({ creneauId }) {
 }
 
 // Ajout rapide d'un élève dont le parent n'a pas encore de compte
-export async function ajouterEleve({ prenom, niveau, emailParent }) {
+export async function ajouterEleve({ prenom, niveau }) {
   await verifierAdmin();
   if (!prenom?.trim()) return { ok: false, erreur: 'Le prénom est obligatoire.' };
   const { error } = await supabaseAdmin().from('enfants').insert({
-    prenom: prenom.trim(), niveau: niveau?.trim() || null, email_parent: emailParent?.trim() || null,
+    prenom: prenom.trim(), niveau: niveau?.trim() || null,
   });
   revalidatePath('/admin');
   return error ? { ok: false, erreur: error.message } : { ok: true };
@@ -146,7 +171,7 @@ export async function deplacerCreneau({ creneauId, jour, heure }) {
     try { await deplacerReunion(c.zoom_id, { debut, dureeMin: c.duree_min, fuseau: profil.fuseau }); }
     catch (err) { avertissement = ` Attention : ${err.message}.`; }
   }
-  if (c.statut === 'reserve') await emailSeanceDeplacee(c.id).catch(() => {});
+  if (c.statut === 'reserve') after(() => Promise.allSettled([emailSeanceDeplacee(c.id), emailAdminSeance(c.id, 'déplacé')]));
   revalidatePath('/admin');
   return { ok: true, avertissement };
 }

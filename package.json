@@ -11,13 +11,14 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "latest",
+    "@supabase/ssr": "latest",
+    "@supabase/supabase-js": "latest",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "@supabase/supabase-js": "latest",
-    "@supabase/ssr": "latest",
     "server-only": "latest",
-    "@opennextjs/cloudflare": "latest"
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "wrangler": "latest"

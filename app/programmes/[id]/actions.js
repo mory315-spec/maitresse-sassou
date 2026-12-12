@@ -11,8 +11,9 @@ export async function corrigerQuiz({ leconId, reponses }) {
   const { data: lecon } = await supabaseAdmin().from('lecons').select('quiz').eq('id', leconId).maybeSingle();
   const quiz = lecon?.quiz ?? [];
   const justes = quiz.filter((q, i) => reponseJuste(reponses?.[i], q.bonne)).length;
-  if (justes === quiz.length) return { ok: true, message: 'Bravo, tout est juste !' };
-  return { ok: false, message: `${justes} bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur ${quiz.length}. Relis la leçon et réessaie.` };
+  const resultat = { fautes: quiz.length - justes, total: quiz.length };
+  if (justes === quiz.length) return { ok: true, message: 'Bravo, tout est juste !', ...resultat };
+  return { ok: false, message: `${justes} bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur ${quiz.length}. Relis la leçon et réessaie.`, ...resultat };
 }
 
 // L'enfant valide une étape : on vérifie qu'elle est débloquée et que toutes les réponses du quiz sont justes
@@ -37,11 +38,11 @@ export async function validerEtape({ programmeId, enfantId, leconId, reponses })
   const quiz = lecon?.quiz ?? [];
   const justes = quiz.filter((q, i) => reponseJuste(reponses?.[i], q.bonne)).length;
   if (justes < quiz.length) {
-    return { ok: false, message: `${justes} bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur ${quiz.length}. Relis la leçon et réessaie.` };
+    return { ok: false, fautes: quiz.length - justes, total: quiz.length, message: `${justes} bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur ${quiz.length}. Relis la leçon et réessaie.` };
   }
 
   await db.from('progression').upsert({ enfant_id: enfantId, lecon_id: leconId, score: quiz.length ? justes : null });
   revalidatePath(`/programmes/${programmeId}`);
   revalidatePath('/espace');
-  return { ok: true, message: index === parcours.etapes.length - 1 ? 'Bravo, tu as terminé tout le programme !' : 'Bravo ! L\'étape suivante est débloquée.' };
+  return { ok: true, fautes: 0, total: quiz.length, message: index === parcours.etapes.length - 1 ? 'Bravo, tu as terminé tout le programme !' : 'Bravo ! L\'étape suivante est débloquée.' };
 }

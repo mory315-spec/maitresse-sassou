@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { jourLocal, heureLocale, lundiDe, ajouterJours, libelleJour } from '@/lib/temps';
 import Planning from '@/components/Planning';
 import AdminMenu from '@/components/AdminMenu';
+import ActiverNotifications from '@/components/ActiverNotifications';
 
 export const metadata = { title: 'Back-office' };
 
@@ -49,6 +50,7 @@ export default async function Admin({ searchParams }) {
   return (
     <main className="conteneur" style={{ paddingBottom: 80 }}>
       <AdminMenu actif="/admin" />
+      <ActiverNotifications />
       <Planning
         colonnes={colonnes}
         enfants={enfants ?? []}

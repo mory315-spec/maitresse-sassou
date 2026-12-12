@@ -5,6 +5,143 @@ export const metadata = { title: 'Boutique' };
 
 const TYPES = { livret: 'Livret', programme: 'Programme vidéo', seance: 'Séance', forfait: 'Forfait' };
 const prix = (c, d) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: (d || 'eur').toUpperCase() }).format(c / 100);
+const LIVRETS_CP = [
+  {
+    titre: 'Mon livret de Français CP',
+    matiere: 'Français',
+    description: '15 notions pour lire, écrire et comprendre, avec Renard et Chouette.',
+    pages: 35,
+    prixCentimes: 990,
+    slug: 'francais',
+  },
+  {
+    titre: 'Mon livret de Mathématiques CP',
+    matiere: 'Mathématiques',
+    description: '15 notions pour compter, observer et résoudre avec Lapin et Renard.',
+    pages: 35,
+    prixCentimes: 990,
+    slug: 'maths',
+  },
+  {
+    titre: "Mon livret d'Anglais CP",
+    matiere: 'Anglais',
+    description: '5 notions pour découvrir les premiers mots avec Chouette et Lapin.',
+    pages: 13,
+    prixCentimes: 990,
+    slug: 'anglais',
+  },
+];
+
+const AUTRES_LIVRETS = [
+  {
+    "titre": "Mon livret de Français CE1",
+    "matiere": "Français",
+    "niveau": "CE1",
+    "description": "Au programme : Le nom et le déterminant, Le verbe, Le singulier et le pluriel.",
+    "pages": 8,
+    "prixCentimes": 990,
+    "slug": "ce1-francais"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CE1",
+    "matiere": "Mathématiques",
+    "niveau": "CE1",
+    "description": "Au programme : Les nombres jusqu'à 1 000, L'addition posée, La soustraction posée.",
+    "pages": 8,
+    "prixCentimes": 990,
+    "slug": "ce1-maths"
+  },
+  {
+    "titre": "Mon livret de Anglais CE1",
+    "matiere": "Anglais",
+    "niveau": "CE1",
+    "description": "Au programme : La famille, Les animaux, Dire comment on va.",
+    "pages": 5,
+    "prixCentimes": 990,
+    "slug": "ce1-anglais"
+  },
+  {
+    "titre": "Mon livret de Français CE2",
+    "matiere": "Français",
+    "niveau": "CE2",
+    "description": "Au programme : Le sujet du verbe, L'accord sujet-verbe, L'adjectif.",
+    "pages": 8,
+    "prixCentimes": 990,
+    "slug": "ce2-francais"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CE2",
+    "matiere": "Mathématiques",
+    "niveau": "CE2",
+    "description": "Au programme : Les nombres jusqu'à 10 000, Les tables de multiplication, La multiplication posée.",
+    "pages": 8,
+    "prixCentimes": 990,
+    "slug": "ce2-maths"
+  },
+  {
+    "titre": "Mon livret de Anglais CE2",
+    "matiere": "Anglais",
+    "niveau": "CE2",
+    "description": "Au programme : Les parties du corps, Ce que j'aime, L'heure en anglais.",
+    "pages": 5,
+    "prixCentimes": 990,
+    "slug": "ce2-anglais"
+  },
+  {
+    "titre": "Mon livret de Français CM1",
+    "matiere": "Français",
+    "niveau": "CM1",
+    "description": "Au programme : Les compléments circonstanciels, L'imparfait, Le futur simple.",
+    "pages": 8,
+    "prixCentimes": 990,
+    "slug": "cm1-francais"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CM1",
+    "matiere": "Mathématiques",
+    "niveau": "CM1",
+    "description": "Au programme : Les grands nombres, Les fractions, Les nombres décimaux.",
+    "pages": 8,
+    "prixCentimes": 990,
+    "slug": "cm1-maths"
+  },
+  {
+    "titre": "Mon livret de Anglais CM1",
+    "matiere": "Anglais",
+    "niveau": "CM1",
+    "description": "Au programme : Ma journée, Les vêtements, Décrire quelqu'un.",
+    "pages": 5,
+    "prixCentimes": 990,
+    "slug": "cm1-anglais"
+  },
+  {
+    "titre": "Mon livret de Français CM2",
+    "matiere": "Français",
+    "niveau": "CM2",
+    "description": "Au programme : Les classes de mots, Le COD et le COI, Le passé simple.",
+    "pages": 8,
+    "prixCentimes": 990,
+    "slug": "cm2-francais"
+  },
+  {
+    "titre": "Mon livret de Mathématiques CM2",
+    "matiere": "Mathématiques",
+    "niveau": "CM2",
+    "description": "Au programme : Comparer et ranger les décimaux, Opérations sur les décimaux, La proportionnalité.",
+    "pages": 8,
+    "prixCentimes": 990,
+    "slug": "cm2-maths"
+  },
+  {
+    "titre": "Mon livret de Anglais CM2",
+    "matiere": "Anglais",
+    "niveau": "CM2",
+    "description": "Au programme : Les pays et les nationalités, Le présent continu, Le passé simple (prétérit) : was / were.",
+    "pages": 5,
+    "prixCentimes": 990,
+    "slug": "cm2-anglais"
+  }
+];
 
 export default async function Boutique({ searchParams }) {
   const { type } = await searchParams;
@@ -16,14 +153,46 @@ export default async function Boutique({ searchParams }) {
   return (
     <main className="conteneur espace">
       <h1 style={{ fontSize: 44 }}>La <strong>boutique</strong></h1>
-      <p style={{ fontSize: 18, maxWidth: 640 }}>Des livrets d'apprentissage à télécharger et imprimer, et des programmes en vidéo pour accompagner ton enfant à la maison.</p>
+      <p style={{ fontSize: 18, maxWidth: 640 }}>Des livrets illustrés à imprimer pour accompagner ton enfant à la maison.</p>
       <nav aria-label="Filtrer" className="planning-actions">
         <Link href="/boutique" className={`bouton ${TYPES[type] ? 'bouton-contour' : ''}`}>Tout</Link>
         {['livret', 'programme'].map((t) => (
           <Link key={t} href={`/boutique?type=${t}`} className={`bouton ${type === t ? '' : 'bouton-contour'}`}>{TYPES[t]}s</Link>
         ))}
       </nav>
-      {!produits?.length && <p className="encart">Les premiers livrets arrivent bientôt.</p>}
+      {type !== 'programme' && (
+        <section aria-labelledby="livrets-cp-titre" className="section-livrets-cp">
+          <div>
+            <p className="surtitre">COLLECTION DU CP AU CM2</p>
+            <h2 id="livrets-cp-titre" style={{ fontSize: 32 }}>Les livrets <strong>du CP au CM2</strong></h2>
+            <p>Une notion, une illustration et trois activités par étape. Corrigés inclus.</p>
+          </div>
+          <div className="grille">
+            {[...LIVRETS_CP, ...AUTRES_LIVRETS].map((livret) => (
+              <article key={livret.slug} className="carte livret-cp-carte">
+                <img
+                  src={`/livrets/couverture-${livret.niveau ? "" : "cp-"}${livret.slug}.jpg`}
+                  alt={`Couverture du livret de ${livret.matiere} ${livret.niveau || "CP"}`}
+                  className="livret-cp-couverture"
+                  width="683"
+                  height="1000"
+                />
+                <p className="surtitre" style={{ fontSize: 12 }}>LIVRET ILLUSTRÉ · {livret.niveau || "CP"} · PDF</p>
+                <h3>{livret.titre}</h3>
+                <p className="petit">{livret.description}</p>
+                <p className="petit">{livret.pages} pages · exercices et corrigés · à imprimer</p>
+                <div className="livret-cp-actions">
+                  <strong className="livret-cp-prix">{prix(livret.prixCentimes)}</strong>
+                  <a href={`/livrets/apercu-livret-${livret.niveau ? "" : "cp-"}${livret.slug}.pdf`} target="_blank" rel="noopener noreferrer">Voir l'aperçu gratuit</a>
+                  <Link href={`/contact?sujet=${encodeURIComponent(`Commande – ${livret.titre}`)}`} className="bouton">Commander ce livret</Link>
+                  <span className="petit">Envoi du PDF complet après confirmation du paiement.</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      {!produits?.length && type === 'programme' && <p className="encart">Les programmes arrivent bientôt.</p>}
       <div className="grille">
         {produits?.map((p) => (
           <article key={p.id} className="carte">
