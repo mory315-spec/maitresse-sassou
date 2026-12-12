@@ -8,6 +8,7 @@ import Etape from '@/components/Etape';
 import TexteLecon from '@/lib/lecon';
 import { PROGRAMMES_OUVERTS } from '@/lib/acces';
 import { COMPLEMENTS_CP } from '@/lib/complements-cp';
+import PresentationProgramme from '@/components/PresentationProgramme';
 
 export default async function ParcoursEleve({ params, searchParams }) {
   const { id } = await params;
@@ -32,6 +33,13 @@ export default async function ParcoursEleve({ params, searchParams }) {
   const { etapes, modules } = parcours;
   if (!etapes.length) return <main className="conteneur espace"><h1>{parcours.titre}</h1><p>Les étapes arrivent bientôt.</p></main>;
 
+  // Sans étape demandée : page de présentation du programme
+  if (!leconDemandee && !enfantDemande) {
+    const v = enfant ? await etapesValidees(enfant.id) : new Set();
+    const suite = etapes[enfant ? premiereOuverte(etapes, v) : 0];
+    return <PresentationProgramme parcours={parcours} lienDebut={`/programmes/${id}?lecon=${suite.id}${enfant ? `&enfant=${enfant.id}` : ''}`} />;
+  }
+
   const validees = enfant ? await etapesValidees(enfant.id) : new Set();
   const ouverte = apercu ? etapes.length - 1 : premiereOuverte(etapes, validees);
   let index = etapes.findIndex((e) => e.id === leconDemandee);
@@ -51,7 +59,7 @@ export default async function ParcoursEleve({ params, searchParams }) {
   return (
     <div className="lecteur">
       <div className="lecteur-barre">
-        <Link href={moi ? '/espace' : '/programmes'}>{moi ? '← Mon espace' : '← Les programmes'}</Link>
+        <Link href={`/programmes/${id}`}>← Présentation</Link>
         <strong style={{ color: 'var(--titre)' }}>{parcours.titre}</strong>
         {enfants.length > 1 ? (
           <nav aria-label="Choisir l'élève" className="choix-enfant">

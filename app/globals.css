@@ -330,3 +330,20 @@ p { margin: 0; }
 .tp-auteur { font-weight: 800; color: var(--titre); margin-top: auto; }
 .tp-lien { font-size: 14px; color: var(--texte); }
 @media (max-width: 760px) { .tp-piste { grid-auto-columns: 85%; } }
+
+/* Présentation d'un programme */
+.prog-hero { display: flex; flex-direction: column; gap: 16px; padding-top: 48px; padding-bottom: 56px; }
+.prog-chiffres { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 16px; }
+.prog-corps { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+.prog-texte { display: flex; flex-direction: column; gap: 16px; }
+.prog-texte h2 { font-size: 28px; margin-top: 16px; }
+.prog-texte h3 { font-size: 20px; color: var(--titre); }
+.prog-objectifs { margin: 0; padding-left: 22px; line-height: 1.9; font-size: 17px; }
+.prog-etapes { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; line-height: 1.6; }
+.prog-modules { display: flex; flex-direction: column; gap: 12px; }
+.prog-modules details { padding: 18px 22px; gap: 0; }
+.prog-modules summary { cursor: pointer; color: var(--titre); }
+.prog-modules ol { margin: 12px 0 0; padding-left: 22px; line-height: 1.8; }
+.prog-encart { position: sticky; top: 24px; gap: 14px; }
+.prog-encart ul { margin: 0; padding-left: 20px; line-height: 1.8; }
+@media (max-width: 860px) { .prog-corps { grid-template-columns: minmax(0, 1fr); } .prog-encart { position: static; } }
