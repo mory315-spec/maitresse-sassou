@@ -55,10 +55,10 @@ const LIVRETS_CP = [
     slug: 'maths-3',
   },
   {
-    titre: "Mon livret d'Anglais CP",
+    titre: "Mon livret d'Anglais CP · Livret annuel",
     matiere: 'Anglais',
-    description: '5 notions pour découvrir les premiers mots avec Chouette et Lapin.',
-    pages: 13,
+    description: "Je découvre (septembre à juin) : 20 thèmes pour écouter, parler et jouer : dire bonjour, les nombres, les couleurs, la famille, les animaux, le corps, les aliments, la météo, les vêtements.",
+    pages: 121,
     prixCentimes: 990,
     slug: 'anglais',
   },
