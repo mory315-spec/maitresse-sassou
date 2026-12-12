@@ -86,13 +86,58 @@ const LIVRETS_CP = [
 
 const AUTRES_LIVRETS = [
   {
-    "titre": "Mon livret de Français CE1",
+    "titre": "Mon livret de Français CE1 · Lecture",
     "matiere": "Français",
     "niveau": "CE1",
-    "description": "Au programme : Le nom et le déterminant, Le verbe, Le singulier et le pluriel.",
-    "pages": 8,
+    "description": "Lire les mots difficiles, lire à voix haute, qui-où-quand, l'ordre des événements, les pronoms, l'implicite, textes documentaires, consignes et récits. Livret annuel.",
+    "pages": 70,
     "prixCentimes": 990,
-    "slug": "ce1-francais"
+    "slug": "ce1-francais-lecture"
+  },
+  {
+    "titre": "Mon livret de Français CE1 · Écriture",
+    "matiere": "Français",
+    "niveau": "CE1",
+    "description": "Les lettres attachées et les majuscules cursives, copier sans oubli, écrire et relier des phrases, décrire, raconter, écrire un message, se relire. Livret annuel.",
+    "pages": 58,
+    "prixCentimes": 990,
+    "slug": "ce1-francais-ecriture"
+  },
+  {
+    "titre": "Mon livret de Français CE1 · Orthographe",
+    "matiere": "Français",
+    "niveau": "CE1",
+    "description": "Les accents, le son s, c et la cédille, g, gu et ge, m devant m, b, p, les lettres muettes, les mots invariables, relire une dictée. Livret annuel.",
+    "pages": 64,
+    "prixCentimes": 990,
+    "slug": "ce1-francais-orthographe"
+  },
+  {
+    "titre": "Mon livret de Français CE1 · Conjugaison",
+    "matiere": "Français",
+    "niveau": "CE1",
+    "description": "Passé, présent et futur, l'infinitif, radical et terminaison, les verbes en -er, être et avoir au présent, à l'imparfait, au futur et au passé composé. Livret annuel.",
+    "pages": 76,
+    "prixCentimes": 990,
+    "slug": "ce1-francais-conjugaison"
+  },
+  {
+    "titre": "Mon livret de Français CE1 · Vocabulaire",
+    "matiere": "Français",
+    "niveau": "CE1",
+    "description": "Les mots d'un même thème, synonymes et contraires, familles de mots, préfixes et suffixes, sens propre et figuré, le dictionnaire. Livret annuel.",
+    "pages": 64,
+    "prixCentimes": 990,
+    "slug": "ce1-francais-vocabulaire"
+  },
+  {
+    "titre": "Mon livret de Français CE1 · Oral",
+    "matiere": "Français",
+    "niveau": "CE1",
+    "description": "Écouter pour comprendre, raconter dans l'ordre, décrire et comparer, expliquer, donner son avis, présenter un sujet et réciter. Livret annuel.",
+    "pages": 46,
+    "prixCentimes": 990,
+    "slug": "ce1-francais-oral"
   },
   {
     "titre": "Mon livret de Mathématiques CE1",
