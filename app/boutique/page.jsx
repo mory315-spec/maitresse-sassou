@@ -7,12 +7,28 @@ const TYPES = { livret: 'Livret', programme: 'Programme vidéo', seance: 'Séanc
 const prix = (c, d) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: (d || 'eur').toUpperCase() }).format(c / 100);
 const LIVRETS_CP = [
   {
-    titre: 'Mon livret de Français CP',
+    titre: 'Mon livret de Français CP · Livret 1 sur 3',
     matiere: 'Français',
-    description: '15 notions pour lire, écrire et comprendre, avec Renard et Chouette.',
-    pages: 35,
+    description: 'Je découvre (septembre à décembre) : l\'alphabet, les premiers sons de a à oi, la phrase, un ou une, un ou plusieurs. Une leçon avant chaque notion.',
+    pages: 93,
     prixCentimes: 990,
-    slug: 'francais',
+    slug: 'francais-1',
+  },
+  {
+    titre: 'Mon livret de Français CP · Livret 2 sur 3',
+    matiere: 'Français',
+    description: 'Je progresse (janvier à mars) : c, qu et k, g et gu, au et eau, an et en, le nom, le verbe, masculin et féminin, la ponctuation, petits textes.',
+    pages: 108,
+    prixCentimes: 990,
+    slug: 'francais-2',
+  },
+  {
+    titre: 'Mon livret de Français CP · Livret 3 sur 3',
+    matiere: 'Français',
+    description: 'Je réussis (avril à juin) : gn, ill, ail et eil, er et ez, les lettres muettes, les adjectifs, il et elle, être et avoir au présent, lecture fluide.',
+    pages: 114,
+    prixCentimes: 990,
+    slug: 'francais-3',
   },
   {
     titre: 'Mon livret de Mathématiques CP',
@@ -172,7 +188,7 @@ export default async function Boutique({ searchParams }) {
               <article key={livret.slug} className="carte livret-cp-carte">
                 <img
                   src={`/livrets/couverture-${livret.niveau ? "" : "cp-"}${livret.slug}.jpg`}
-                  alt={`Couverture du livret ${livret.matiere === "Anglais" ? "d'" : "de "}${livret.matiere} ${livret.niveau || "CP"}`}
+                  alt={`Couverture du ${livret.titre.replace('Mon livret', 'livret')}`}
                   className="livret-cp-couverture"
                   width="683"
                   height="1000"
