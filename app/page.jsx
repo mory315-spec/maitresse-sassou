@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { NIVEAUX } from '@/lib/niveaux';
 import { CONTACT } from '@/lib/contact';
 import ListeAvis from '@/components/Avis';
+import TrustpilotAvis from '@/components/TrustpilotAvis';
 import { supabaseServeur } from '@/lib/supabase/server';
 
 const inquietudes = [
@@ -222,6 +223,7 @@ export default async function Accueil() {
               ))}
             </div>
           )}
+          <TrustpilotAvis />
         </div>
       </section>
 

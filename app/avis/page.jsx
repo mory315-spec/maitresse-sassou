@@ -1,5 +1,6 @@
 import { supabaseServeur } from '@/lib/supabase/server';
 import ListeAvis from '@/components/Avis';
+import TrustpilotAvis from '@/components/TrustpilotAvis';
 
 export const metadata = { title: 'Avis des parents' };
 
@@ -12,6 +13,7 @@ export default async function PageAvis() {
       <h1 style={{ fontSize: 44 }}>Ce que disent <strong>les parents</strong></h1>
       {moyenne && <p style={{ fontSize: 18, color: 'var(--titre)' }}><strong>{moyenne} / 5</strong> sur {avis.length} avis de parents</p>}
       {avis?.length ? <ListeAvis avis={avis} /> : <p className="encart">Les avis arrivent bientôt.</p>}
+      <TrustpilotAvis />
     </main>
   );
 }
