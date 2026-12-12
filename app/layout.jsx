@@ -2,6 +2,8 @@ import { Nunito } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SuiviVisites from '@/components/SuiviVisites';
+import { chargerReglages } from '@/lib/site/charger';
+import { cssTheme } from '@/lib/site/defauts';
 import './globals.css';
 
 const nunito = Nunito({ subsets: ['latin'], weight: ['300', '400', '600', '700', '800'] });
@@ -15,13 +17,15 @@ export const metadata = {
   appleWebApp: { capable: true, title: 'SassouSchool', statusBarStyle: 'default' },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const { theme } = await chargerReglages();
   return (
     <html lang="fr">
+      <head><style id="theme-site" dangerouslySetInnerHTML={{ __html: cssTheme(theme) }} /></head>
       <body className={nunito.className}>
-        <Header />
+        <Header theme={theme} />
         {children}
-        <Footer />
+        <Footer theme={theme} />
         <SuiviVisites />
       </body>
     </html>

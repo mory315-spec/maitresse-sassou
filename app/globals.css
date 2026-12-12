@@ -395,7 +395,7 @@ p { margin: 0; }
 .livrets-mascottes { -webkit-mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%); }
 
 /* Back-office façon Shopify */
-body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied { display: none; }
+body:has(.admin-coque) > .entete, body:has(.admin-coque) > .pied, body:has(.admin-coque) > .barre-annonce, body:has(.apercu-site) > .entete, body:has(.apercu-site) > .pied, body:has(.apercu-site) > .barre-annonce { display: none; }
 .admin-coque { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; background: #f6f3ee; }
 .admin-barre { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--titre); color: #fff; padding: 20px 14px; display: flex; flex-direction: column; gap: 18px; }
 .admin-barre-haut { display: flex; align-items: center; justify-content: space-between; }

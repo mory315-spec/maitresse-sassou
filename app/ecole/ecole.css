@@ -1,5 +1,5 @@
 /* ===== SassouSchool — plateforme ===== */
-body:has(.ecole-coque) > .entete, body:has(.ecole-coque) > .pied { display: none; }
+body:has(.ecole-coque) > .entete, body:has(.ecole-coque) > .pied, body:has(.ecole-coque) > .barre-annonce { display: none; }
 body:has(.ecole-coque) { background: #F8F3EC; }
 
 .ecole-coque {

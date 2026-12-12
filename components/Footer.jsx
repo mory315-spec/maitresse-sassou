@@ -1,18 +1,20 @@
 import Link from 'next/link';
-import { CONTACT } from '@/lib/contact';
+import { completerTheme } from '@/lib/site/defauts';
 
-export default function Footer() {
+const externe = (l = '') => /^(https?:|mailto:|tel:)/.test(l);
+const L = ({ href, children }) => externe(href) ? <a href={href}>{children}</a> : <Link href={href || '/'}>{children}</Link>;
+const Ligne = ({ liens }) => liens?.length ? <span>{liens.map((x, i) => <span key={i}>{i > 0 && ' · '}<L href={x.lien}>{x.texte}</L></span>)}</span> : null;
+
+export default function Footer({ theme: brut }) {
+  const theme = completerTheme(brut);
   return (
     <footer className="pied conteneur">
       <Link href="/" aria-label="Maîtresse Sassou, accueil" className="logo logo-pied">
-        <img src="/logo-maitresse-sassou.png" alt="" width="300" height="100" />
+        <img src={theme.logo || '/logo-maitresse-sassou.png'} alt="" width="300" height="100" />
       </Link>
-      <span>
-        <a href={CONTACT.instagram}>@maitressesassou sur Instagram</a> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · <a href={CONTACT.whatsapp}>WhatsApp</a>
-      </span>
-      <span>
-        <Link href="/installer">Installer l'application</Link> · <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/cgv">CGV</Link> · <Link href="/confidentialite">Confidentialité</Link>
-      </span>
+      <Ligne liens={theme.pied.liens1} />
+      <Ligne liens={theme.pied.liens2} />
+      {theme.pied.texte && <span>{theme.pied.texte}</span>}
     </footer>
   );
 }

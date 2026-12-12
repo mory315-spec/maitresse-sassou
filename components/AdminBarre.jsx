@@ -10,6 +10,7 @@ const LIENS = [
   ['/admin/programmes', 'Programmes', '📚'],
   ['/admin/boutique', 'Boutique', '🛍️'],
   ['/admin/avis', 'Avis', '⭐'],
+  ['/admin/site', 'Site Internet', '🖥️'],
 ];
 
 export default function AdminBarre() {

@@ -2,14 +2,8 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
+import { completerTheme } from '@/lib/site/defauts';
 
-const SERVICES = [
-  ['/services#ecriture', "Apprentissage de l'écriture"],
-  ['/services#lecture', 'Apprentissage de la lecture'],
-  ['/services#soutien', 'Soutien scolaire'],
-  ['/services#anglais', 'Apprendre à lire en anglais'],
-  ['/services', 'Tous les services'],
-];
 
 const Trait = ({ d, taille = 18 }) => (
   <svg width={taille} height={taille} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
@@ -19,32 +13,38 @@ const Toque = () => <Trait taille={22} d={<><path d="M22 10 12 5 2 10l10 5 10-5z
 const Fleche = () => <Trait d={<><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>} />;
 const Chevron = () => <Trait taille={16} d={<path d="m6 9 6 6 6-6" strokeWidth="2.6" />} />;
 
-export default function Header() {
+const externe = (l = '') => /^(https?:|mailto:|tel:)/.test(l);
+const L = ({ href, children, ...p }) => externe(href) ? <a href={href} {...p}>{children}</a> : <Link href={href || '/'} {...p}>{children}</Link>;
+
+export default function Header({ theme: brut }) {
+  const theme = completerTheme(brut);
   const [ouvert, ouvrir] = useState(false);
-  const [services, ouvrirServices] = useState(false);
+  const [services, ouvrirServices] = useState(null);
   const bouton = useRef(null);
+  const a = theme.annonce;
   return (
+    <>
+    {a.visible && a.texte && <div className="barre-annonce" style={{ background: a.fond, color: a.couleur }}>{a.lien ? <L href={a.lien} style={{ color: 'inherit' }}>{a.texte}</L> : a.texte}</div>}
     <header className="entete conteneur" onKeyDown={e => {
-      if (e.key === 'Escape') { ouvrirServices(false); if (ouvert) { ouvrir(false); bouton.current?.focus(); } }
+      if (e.key === 'Escape') { ouvrirServices(null); if (ouvert) { ouvrir(false); bouton.current?.focus(); } }
     }}>
       <Link href="/" className="logo" aria-label="Maîtresse Sassou, accueil">
-        <img src="/logo-maitresse-sassou.png" alt="" width="300" height="100" />
+        <img src={theme.logo || '/logo-maitresse-sassou.png'} alt="" width="300" height="100" />
       </Link>
       <button type="button" ref={bouton} className="menu-declencheur" aria-controls="navigation-site" aria-expanded={ouvert} aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => ouvrir(!ouvert)}>
         <span aria-hidden="true">{ouvert ? '×' : '☰'}</span>
       </button>
-      <nav id="navigation-site" aria-label="Menu principal" className={ouvert ? 'menu menu-ouvert' : 'menu'} onClick={e => { if (e.target.closest('a')) { ouvrir(false); ouvrirServices(false); } }}>
-        <Link href="/boutique">Boutique</Link>
-        <div className="menu-services" onMouseEnter={() => ouvrirServices(true)} onMouseLeave={() => ouvrirServices(false)}>
-          <button type="button" aria-expanded={services} aria-controls="sous-menu-services" onClick={() => ouvrirServices(!services)}>Services <Chevron /></button>
-          <div id="sous-menu-services" className="sous-menu" hidden={!services}>
-            {SERVICES.map(([href, texte]) => <Link key={href} href={href}>{texte}</Link>)}
+      <nav id="navigation-site" aria-label="Menu principal" className={ouvert ? 'menu menu-ouvert' : 'menu'} onClick={e => { if (e.target.closest('a')) { ouvrir(false); ouvrirServices(null); } }}>
+        {theme.menu.map((m) => m.enfants?.length ? (
+          <div key={m.id ?? m.texte} className="menu-services" onMouseEnter={() => ouvrirServices(m.id ?? m.texte)} onMouseLeave={() => ouvrirServices(null)}>
+            <button type="button" aria-expanded={services === (m.id ?? m.texte)} onClick={() => ouvrirServices(services === (m.id ?? m.texte) ? null : (m.id ?? m.texte))}>{m.texte} <Chevron /></button>
+            <div className="sous-menu" hidden={services !== (m.id ?? m.texte)}>
+              {m.enfants.map((x, i) => <L key={i} href={x.lien}>{x.texte}</L>)}
+            </div>
           </div>
-        </div>
-        <Link href="/avis">Avis</Link>
-        <Link href="/a-propos">À propos</Link>
-        <Link href="/appel-decouverte" className="bouton bouton-contour menu-pilule"><Telephone />Appel gratuit</Link>
-        <Link href="/sassouschool" className="bouton menu-pilule menu-ecole"><Toque />SassouSchool<Fleche /></Link>
+        ) : <L key={m.id ?? m.texte} href={m.lien}>{m.texte}</L>)}
+        {theme.bouton_appel.visible && <L href={theme.bouton_appel.lien} className="bouton bouton-contour menu-pilule"><Telephone />{theme.bouton_appel.texte}</L>}
+        {theme.bouton_ecole.visible && <L href={theme.bouton_ecole.lien} className="bouton menu-pilule menu-ecole"><Toque />{theme.bouton_ecole.texte}<Fleche /></L>}
       </nav>
     <style jsx global>{`
         .entete::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; margin-left: -50vw; border-bottom: 1px solid #E8DDCC; pointer-events: none; }
@@ -64,6 +64,8 @@ export default function Header() {
         .bouton-contour.menu-pilule svg { color: var(--vert); }
         .entete .menu .menu-ecole { padding: 13px 24px; margin-left: -10px; }
         .menu-declencheur { display: none; }
+        .barre-annonce { text-align: center; font-weight: 700; font-size: 14px; padding: 9px 16px; }
+        .barre-annonce a { text-decoration: none; }
         @media (max-width: 760px) {
           .entete.conteneur { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0; align-items: center; padding: 10px 4.6vw; }
           .entete .logo { width: min(100%,230px); height: 52px; }
@@ -80,5 +82,6 @@ export default function Header() {
         }
       `}</style>
     </header>
+    </>
   );
 }

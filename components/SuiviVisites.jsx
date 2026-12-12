@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 export default function SuiviVisites() {
   const chemin = usePathname();
   useEffect(() => {
-    if (!chemin || chemin.startsWith('/admin')) return;
+    if (!chemin || chemin.startsWith('/admin') || chemin.startsWith('/apercu')) return;
     let v;
     try {
       v = localStorage.getItem('ms-visiteur');
