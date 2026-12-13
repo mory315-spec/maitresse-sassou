@@ -109,3 +109,4 @@
   .ed-fleches { display: flex; }
   .ed-poignee { display: none; }
 }
+.ed-panneau > .ed-ligne-btn, .ed-panneau > .ed-zone { flex: none; }
