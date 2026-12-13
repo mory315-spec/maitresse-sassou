@@ -96,6 +96,24 @@ function ChampTitre({ id, label, valeur, changer }) {
   );
 }
 
+// Réduit les photos avant l'envoi (2000 px max, WebP) : envoi plus rapide et pages plus légères
+async function reduireImage(fichier) {
+  if (!/^image\/(jpeg|png|webp)$/.test(fichier.type)) return fichier;
+  try {
+    const img = await createImageBitmap(fichier);
+    const echelle = Math.min(1, 2000 / Math.max(img.width, img.height));
+    if (echelle === 1 && fichier.size < 900 * 1024) return fichier;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.width * echelle); canvas.height = Math.round(img.height * echelle);
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/webp', 0.85));
+    if (!blob || blob.type !== 'image/webp' || blob.size >= fichier.size) return fichier;
+    return new File([blob], (fichier.name || 'image').replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' });
+  } catch {
+    return fichier;
+  }
+}
+
 function ChampImage({ label, valeur, changer }) {
   const [etat, setEtat] = useState('');
   const [mediatheque, setMediatheque] = useState(null);
@@ -103,9 +121,13 @@ function ChampImage({ label, valeur, changer }) {
     const fichier = e.target.files?.[0]; e.target.value = '';
     if (!fichier) return;
     setEtat('Envoi…');
-    const fd = new FormData(); fd.append('fichier', fichier);
-    const r = await envoyerImage(fd);
-    if (r.url) { changer(r.url); setEtat(''); } else setEtat(r.erreur);
+    try {
+      const fd = new FormData(); fd.append('fichier', await reduireImage(fichier));
+      const r = await envoyerImage(fd);
+      if (r?.url) { changer(r.url); setEtat(''); } else setEtat(r?.erreur || "L'envoi de l'image a échoué.");
+    } catch {
+      setEtat("L'envoi de l'image a échoué. Vérifie ta connexion et réessaie.");
+    }
   }
   return (
     <div className="ed-champ"><span className="ed-label">{label}</span>
