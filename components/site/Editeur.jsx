@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { TYPES, COULEURS, FONDS, TEINTES, ICONES, PAGES, PAGES_SITE, NOMS_COULEURS_THEME, sectionVide, blocVide, nouvelId } from '@/lib/site/defauts';
 import { enregistrerSite, envoyerImage, listerImages } from '@/app/admin/site/actions';
 import { Dessin } from '@/components/site/RenduSections';
+import { demanderIA } from '@/app/admin/site/ia';
+import { appliquerOperations } from '@/lib/site/ia-ops';
 
 const copie = (x) => JSON.parse(JSON.stringify(x));
 const sansGras = (t = '') => String(t).replace(/\*\*/g, '');
@@ -143,6 +145,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
   const [appareil, setAppareil] = useState('ordi');
   const [ajout, setAjout] = useState(false);
   const [vueMobile, setVueMobile] = useState('reglages');
+  const [ia, setIa] = useState(false);
   const iframe = useRef(null);
   const dernier = useRef(0);
 
@@ -350,6 +353,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
           <button type="button" className={appareil === 'mobile' ? 'actif' : ''} onClick={() => setAppareil('mobile')} title="Téléphone">📱</button>
         </div>
         <div className="ed-droite">
+          <button type="button" className={`ed-btn ed-btn-ia ${ia ? 'actif' : ''}`} onClick={() => setIa(!ia)}>✨ Assistant</button>
           <button type="button" className="ed-icone-btn" title="Annuler (Ctrl+Z)" disabled={!avant.current.length} onClick={annuler}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></svg></button>
           <button type="button" className="ed-icone-btn" title="Rétablir" disabled={!apres.current.length} onClick={retablir}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 14 5-5-5-5" /><path d="M20 9H9a5 5 0 0 0 0 10h3" /></svg></button>
           <a href={PAGES[pg].chemin} target="_blank" rel="noreferrer" className="ed-btn">Voir la page</a>
@@ -363,12 +367,64 @@ export default function Editeur({ pages: p0, theme: t0 }) {
       </div>
       <div className={`ed-corps vue-${vueMobile}`}>
         <aside className="ed-panneau">{panneau}</aside>
+        {ia && <Assistant key={pg} pg={pg} etatRef={etatRef} modifier={modifier} fermer={() => setIa(false)} />}
         <main className="ed-apercu">
           <div className={`ed-cadre ${appareil}`}>
             <iframe key={pg} ref={iframe} src={`/apercu/${pg}`} title={`Aperçu : ${PAGES[pg].nom}`} onLoad={() => envoyer('reglages', etatRef.current)} />
           </div>
         </main>
       </div>
+    </div>
+  );
+}
+
+const IDEES = ['Change le titre de la première section', 'Ajoute une question à la FAQ', 'Mets un fond pêche à la deuxième section', 'Affiche une barre d’annonce pour les livrets CE2'];
+
+function Assistant({ pg, etatRef, modifier, fermer }) {
+  const [messages, setMessages] = useState([{ role: 'ia', texte: `Bonjour ! Dis-moi ce que tu veux changer sur la page « ${PAGES[pg].nom} » : un texte, une section à ajouter, une couleur, le menu… Je modifie l’aperçu, puis tu cliques sur Enregistrer pour publier.` }]);
+  const [texte, setTexte] = useState('');
+  const [attente, setAttente] = useState(false);
+  const fil = useRef(null);
+  const images = useRef(null);
+  useEffect(() => { fil.current?.scrollTo({ top: fil.current.scrollHeight, behavior: 'smooth' }); }, [messages, attente]);
+  async function envoyer(m = texte) {
+    const message = m.trim();
+    if (!message || attente) return;
+    setTexte(''); setAttente(true);
+    const historique = messages.slice(1);
+    setMessages((l) => [...l, { role: 'moi', texte: message }]);
+    if (!images.current) images.current = await listerImages().catch(() => []);
+    const etat = etatRef.current;
+    const r = await demanderIA({ cle: pg, message, historique, sections: etat.pages[pg], theme: etat.theme, images: images.current });
+    setAttente(false);
+    if (r.erreur) return setMessages((l) => [...l, { role: 'ia', texte: r.erreur, erreur: true }]);
+    let note = '';
+    if (r.operations?.length) {
+      const { etat: n, faits } = appliquerOperations(etatRef.current, pg, r.operations);
+      if (faits.length) { modifier(() => n); note = `${faits.length} modification${faits.length > 1 ? 's' : ''} dans l’aperçu · pense à Enregistrer`; }
+      else note = 'Aucune modification n’a pu être appliquée.';
+    }
+    setMessages((l) => [...l, { role: 'ia', texte: r.reponse || 'C’est fait.', note }]);
+  }
+  return (
+    <div className="ed-ia" role="dialog" aria-label="Assistant IA">
+      <div className="ed-ia-tete"><strong>✨ Assistant</strong><span>{PAGES[pg].icone} {PAGES[pg].nom}</span><button type="button" className="ed-icone-btn" onClick={fermer} aria-label="Fermer">✕</button></div>
+      <div className="ed-ia-fil" ref={fil}>
+        {messages.map((m, i) => (
+          <div key={i} className={`ed-ia-msg ${m.role} ${m.erreur ? 'erreur' : ''}`}>
+            <p>{m.texte}</p>
+            {m.note && <small>{m.note}</small>}
+          </div>
+        ))}
+        {attente && <div className="ed-ia-msg ia"><p className="ed-ia-points"><span /><span /><span /></p></div>}
+        {messages.length === 1 && <div className="ed-ia-idees">{IDEES.map((x) => <button key={x} type="button" onClick={() => setTexte(x)}>{x}</button>)}</div>}
+      </div>
+      <form className="ed-ia-saisie" onSubmit={(e) => { e.preventDefault(); envoyer(); }}>
+        <textarea rows={2} value={texte} placeholder="Ex. : change le titre en « … »" onChange={(e) => setTexte(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); envoyer(); } }} />
+        <button type="submit" disabled={attente || !texte.trim()} aria-label="Envoyer">↑</button>
+      </form>
+      <small className="ed-ia-pied">L’IA peut se tromper : vérifie l’aperçu avant d’enregistrer. Annuler ↶ défait ses changements.</small>
     </div>
   );
 }
