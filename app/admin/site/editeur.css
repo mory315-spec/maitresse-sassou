@@ -140,3 +140,38 @@
   .ed-btn-ia { display: inline-flex !important; padding: 6px 9px; }
   .ed-ia { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; height: 70vh; border-radius: 16px 16px 0 0; z-index: 70; }
 }
+
+/* ---- Habillage façon Shopify (Polaris) ---- */
+.ed { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif; font-size: 13px; -webkit-font-smoothing: antialiased; }
+.ed-panneau { background: #F7F7F7; padding: 12px 10px 60px; gap: 10px; }
+.ed-titre-panneau { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; margin: 4px 6px 2px; }
+.ed-titre-page { font-size: 15px; }
+.ed-carte-groupe { background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px #E3E3E3, 0 1px 0 rgba(0,0,0,.05); padding: 6px; display: flex; flex-direction: column; gap: 1px; }
+.ed-carte-groupe .ed-groupe { margin: 4px 8px 6px; font-size: 12px; font-weight: 650; color: #303030; }
+.ed-ic { flex: none; color: #8A8A8A; }
+.ed-zone, .ed-ligne-btn { display: flex; align-items: center; gap: 9px; border: 0; background: transparent; text-align: left; color: #303030; font-size: 13px; padding: 6px 8px; border-radius: 8px; min-height: 32px; width: 100%; }
+.ed-zone:hover, .ed-ligne:hover { background: #F1F1F1; }
+.ed-zone span, .ed-ligne-btn span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-zone em { color: #8A8A8A; font-size: 12px; font-style: normal; }
+.ed-zone small { color: #8A8A8A; font-size: 12px; }
+.ed-theme { background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px #E3E3E3, 0 1px 0 rgba(0,0,0,.05); padding: 10px 12px; min-height: 44px; }
+.ed-theme:hover { background: #FAFAFA; }
+.ed-ligne { min-height: 32px; border-radius: 8px; gap: 0; padding-right: 2px; }
+.ed-ligne-btn { padding-left: 4px; }
+.ed-poignee { width: 16px; text-align: center; padding: 0; font-size: 11px; color: #B5B5B5; }
+.ed-oeil { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: #616161; opacity: 0; border-radius: 6px; }
+.ed-ligne:hover .ed-oeil, .ed-oeil.visible, .ed-oeil:focus-visible { opacity: 1; }
+.ed-oeil:hover { background: #E3E3E3; }
+.ed-masquee { color: #B5B5B5; text-decoration: none; }
+.ed-masquee .ed-ic { color: #CCCCCC; }
+.ed-fleches button { font-size: 12px; }
+.ed-ajouter { display: flex; align-items: center; gap: 8px; color: #005BD3; font-size: 13px; padding: 7px 8px; width: 100%; }
+.ed-ajouter .ed-ic { color: #005BD3; }
+.ed-ajout-liste button { display: flex; align-items: center; gap: 9px; font-size: 13px; }
+.ed-retour { font-size: 13px; color: #616161; }
+.ed-panneau > .ed-champ, .ed-panneau > .ed-case, .ed-panneau > .ed-blocs, .ed-panneau > .ed-actions-section, .ed-panneau > .ed-sous-bloc { background: #fff; margin: 0; padding: 10px 12px; border-radius: 12px; box-shadow: 0 0 0 1px #E3E3E3; }
+.ed-panneau > .ed-actions-section, .ed-panneau > .ed-blocs { border-top: 0; }
+.ed-btn { font-size: 12.5px; }
+.ed-supprimer { margin-top: 4px; }
+.ed-label { font-size: 13px; font-weight: 500; }
+.ed-champ input:not([type]), .ed-champ textarea, .ed-lien-ligne input { border-color: #8A8A8A; font-size: 13px; }

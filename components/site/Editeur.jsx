@@ -8,6 +8,34 @@ import { Dessin } from '@/components/site/RenduSections';
 import { demanderIA } from '@/app/admin/site/ia';
 import { appliquerOperations } from '@/lib/site/ia-ops';
 
+// Icônes au trait, façon Shopify
+const TRACES = {
+  heros: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m3 16 5-5 4 4 3-3 6 6" /><circle cx="15.5" cy="8.5" r="1.5" /></>,
+  bandeau: <><rect x="3" y="4" width="18" height="7" rx="2" /><path d="M3 15h18M3 19h12" /></>,
+  cartes: <><rect x="3" y="4" width="7" height="16" rx="1.5" /><rect x="14" y="4" width="7" height="16" rx="1.5" /></>,
+  texte_image: <><rect x="3" y="5" width="8" height="14" rx="1.5" /><path d="M14 7h7M14 11h7M14 15h5" /></>,
+  accompagnements: <><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></>,
+  avis: <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />,
+  programmes: <><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></>,
+  livrets: <><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z" /><path d="M5 18a3 3 0 0 1 3-3h11" /></>,
+  offres: <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></>,
+  faq: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14" /><path d="M12 17.5h.01" /></>,
+  appel: <><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" /><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" /></>,
+  texte: <path d="M4 6h16M4 10h16M4 14h10M4 18h12" />,
+  image: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m3 16 5-5 4 4 3-3 6 6" /></>,
+  services_detail: <><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></>,
+  contenu_page: <><path d="M21 8 12 3 3 8l9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" /></>,
+  annonce: <><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" /><path d="M15 9a4 4 0 0 1 0 6" /></>,
+  entete: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /></>,
+  pied: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 15h18" /></>,
+  theme: <><circle cx="12" cy="12" r="9" /><circle cx="8" cy="10" r="1.2" /><circle cx="12" cy="7.5" r="1.2" /><circle cx="16" cy="10" r="1.2" /><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3" /></>,
+  oeil: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>,
+  oeil_barre: <><path d="M3 3l18 18" /><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></>,
+  plus: <><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></>,
+  chevron: <path d="m9 6 6 6-6 6" />,
+};
+const Ic = ({ nom, taille = 18 }) => <svg className="ed-ic" width={taille} height={taille} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{TRACES[nom] ?? TRACES.texte}</svg>;
+
 const copie = (x) => JSON.parse(JSON.stringify(x));
 const sansGras = (t = '') => String(t).replace(/\*\*/g, '');
 const deplacer = (liste, de, vers) => { const l = [...liste]; const [x] = l.splice(de, 1); l.splice(vers, 0, x); return l; };
@@ -217,7 +245,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
     panneau = (
       <>
         <Retour texte="Toutes les sections" onClick={() => setChoix(null)} />
-        <h2 className="ed-titre-panneau">{t.icone} {t.nom}</h2>
+        <h2 className="ed-titre-panneau"><Ic nom={section.type} /> {t.nom}</h2>
         {t.aide && <p className="ed-aide ed-aide-bloc">{t.aide}</p>}
         {t.champs.map((c) => <Champ key={c.cle} def={c} valeur={section.reglages[c.cle]} changer={(v) => changerSection((x) => { x.reglages[c.cle] = v; })} />)}
         {t.bloc && (
@@ -229,7 +257,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
           </div>
         )}
         <div className="ed-actions-section">
-          <button type="button" className="ed-btn" onClick={() => changerSection((x) => { x.visible = x.visible === false; })}>{section.visible === false ? '👁 Afficher la section' : '🙈 Masquer la section'}</button>
+          <button type="button" className="ed-btn" onClick={() => changerSection((x) => { x.visible = x.visible === false; })}>{section.visible === false ? <><Ic nom="oeil" taille={16} /> Afficher la section</> : <><Ic nom="oeil_barre" taille={16} /> Masquer la section</>}</button>
           <button type="button" className="ed-btn" disabled={iSection <= 0} onClick={() => modifier((s) => { s.pages[pg] = deplacer(s.pages[pg], iSection, iSection - 1); return s; })}>↑ Monter</button>
           <button type="button" className="ed-btn" disabled={iSection >= etat.pages[pg].length - 1} onClick={() => modifier((s) => { s.pages[pg] = deplacer(s.pages[pg], iSection, iSection + 1); return s; })}>↓ Descendre</button>
           {!t.fixe && <button type="button" className="ed-btn" onClick={() => { const d = copie(section); d.id = nouvelId(); d.blocs = d.blocs.map((b) => ({ ...b, id: nouvelId('b') })); modifier((s) => { s.pages[pg].splice(iSection + 1, 0, d); return s; }); setChoix({ sid: d.id }); }}>⧉ Dupliquer</button>}
@@ -243,7 +271,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
     panneau = (
       <>
         <Retour texte="Toutes les sections" onClick={() => setChoix(null)} />
-        <h2 className="ed-titre-panneau">🧭 En-tête et menu</h2>
+        <h2 className="ed-titre-panneau"><Ic nom="entete" /> En-tête et menu</h2>
         <Champ def={{ type: 'image', label: 'Logo' }} valeur={th.logo} changer={(v) => changerTheme((t) => { t.logo = v; })} />
         <p className="ed-groupe">Liens du menu</p>
         <ListeTriable elements={th.menu} cle={(m) => m.id} deplacerA={(de, vers) => changerTheme((t) => { t.menu = deplacer(t.menu, de, vers); })}
@@ -273,7 +301,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
     panneau = (
       <>
         <Retour texte="Toutes les sections" onClick={() => setChoix(null)} />
-        <h2 className="ed-titre-panneau">📢 Barre d’annonce</h2>
+        <h2 className="ed-titre-panneau"><Ic nom="annonce" /> Barre d’annonce</h2>
         <Champ def={{ type: 'case', label: 'Afficher la barre d’annonce' }} valeur={a.visible} changer={(v) => changerA('visible', v)} />
         <Champ def={{ type: 'texte', label: 'Texte' }} valeur={a.texte} changer={(v) => changerA('texte', v)} />
         <Champ def={{ type: 'lien', label: 'Lien (facultatif)' }} valeur={a.lien} changer={(v) => changerA('lien', v)} />
@@ -287,7 +315,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
     panneau = (
       <>
         <Retour texte="Toutes les sections" onClick={() => setChoix(null)} />
-        <h2 className="ed-titre-panneau">🔻 Pied de page</h2>
+        <h2 className="ed-titre-panneau"><Ic nom="pied" /> Pied de page</h2>
         <ChampLiens label="Première ligne de liens" liens={p.liens1} changer={(v) => changerP('liens1', v)} />
         <ChampLiens label="Deuxième ligne de liens" liens={p.liens2} changer={(v) => changerP('liens2', v)} />
         <Champ def={{ type: 'texte', label: 'Texte supplémentaire (facultatif)' }} valeur={p.texte} changer={(v) => changerP('texte', v)} />
@@ -298,7 +326,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
     panneau = (
       <>
         <Retour texte="Toutes les sections" onClick={() => setChoix(null)} />
-        <h2 className="ed-titre-panneau">🎨 Paramètres du thème</h2>
+        <h2 className="ed-titre-panneau"><Ic nom="theme" /> Paramètres du thème</h2>
         <p className="ed-groupe">Couleurs</p>
         <div className="ed-liste-couleurs">
           {Object.entries(NOMS_COULEURS_THEME).map(([k, nom]) => (
@@ -311,31 +339,37 @@ export default function Editeur({ pages: p0, theme: t0 }) {
   } else {
     panneau = (
       <>
-        <h2 className="ed-titre-panneau">{PAGES[pg].icone} {PAGES[pg].nom}</h2>
-        <p className="ed-groupe">En-tête</p>
-        <button type="button" className="ed-ligne ed-ligne-btn ed-zone" onClick={() => setChoix({ zone: 'annonce' })}>📢 Barre d’annonce {etat.theme.annonce.visible ? '' : <em>masquée</em>}</button>
-        <button type="button" className="ed-ligne ed-ligne-btn ed-zone" onClick={() => setChoix({ zone: 'entete' })}>🧭 En-tête et menu</button>
-        <p className="ed-groupe">Modèle</p>
-        <ListeTriable elements={etat.pages[pg]} cle={(s) => s.id} deplacerA={(de, vers) => modifier((s) => { s.pages[pg] = deplacer(s.pages[pg], de, vers); return s; })}
-          rendu={(s) => (
-            <>
-              <button type="button" className={`ed-ligne-btn ${s.visible === false ? 'ed-masquee' : ''}`} onClick={() => setChoix({ sid: s.id })}>{TYPES[s.type]?.icone} {nomSection(s)}</button>
-              <button type="button" className="ed-oeil" title={s.visible === false ? 'Afficher' : 'Masquer'} onClick={(e) => { e.stopPropagation(); modifier((st) => { const x = st.pages[pg].find((y) => y.id === s.id); x.visible = x.visible === false; return st; }); }}>{s.visible === false ? '🙈' : '👁'}</button>
-            </>
-          )} />
-        <div className="ed-ajout">
-          <button type="button" className="ed-ajouter" onClick={() => setAjout(!ajout)}>+ Ajouter une section</button>
-          {ajout && (
-            <div className="ed-ajout-liste">
-              {Object.entries(TYPES).filter(([, t]) => !t.fixe).map(([k, t]) => (
-                <button key={k} type="button" onClick={() => { const s = sectionVide(k); modifier((st) => { st.pages[pg].push(s); return st; }); setAjout(false); setChoix({ sid: s.id }); }}>{t.icone} {t.nom}</button>
-              ))}
-            </div>
-          )}
+        <h2 className="ed-titre-panneau ed-titre-page">{PAGES[pg].nom}</h2>
+        <div className="ed-carte-groupe">
+          <p className="ed-groupe">En-tête</p>
+          <button type="button" className="ed-zone" onClick={() => setChoix({ zone: 'annonce' })}><Ic nom="annonce" /><span>Barre d’annonce</span>{!etat.theme.annonce.visible && <em>masquée</em>}</button>
+          <button type="button" className="ed-zone" onClick={() => setChoix({ zone: 'entete' })}><Ic nom="entete" /><span>En-tête et menu</span></button>
         </div>
-        <p className="ed-groupe">Pied de page</p>
-        <button type="button" className="ed-ligne ed-ligne-btn ed-zone" onClick={() => setChoix({ zone: 'pied' })}>🔻 Pied de page</button>
-        <button type="button" className="ed-ligne ed-ligne-btn ed-zone ed-theme" onClick={() => setChoix({ zone: 'theme' })}>🎨 Paramètres du thème (couleurs, logo)</button>
+        <div className="ed-carte-groupe">
+          <p className="ed-groupe">Modèle</p>
+          <ListeTriable elements={etat.pages[pg]} cle={(s) => s.id} deplacerA={(de, vers) => modifier((s) => { s.pages[pg] = deplacer(s.pages[pg], de, vers); return s; })}
+            rendu={(s) => (
+              <>
+                <button type="button" className={`ed-ligne-btn ${s.visible === false ? 'ed-masquee' : ''}`} onClick={() => setChoix({ sid: s.id })}><Ic nom={s.type} /><span>{nomSection(s)}</span></button>
+                <button type="button" className={`ed-oeil ${s.visible === false ? 'visible' : ''}`} title={s.visible === false ? 'Afficher' : 'Masquer'} aria-label={s.visible === false ? 'Afficher la section' : 'Masquer la section'} onClick={(e) => { e.stopPropagation(); modifier((st) => { const x = st.pages[pg].find((y) => y.id === s.id); x.visible = x.visible === false; return st; }); }}><Ic nom={s.visible === false ? 'oeil_barre' : 'oeil'} taille={16} /></button>
+              </>
+            )} />
+          <div className="ed-ajout">
+            <button type="button" className="ed-ajouter" onClick={() => setAjout(!ajout)}><Ic nom="plus" /> Ajouter une section</button>
+            {ajout && (
+              <div className="ed-ajout-liste">
+                {Object.entries(TYPES).filter(([, t]) => !t.fixe).map(([k, t]) => (
+                  <button key={k} type="button" onClick={() => { const s = sectionVide(k); modifier((st) => { st.pages[pg].push(s); return st; }); setAjout(false); setChoix({ sid: s.id }); }}><Ic nom={k} /> {t.nom}</button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="ed-carte-groupe">
+          <p className="ed-groupe">Pied de page</p>
+          <button type="button" className="ed-zone" onClick={() => setChoix({ zone: 'pied' })}><Ic nom="pied" /><span>Pied de page</span></button>
+        </div>
+        <button type="button" className="ed-zone ed-theme" onClick={() => setChoix({ zone: 'theme' })}><Ic nom="theme" /><span>Paramètres du thème</span><small>Couleurs, logo</small><Ic nom="chevron" taille={16} /></button>
       </>
     );
   }
@@ -346,7 +380,7 @@ export default function Editeur({ pages: p0, theme: t0 }) {
       <header className="ed-barre">
         <Link href="/admin" className="ed-quitter" onClick={(e) => { if (modifie && !window.confirm('Quitter sans enregistrer les modifications ?')) e.preventDefault(); }}>← Quitter</Link>
         <select className="ed-page" value={pg} aria-label="Page à modifier" onChange={(e) => { setPg(e.target.value); setChoix(null); setAjout(false); }}>
-          {Object.entries(PAGES).map(([k, p]) => <option key={k} value={k}>{p.icone} {p.nom}</option>)}
+          {Object.entries(PAGES).map(([k, p]) => <option key={k} value={k}>{p.nom}</option>)}
         </select>
         <div className="ed-appareils" role="group" aria-label="Taille de l’aperçu">
           <button type="button" className={appareil === 'ordi' ? 'actif' : ''} onClick={() => setAppareil('ordi')} title="Ordinateur">🖥</button>
@@ -408,7 +442,7 @@ function Assistant({ pg, etatRef, modifier, fermer }) {
   }
   return (
     <div className="ed-ia" role="dialog" aria-label="Assistant IA">
-      <div className="ed-ia-tete"><strong>✨ Assistant</strong><span>{PAGES[pg].icone} {PAGES[pg].nom}</span><button type="button" className="ed-icone-btn" onClick={fermer} aria-label="Fermer">✕</button></div>
+      <div className="ed-ia-tete"><strong>✨ Assistant</strong><span>{PAGES[pg].nom}</span><button type="button" className="ed-icone-btn" onClick={fermer} aria-label="Fermer">✕</button></div>
       <div className="ed-ia-fil" ref={fil}>
         {messages.map((m, i) => (
           <div key={i} className={`ed-ia-msg ${m.role} ${m.erreur ? 'erreur' : ''}`}>
