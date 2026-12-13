@@ -316,12 +316,12 @@
 .boutique2-groupe + .boutique2-groupe { margin-top: 56px; }
 .boutique2 .r-cartes { margin-top: 30px; }
 .livret2 { padding: 26px 22px 22px; gap: 14px; }
-.livret2-haut { display: grid; grid-template-columns: 100px 1fr; gap: 30px 84px; align-items: start; }
+.livret2-haut { display: grid; grid-template-columns: 100px 1fr; gap: 24px 28px; align-items: start; }
 .livret2-haut img { width: 100px; height: 141px; object-fit: cover; border-radius: 4px; box-shadow: 0 4px 10px rgba(0, 0, 0, .08); display: block; }
 .livret2 h3 { font-size: 17px; margin-top: 10px; }
 .livret2-titre { margin: 8px 0 0 !important; font-size: 16px !important; color: var(--titre) !important; }
 .livret2-prix { font-weight: 800; color: var(--titre) !important; font-size: 16px !important; }
-.livret2-apercu { display: inline-block; margin-top: 28px; font-size: 14px; color: var(--titre); text-decoration: none; }
+.livret2-apercu { display: inline-block; white-space: nowrap; margin-top: 28px; font-size: 14px; color: var(--titre); text-decoration: none; }
 .livret2-apercu:hover { text-decoration: underline; }
 .livret2-commander { align-self: center; }
 .entete-boutique .r-bandeau { padding-bottom: 30px; }
