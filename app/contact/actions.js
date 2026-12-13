@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { supabaseAdmin } from '@/lib/supabase/admin';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -22,5 +23,7 @@ export async function envoyerMessage(f) {
              <p style="white-space:pre-line">${esc(v.message)}</p>`,
     }),
   }).catch(() => null);
-  redirect(r?.ok ? '/contact?envoye=1' : '/contact?erreur=2');
+  // Chaque demande est aussi gardée dans la base : rien n'est perdu si l'e-mail ne part pas
+  const { error } = await supabaseAdmin().from('messages_contact').insert({ ...v, email_envoye: !!r?.ok });
+  redirect(r?.ok || !error ? '/contact?envoye=1' : '/contact?erreur=2');
 }

@@ -43,8 +43,8 @@ export default function Header({ theme: brut }) {
             </div>
           </div>
         ) : <L key={m.id ?? m.texte} href={m.lien}>{m.texte}</L>)}
-        {theme.bouton_appel.visible && <L href={theme.bouton_appel.lien} className="bouton bouton-contour menu-pilule"><Telephone />{theme.bouton_appel.texte}</L>}
-        {theme.bouton_ecole.visible && <L href={theme.bouton_ecole.lien} className="bouton menu-pilule menu-ecole"><Toque />{theme.bouton_ecole.texte}<Fleche /></L>}
+        {theme.bouton_appel.visible && <L href={theme.bouton_appel.lien} className="bouton bouton-contour menu-pilule">{theme.bouton_appel.icone !== 'aucune' && <Telephone />}{theme.bouton_appel.texte}</L>}
+        {theme.bouton_ecole.visible && <L href={theme.bouton_ecole.lien} className="bouton menu-pilule menu-ecole">{theme.bouton_ecole.icone !== 'aucune' && <Toque />}{theme.bouton_ecole.texte}{theme.bouton_ecole.icone !== 'aucune' && <Fleche />}</L>}
       </nav>
     <style jsx global>{`
         .entete::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; margin-left: -50vw; border-bottom: 1px solid #E8DDCC; pointer-events: none; }

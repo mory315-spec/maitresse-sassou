@@ -3,6 +3,7 @@ import { NIVEAUX } from '@/lib/niveaux';
 import TrustpilotAvis from '@/components/TrustpilotAvis';
 import AvisCarrousel from '@/components/AvisCarrousel';
 import { COULEURS, FONDS, TEINTES } from '@/lib/site/defauts';
+import { Heros2, Matieres, Etapes, Niveaux, ApercuQuiz, Avantages, BoutiqueSelection, Presentation, AvisExtraits, Encart, CartesImage, Faq2, AppelFinal, Bandeau2 } from '@/components/site/RenduRefonte';
 
 // Texte avec **mots en gras** (ou soulignés dans la section Accompagnements)
 export function Gras({ texte = '', balise: B = 'strong' }) {
@@ -324,14 +325,15 @@ function GrandeImage({ r }) {
   );
 }
 
-const RENDUS = { bandeau: Bandeau, services_detail: ServicesDetail, contenu_page: ContenuPage, heros: Heros, cartes: Cartes, texte_image: TexteImage, accompagnements: Accompagnements, avis: Avis, programmes: Programmes, livrets: Livrets, offres: Offres, faq: Faq, appel: Appel, texte: Texte, image: GrandeImage };
+const FaqAuto = (p) => (p.r?.colonnes ? <Faq2 {...p} /> : <Faq {...p} />);
+const RENDUS = { heros2: Heros2, matieres: Matieres, etapes: Etapes, niveaux: Niveaux, apercu_quiz: ApercuQuiz, avantages: Avantages, boutique_selection: BoutiqueSelection, presentation: Presentation, avis_extraits: AvisExtraits, encart: Encart, cartes_image: CartesImage, entete_page: Bandeau2, appel_final: AppelFinal, bandeau: Bandeau, services_detail: ServicesDetail, contenu_page: ContenuPage, heros: Heros, cartes: Cartes, texte_image: TexteImage, accompagnements: Accompagnements, avis: Avis, programmes: Programmes, livrets: Livrets, offres: Offres, faq: FaqAuto, appel: Appel, texte: Texte, image: GrandeImage };
 
 export default function RenduSections({ sections, donnees = {}, apercu = false, decor = false }) {
   const visibles = sections.filter((s) => s.visible !== false && RENDUS[s.type]);
   const premiere = visibles[0]?.id;
   return (
     <main style={{ position: 'relative', overflow: 'hidden' }}>
-      {decor && <>
+      {decor && visibles[0]?.type === 'heros' && <>
         <div aria-hidden="true" className="rond" style={{ top: -220, left: -140, width: 420, height: 420, background: 'var(--jaune)' }} />
         <div aria-hidden="true" className="rond" style={{ top: 520, right: -160, width: 360, height: 360, background: 'var(--corail)' }} />
         <div aria-hidden="true" className="rond" style={{ top: 280, left: '46%', width: 120, height: 120, background: 'var(--menthe)' }} />

@@ -24,18 +24,41 @@ export const chargerReglages = cache(async () => {
 });
 export { cleBase };
 
+// Chiffres réels du site : leçons et matières par classe, note moyenne des avis
+export const statsSite = cache(async () => {
+  const db = supabaseAdmin();
+  const [{ data: progs }, { data: avis }] = await Promise.all([
+    db.from('programmes').select('id, niveau, modules(titre, lecons(id))').eq('publie', true),
+    db.from('temoignages').select('note').eq('visible', true),
+  ]);
+  const niveaux = {};
+  let totalLecons = 0;
+  for (const p of progs ?? []) {
+    const lecons = p.modules.reduce((t, m) => t + m.lecons.length, 0);
+    totalLecons += lecons;
+    niveaux[p.niveau] = { id: p.id, lecons, matieres: p.modules.filter((m) => m.lecons.length).length };
+  }
+  const nb = (avis ?? []).length;
+  const moyenne = nb ? (avis.reduce((t, a) => t + (a.note || 5), 0) / nb).toFixed(1).replace('.0', '').replace('.', ',') : null;
+  return { niveaux, totalLecons, avisStats: { nb, moyenne } };
+});
+
 export async function donneesAccueil() {
   const supabase = supabaseAdmin();
   const [{ data: progs }, { data, count }] = await Promise.all([
     supabase.from('programmes').select('id, niveau').eq('publie', true),
     supabase.from('temoignages').select('id, auteur, texte, note, titre, pays, lien', { count: 'exact' }).eq('visible', true).order('ordre').limit(15),
   ]);
-  return { idNiveau: Object.fromEntries((progs ?? []).map((p) => [p.niveau, p.id])), avis: data ?? [], nbAvis: count ?? (data ?? []).length };
+  return { ...(await statsSite()), idNiveau: Object.fromEntries((progs ?? []).map((p) => [p.niveau, p.id])), avis: data ?? [], nbAvis: count ?? (data ?? []).length };
 }
 
 // Données et contenu automatique de chaque page
 export async function donneesPage(cle, params = {}) {
   if (cle === 'accueil') return donneesAccueil();
+  return { ...(await statsSite()), ...(await donneesPageBrutes(cle, params)) };
+}
+
+async function donneesPageBrutes(cle, params) {
   if (cle === 'boutique') return { contenu: <CatalogueBoutique searchParams={params} /> };
   if (cle === 'programmes') return { contenu: <ListeProgrammes /> };
   if (cle === 'avis') return { contenu: <ListeAvisPage /> };

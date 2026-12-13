@@ -3,68 +3,47 @@ import { NIVEAUX } from '@/lib/niveaux';
 import { PRESENTATIONS } from '@/lib/presentations';
 
 const libelle = (t) => t.charAt(0) + t.slice(1).toLowerCase();
+const CYCLE = { CP: 'CYCLE 2', CE1: 'CYCLE 2', CE2: 'CYCLE 2', CM1: 'CYCLE 3', CM2: 'CYCLE 3' };
 
+// Page de présentation d'un programme (maquette « Programme CM1 »)
 export default function PresentationProgramme({ parcours, lienDebut }) {
   const n = NIVEAUX.find((x) => x.code === parcours.niveau);
   const p = PRESENTATIONS[parcours.niveau] ?? {};
+  const modules = parcours.modules.filter((m) => m.lecons.length);
   const nb = parcours.etapes.length;
   return (
     <main>
-      <section style={{ background: n?.fond ?? 'var(--peche)', color: n?.texte ?? 'var(--titre)' }}>
-        <div className="conteneur prog-hero">
-          <Link href="/programmes" className="petit" style={{ color: 'inherit' }}>← Tous les programmes</Link>
-          <p className="surtitre" style={{ color: 'inherit', opacity: 0.85 }}>PROGRAMME {parcours.niveau} · {n?.age}</p>
-          <h1 style={{ color: 'inherit', fontSize: 'clamp(32px, 5vw, 48px)' }}>{parcours.titre}</h1>
-          {p.accroche && <p style={{ fontSize: 20, color: 'inherit' }}>{p.accroche}</p>}
-          <div className="prog-chiffres">
-            <span><strong>{nb}</strong> étapes</span>
-            <span><strong>{parcours.modules.length}</strong> matières</span>
-            <span><strong>À son rythme</strong>, sans limite de temps</span>
-          </div>
-          <Link href={lienDebut} className="bouton bouton-clair" style={{ alignSelf: 'flex-start' }}>Commencer le programme</Link>
+      <section className="r-section r-bandeau" style={{ background: 'var(--peche)' }}>
+        <div className="r-conteneur r-centre">
+          <p className="r-surtitre">{n ? `${n.age.replace('-', '–').toUpperCase()} / ` : ''}{CYCLE[parcours.niveau] ?? ''}</p>
+          <h1 className="prog2-titre">Programme {parcours.niveau}</h1>
+          <p className="prog2-chiffres"><span>{nb} leçons avec quiz</span><span aria-hidden="true">·</span><span>{modules.length} matières</span><span aria-hidden="true">·</span><span>Sans minuteur</span></p>
+          <Link href={lienDebut} className="r-bouton">Commencer le programme</Link>
         </div>
       </section>
 
-      <section className="conteneur section prog-corps">
-        <div className="prog-texte">
-          <h2>Présentation du programme</h2>
-          {p.intro && <p style={{ fontSize: 18 }}>{p.intro}</p>}
-          {p.objectifs?.length > 0 && (
-            <>
-              <h3>Dans ce programme, nous allons voir :</h3>
-              <ul className="prog-objectifs">{p.objectifs.map((o) => <li key={o}>{o}</li>)}</ul>
-            </>
-          )}
-
-          <h2>Comment ça se passe ?</h2>
-          <ol className="prog-etapes">
-            <li><strong>Ton enfant lit la leçon.</strong> Une explication courte, avec des exemples et un encadré « À retenir ».</li>
-            <li><strong>Il fait les exercices.</strong> Un petit quiz vérifie qu'il a bien compris la notion.</li>
-            <li><strong>Il passe à l'étape suivante.</strong> Il avance à son rythme et peut relire chaque leçon quand il veut.</li>
-          </ol>
-
-          <h2>Le contenu du programme</h2>
-          <div className="prog-modules">
-            {parcours.modules.map((m) => (
-              <details key={m.id} className="carte">
-                <summary><strong>{libelle(m.titre)}</strong> <span className="petit">· {m.lecons.length} étapes</span></summary>
-                <ol>{m.lecons.map((l) => <li key={l.id}>{l.titre}</li>)}</ol>
-              </details>
-            ))}
+      <section className="r-section prog2-corps">
+        <div className="r-conteneur prog2-grille">
+          <div>
+            <h2 className="r-titre r-gauche">Au programme <strong>cette année</strong></h2>
+            {p.annee && <p className="r-texte">{p.annee}</p>}
+            <div className="prog2-matieres">
+              {modules.map((m) => (
+                <details key={m.id}>
+                  <summary><strong>{libelle(m.titre)}</strong><span>{m.lecons.length} leçon{m.lecons.length > 1 ? 's' : ''}</span><span aria-hidden="true" className="prog2-plus">+</span></summary>
+                  <ol>{m.lecons.map((l) => <li key={l.id}>{l.titre.split(' · ').pop()}</li>)}</ol>
+                </details>
+              ))}
+            </div>
           </div>
+          <aside className="r-carte r-carte-bandeau prog2-encart" style={{ '--bandeau': 'var(--menthe)' }}>
+            <img src="/accompagnements/soutien.jpg" alt="" width="194" height="110" />
+            <h3>Comment se déroule une étape ?</h3>
+            <p>Ton enfant lit une courte explication, observe les exemples et retrouve l’essentiel dans l’encadré « À retenir ».</p>
+            <p>Il répond ensuite au quiz. Il peut relire la leçon et réessayer avant de passer à la suite.</p>
+            <Link href="/programmes" className="r-lien">Revoir toutes les classes →</Link>
+          </aside>
         </div>
-
-        <aside className="carte prog-encart">
-          <h3>Programme {parcours.niveau}</h3>
-          <p className="petit">{n?.description}</p>
-          <ul>
-            <li>{nb} étapes : une leçon et un quiz</li>
-            <li>Français, mathématiques, anglais et découverte du monde</li>
-            <li>Sur ordinateur, tablette ou téléphone</li>
-          </ul>
-          <Link href={lienDebut} className="bouton">Commencer le programme</Link>
-          <Link href="/appel-decouverte" className="petit">Une question ? Réserve un appel gratuit de 15 min</Link>
-        </aside>
       </section>
     </main>
   );

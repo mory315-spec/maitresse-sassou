@@ -5,6 +5,7 @@ import SuiviVisites from '@/components/SuiviVisites';
 import { chargerReglages } from '@/lib/site/charger';
 import { cssTheme } from '@/lib/site/defauts';
 import './globals.css';
+import './refonte.css';
 
 // Les réglages du site (menu, couleurs) sont lus à chaque visite : pas de page figée au déploiement
 export const dynamic = 'force-dynamic';
