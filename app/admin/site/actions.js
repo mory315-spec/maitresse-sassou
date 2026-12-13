@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { utilisateurConnecte } from '@/lib/supabase/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
-import { completerPage, completerTheme } from '@/lib/site/defauts';
+import { PAGES, completerPageCle, completerTheme } from '@/lib/site/defauts';
 
 async function admin() {
   const moi = await utilisateurConnecte();
@@ -11,20 +11,22 @@ async function admin() {
   return moi;
 }
 
-// Publie les réglages du site (accueil + thème) et garde une copie de la version précédente
-export async function enregistrerSite(accueil, theme) {
+// Publie les réglages du site (toutes les pages + thème) et garde une copie de la version précédente
+export async function enregistrerSite(pages, theme) {
   try {
     const moi = await admin();
-    const page = completerPage(accueil);
-    const t = completerTheme(theme);
-    if (JSON.stringify({ page, t }).length > 600000) return { erreur: 'Le contenu est trop volumineux.' };
+    const lignes = Object.keys(PAGES).filter((cle) => Array.isArray(pages?.[cle]))
+      .map((cle) => ({ cle: cle === 'accueil' ? 'accueil' : `page:${cle}`, valeur: completerPageCle(cle, pages[cle]) }));
+    lignes.push({ cle: 'theme', valeur: completerTheme(theme) });
+    if (JSON.stringify(lignes).length > 1500000) return { erreur: 'Le contenu est trop volumineux.' };
     const db = supabaseAdmin();
-    const { data: avant } = await db.from('site_reglages').select('cle, valeur').in('cle', ['accueil', 'theme']);
-    if (avant?.length) await db.from('site_versions').insert(avant.map((r) => ({ cle: r.cle, valeur: r.valeur, cree_par: moi.id })));
-    const { error } = await db.from('site_reglages').upsert([
-      { cle: 'accueil', valeur: page, maj_le: new Date().toISOString(), maj_par: moi.id },
-      { cle: 'theme', valeur: t, maj_le: new Date().toISOString(), maj_par: moi.id },
-    ]);
+    const { data: avant } = await db.from('site_reglages').select('cle, valeur').in('cle', lignes.map((l) => l.cle));
+    const changees = lignes.filter((l) => JSON.stringify(avant?.find((a) => a.cle === l.cle)?.valeur) !== JSON.stringify(l.valeur));
+    if (!changees.length) return { ok: true };
+    const anciennes = (avant ?? []).filter((a) => changees.some((c) => c.cle === a.cle));
+    if (anciennes.length) await db.from('site_versions').insert(anciennes.map((r) => ({ cle: r.cle, valeur: r.valeur, cree_par: moi.id })));
+    const maintenant = new Date().toISOString();
+    const { error } = await db.from('site_reglages').upsert(changees.map((l) => ({ ...l, maj_le: maintenant, maj_par: moi.id })));
     if (error) return { erreur: "L'enregistrement a échoué. Réessaie." };
     revalidatePath('/', 'layout');
     return { ok: true };

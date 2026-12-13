@@ -10,6 +10,6 @@ export default async function SiteInternet() {
   const moi = await utilisateurConnecte();
   if (!moi) redirect('/connexion?suite=/admin/site');
   if (moi.profil?.role !== 'admin') redirect('/espace');
-  const { accueil, theme } = await chargerReglages();
-  return <Editeur accueil={accueil} theme={theme} />;
+  const { pages, theme } = await chargerReglages();
+  return <Editeur pages={pages} theme={theme} />;
 }

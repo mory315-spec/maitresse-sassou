@@ -7,12 +7,12 @@ import RenduSections from '@/components/site/RenduSections';
 import { cssTheme } from '@/lib/site/defauts';
 
 // Aperçu en direct, affiché dans l'éditeur « Site Internet » du back-office
-export default function Apercu({ accueil: a0, theme: t0, donnees }) {
-  const [etat, setEtat] = useState({ accueil: a0, theme: t0, choisie: null });
+export default function Apercu({ page, pages: p0, theme: t0, donnees }) {
+  const [etat, setEtat] = useState({ pages: p0, theme: t0, choisie: null });
   useEffect(() => {
     const recevoir = (e) => {
       if (e.origin !== window.location.origin || !e.data || e.data.source !== 'editeur-site') return;
-      if (e.data.type === 'reglages') setEtat((s) => ({ ...s, accueil: e.data.accueil, theme: e.data.theme }));
+      if (e.data.type === 'reglages') setEtat((s) => ({ ...s, pages: e.data.pages ?? s.pages, theme: e.data.theme ?? s.theme }));
       if (e.data.type === 'choisir') {
         setEtat((s) => ({ ...s, choisie: e.data.id }));
         if (e.data.id) document.querySelector(`[data-section="${CSS.escape(e.data.id)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -42,7 +42,7 @@ export default function Apercu({ accueil: a0, theme: t0, donnees }) {
         ${c === 'pied' ? '.apercu-site .pied' : '.rien'} { outline: 2px solid #2C6ECB; outline-offset: -2px; }
       ` }} />
       <Header theme={etat.theme} />
-      <RenduSections sections={etat.accueil} donnees={donnees} apercu />
+      <RenduSections sections={etat.pages[page] ?? []} donnees={donnees} apercu decor={page === 'accueil'} />
       <Footer theme={etat.theme} />
     </div>
   );

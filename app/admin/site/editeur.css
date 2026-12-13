@@ -5,7 +5,7 @@
 .ed-barre { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 14px; background: #fff; border-bottom: 1px solid #E3E3E3; flex: none; }
 .ed-quitter { color: #303030; text-decoration: none; font-weight: 600; padding: 7px 10px; border-radius: 8px; }
 .ed-quitter:hover { background: #F1F1F1; }
-.ed-page { font-weight: 600; padding: 7px 12px; border: 1px solid #E3E3E3; border-radius: 8px; }
+.ed-page { font: inherit; font-weight: 600; padding: 7px 10px; border: 1px solid #D4D4D4; border-radius: 8px; background: #fff; color: #303030; cursor: pointer; }
 .ed-appareils { display: flex; border: 1px solid #E3E3E3; border-radius: 8px; overflow: hidden; margin: 0 auto; }
 .ed-appareils button { border: 0; background: #fff; padding: 6px 12px; font-size: 16px; }
 .ed-appareils button.actif { background: #E3E3E3; }
@@ -95,7 +95,8 @@
 .ed-onglets-mobile { display: none; }
 @media (max-width: 900px) {
   .ed-barre { gap: 6px; padding: 0 8px; }
-  .ed-page, .ed-appareils, .ed-droite .ed-btn, .ed-statut { display: none; }
+  .ed-appareils, .ed-droite .ed-btn, .ed-statut, .ed-quitter-texte { display: none; }
+  .ed-page { max-width: 46vw; }
   .ed-droite { margin-left: auto; }
   .ed-onglets-mobile { display: flex; background: #fff; border-bottom: 1px solid #E3E3E3; }
   .ed-onglets-mobile button { flex: 1; border: 0; background: transparent; padding: 10px; font-weight: 600; border-bottom: 2px solid transparent; }

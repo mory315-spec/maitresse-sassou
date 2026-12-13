@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { TYPES, COULEURS, FONDS, TEINTES, ICONES, PAGES_SITE, NOMS_COULEURS_THEME, sectionVide, blocVide, nouvelId } from '@/lib/site/defauts';
+import { TYPES, COULEURS, FONDS, TEINTES, ICONES, PAGES, PAGES_SITE, NOMS_COULEURS_THEME, sectionVide, blocVide, nouvelId } from '@/lib/site/defauts';
 import { enregistrerSite, envoyerImage, listerImages } from '@/app/admin/site/actions';
 import { Dessin } from '@/components/site/RenduSections';
 
@@ -132,8 +132,9 @@ function ListeTriable({ elements, cle, rendu, deplacerA }) {
 }
 
 // ------------------------------------------------------------------ Éditeur
-export default function Editeur({ accueil: a0, theme: t0 }) {
-  const [etat, setEtat] = useState({ accueil: a0, theme: t0 });
+export default function Editeur({ pages: p0, theme: t0 }) {
+  const [etat, setEtat] = useState({ pages: p0, theme: t0 });
+  const [pg, setPg] = useState('accueil');
   const avant = useRef([]);
   const apres = useRef([]);
   const [choix, setChoix] = useState(null);
@@ -187,13 +188,13 @@ export default function Editeur({ accueil: a0, theme: t0 }) {
 
   async function enregistrer() {
     setStatut('Enregistrement…');
-    const r = await enregistrerSite(etat.accueil, etat.theme);
+    const r = await enregistrerSite(etat.pages, etat.theme);
     if (r.ok) { setModifie(false); setStatut('Enregistré ✓'); } else setStatut(r.erreur);
   }
 
-  const section = choix?.sid ? etat.accueil.find((s) => s.id === choix.sid) : null;
-  const iSection = section ? etat.accueil.indexOf(section) : -1;
-  const changerSection = (fn) => modifier((s) => { const x = s.accueil.find((y) => y.id === choix.sid); if (x) fn(x); return s; });
+  const section = choix?.sid ? etat.pages[pg].find((s) => s.id === choix.sid) : null;
+  const iSection = section ? etat.pages[pg].indexOf(section) : -1;
+  const changerSection = (fn) => modifier((s) => { const x = s.pages[pg].find((y) => y.id === choix.sid); if (x) fn(x); return s; });
   const bloc = section && choix.bid ? section.blocs.find((b) => b.id === choix.bid) : null;
 
   // ---------------------------------------------------------- Panneaux
@@ -226,11 +227,11 @@ export default function Editeur({ accueil: a0, theme: t0 }) {
         )}
         <div className="ed-actions-section">
           <button type="button" className="ed-btn" onClick={() => changerSection((x) => { x.visible = x.visible === false; })}>{section.visible === false ? '👁 Afficher la section' : '🙈 Masquer la section'}</button>
-          <button type="button" className="ed-btn" disabled={iSection <= 0} onClick={() => modifier((s) => { s.accueil = deplacer(s.accueil, iSection, iSection - 1); return s; })}>↑ Monter</button>
-          <button type="button" className="ed-btn" disabled={iSection >= etat.accueil.length - 1} onClick={() => modifier((s) => { s.accueil = deplacer(s.accueil, iSection, iSection + 1); return s; })}>↓ Descendre</button>
-          <button type="button" className="ed-btn" onClick={() => { const d = copie(section); d.id = nouvelId(); d.blocs = d.blocs.map((b) => ({ ...b, id: nouvelId('b') })); modifier((s) => { s.accueil.splice(iSection + 1, 0, d); return s; }); setChoix({ sid: d.id }); }}>⧉ Dupliquer</button>
+          <button type="button" className="ed-btn" disabled={iSection <= 0} onClick={() => modifier((s) => { s.pages[pg] = deplacer(s.pages[pg], iSection, iSection - 1); return s; })}>↑ Monter</button>
+          <button type="button" className="ed-btn" disabled={iSection >= etat.pages[pg].length - 1} onClick={() => modifier((s) => { s.pages[pg] = deplacer(s.pages[pg], iSection, iSection + 1); return s; })}>↓ Descendre</button>
+          {!t.fixe && <button type="button" className="ed-btn" onClick={() => { const d = copie(section); d.id = nouvelId(); d.blocs = d.blocs.map((b) => ({ ...b, id: nouvelId('b') })); modifier((s) => { s.pages[pg].splice(iSection + 1, 0, d); return s; }); setChoix({ sid: d.id }); }}>⧉ Dupliquer</button>}
         </div>
-        <button type="button" className="ed-supprimer" onClick={() => { if (window.confirm('Supprimer cette section ?')) { modifier((s) => { s.accueil = s.accueil.filter((x) => x.id !== section.id); return s; }); setChoix(null); } }}>Supprimer la section</button>
+        {!t.fixe && <button type="button" className="ed-supprimer" onClick={() => { if (window.confirm('Supprimer cette section ?')) { modifier((s) => { s.pages[pg] = s.pages[pg].filter((x) => x.id !== section.id); return s; }); setChoix(null); } }}>Supprimer la section</button>}
       </>
     );
   } else if (choix?.zone === 'entete') {
@@ -307,24 +308,24 @@ export default function Editeur({ accueil: a0, theme: t0 }) {
   } else {
     panneau = (
       <>
-        <h2 className="ed-titre-panneau">Accueil</h2>
+        <h2 className="ed-titre-panneau">{PAGES[pg].icone} {PAGES[pg].nom}</h2>
         <p className="ed-groupe">En-tête</p>
         <button type="button" className="ed-ligne ed-ligne-btn ed-zone" onClick={() => setChoix({ zone: 'annonce' })}>📢 Barre d’annonce {etat.theme.annonce.visible ? '' : <em>masquée</em>}</button>
         <button type="button" className="ed-ligne ed-ligne-btn ed-zone" onClick={() => setChoix({ zone: 'entete' })}>🧭 En-tête et menu</button>
         <p className="ed-groupe">Modèle</p>
-        <ListeTriable elements={etat.accueil} cle={(s) => s.id} deplacerA={(de, vers) => modifier((s) => { s.accueil = deplacer(s.accueil, de, vers); return s; })}
+        <ListeTriable elements={etat.pages[pg]} cle={(s) => s.id} deplacerA={(de, vers) => modifier((s) => { s.pages[pg] = deplacer(s.pages[pg], de, vers); return s; })}
           rendu={(s) => (
             <>
               <button type="button" className={`ed-ligne-btn ${s.visible === false ? 'ed-masquee' : ''}`} onClick={() => setChoix({ sid: s.id })}>{TYPES[s.type]?.icone} {nomSection(s)}</button>
-              <button type="button" className="ed-oeil" title={s.visible === false ? 'Afficher' : 'Masquer'} onClick={(e) => { e.stopPropagation(); modifier((st) => { const x = st.accueil.find((y) => y.id === s.id); x.visible = x.visible === false; return st; }); }}>{s.visible === false ? '🙈' : '👁'}</button>
+              <button type="button" className="ed-oeil" title={s.visible === false ? 'Afficher' : 'Masquer'} onClick={(e) => { e.stopPropagation(); modifier((st) => { const x = st.pages[pg].find((y) => y.id === s.id); x.visible = x.visible === false; return st; }); }}>{s.visible === false ? '🙈' : '👁'}</button>
             </>
           )} />
         <div className="ed-ajout">
           <button type="button" className="ed-ajouter" onClick={() => setAjout(!ajout)}>+ Ajouter une section</button>
           {ajout && (
             <div className="ed-ajout-liste">
-              {Object.entries(TYPES).map(([k, t]) => (
-                <button key={k} type="button" onClick={() => { const s = sectionVide(k); modifier((st) => { st.accueil.push(s); return st; }); setAjout(false); setChoix({ sid: s.id }); }}>{t.icone} {t.nom}</button>
+              {Object.entries(TYPES).filter(([, t]) => !t.fixe).map(([k, t]) => (
+                <button key={k} type="button" onClick={() => { const s = sectionVide(k); modifier((st) => { st.pages[pg].push(s); return st; }); setAjout(false); setChoix({ sid: s.id }); }}>{t.icone} {t.nom}</button>
               ))}
             </div>
           )}
@@ -341,7 +342,9 @@ export default function Editeur({ accueil: a0, theme: t0 }) {
       <datalist id="ed-pages">{PAGES_SITE.map((p) => <option key={p} value={p} />)}</datalist>
       <header className="ed-barre">
         <Link href="/admin" className="ed-quitter" onClick={(e) => { if (modifie && !window.confirm('Quitter sans enregistrer les modifications ?')) e.preventDefault(); }}>← Quitter</Link>
-        <span className="ed-page">🏠 Accueil</span>
+        <select className="ed-page" value={pg} aria-label="Page à modifier" onChange={(e) => { setPg(e.target.value); setChoix(null); setAjout(false); }}>
+          {Object.entries(PAGES).map(([k, p]) => <option key={k} value={k}>{p.icone} {p.nom}</option>)}
+        </select>
         <div className="ed-appareils" role="group" aria-label="Taille de l’aperçu">
           <button type="button" className={appareil === 'ordi' ? 'actif' : ''} onClick={() => setAppareil('ordi')} title="Ordinateur">🖥</button>
           <button type="button" className={appareil === 'mobile' ? 'actif' : ''} onClick={() => setAppareil('mobile')} title="Téléphone">📱</button>
@@ -349,7 +352,7 @@ export default function Editeur({ accueil: a0, theme: t0 }) {
         <div className="ed-droite">
           <button type="button" className="ed-icone-btn" title="Annuler (Ctrl+Z)" disabled={!avant.current.length} onClick={annuler}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></svg></button>
           <button type="button" className="ed-icone-btn" title="Rétablir" disabled={!apres.current.length} onClick={retablir}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 14 5-5-5-5" /><path d="M20 9H9a5 5 0 0 0 0 10h3" /></svg></button>
-          <a href="/" target="_blank" rel="noreferrer" className="ed-btn">Voir le site</a>
+          <a href={PAGES[pg].chemin} target="_blank" rel="noreferrer" className="ed-btn">Voir la page</a>
           {statut && <span className="ed-statut">{statut}</span>}
           <button type="button" className="ed-enregistrer" disabled={!modifie || statut === 'Enregistrement…'} onClick={enregistrer}>Enregistrer</button>
         </div>
@@ -362,7 +365,7 @@ export default function Editeur({ accueil: a0, theme: t0 }) {
         <aside className="ed-panneau">{panneau}</aside>
         <main className="ed-apercu">
           <div className={`ed-cadre ${appareil}`}>
-            <iframe ref={iframe} src="/apercu/accueil" title="Aperçu de l’accueil" onLoad={() => envoyer('reglages', etatRef.current)} />
+            <iframe key={pg} ref={iframe} src={`/apercu/${pg}`} title={`Aperçu : ${PAGES[pg].nom}`} onLoad={() => envoyer('reglages', etatRef.current)} />
           </div>
         </main>
       </div>

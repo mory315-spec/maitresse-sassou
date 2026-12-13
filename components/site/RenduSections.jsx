@@ -54,20 +54,28 @@ function Heros({ r }) {
   );
 }
 
-function Cartes({ r, blocs }) {
+function Cartes({ r, blocs, H = 'h2' }) {
+  const bandeau = r.bandeau !== false;
+  const sombre = FONDS[r.fond]?.sombre;
   return (
-    <section className="section" style={{ position: 'relative', background: fond(r) }}>
-      <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
-          <h2 className="section-titre"><Gras texte={r.titre} /></h2>
-          {r.sous_titre && <p style={{ fontSize: 18, color: 'var(--titre)' }}>{r.sous_titre}</p>}
-        </div>
+    <section className="section" style={{ position: 'relative', background: fond(r), color: sombre ? '#fff' : undefined }}>
+      <div className="conteneur" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+        {(r.titre || r.sous_titre) && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', textAlign: 'center' }}>
+            {r.titre && <H className="section-titre" style={sombre ? { color: '#fff' } : undefined}><Gras texte={r.titre} /></H>}
+            {r.sous_titre && <p style={{ fontSize: 18, color: sombre ? '#fff' : 'var(--titre)', maxWidth: 760 }}>{r.sous_titre}</p>}
+          </div>
+        )}
         <div className="grille">
           {blocs.map((b) => (
-            <div key={b.id} className="carte" style={{ background: r.fond === 'peche' ? 'var(--fond)' : undefined, borderTop: `8px solid ${couleur(b.couleur)}` }}>
-              <h3>{b.titre}</h3>
+            <div key={b.id} id={b.ancre || undefined} className="carte" style={{ background: r.fond === 'peche' ? 'var(--fond)' : undefined, borderTop: bandeau ? `8px solid ${couleur(b.couleur)}` : undefined }}>
+              {b.emoji && (/^\d+$/.test(b.emoji) ? <span className="ecole-numero">{b.emoji}</span> : <span style={{ fontSize: 30 }} aria-hidden="true">{b.emoji}</span>)}
+              {b.surtitre && <p className="surtitre">{b.surtitre}</p>}
+              {b.titre && <h3>{b.titre}</h3>}
+              {b.prix && <p className="offre-prix" style={{ fontSize: 24 }}>{b.prix}</p>}
               {b.texte && <p>{b.texte}</p>}
               {b.points && <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>{String(b.points).split('\n').filter((x) => x.trim()).map((x, i) => <li key={i}>{x}</li>)}</ul>}
+              {b.bouton_texte && <Lien href={b.bouton_lien} className={`bouton ${b.bouton_style === 'contour' ? 'bouton-contour' : ''}`} style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>{b.bouton_texte}</Lien>}
             </div>
           ))}
         </div>
@@ -76,8 +84,55 @@ function Cartes({ r, blocs }) {
   );
 }
 
+function Bandeau({ r, blocs, donnees, H = 'h2' }) {
+  const sombre = FONDS[r.fond]?.sombre;
+  const centre = r.alignement === 'centre';
+  const points = String(r.points || '').split('\n').map((x) => x.trim()).filter(Boolean)
+    .map((x) => x.replace(/\{lecons\}/g, donnees.totalLecons ? String(donnees.totalLecons) : '')).filter((x) => !/\*\*\s*\*\*/.test(x));
+  return (
+    <section style={{ background: fond(r), color: sombre ? '#fff' : undefined }}>
+      <div className="conteneur" style={{ padding: '56px 32px 60px', display: 'flex', flexDirection: 'column', gap: 18, alignItems: centre ? 'center' : 'flex-start', textAlign: centre ? 'center' : 'left' }}>
+        {r.surtitre && <p className="surtitre" style={sombre ? { color: 'inherit', opacity: 0.85 } : undefined}>{r.surtitre}</p>}
+        <H style={{ fontSize: 'clamp(32px, 5vw, 48px)', color: sombre ? '#fff' : undefined }}><Gras texte={r.titre} /></H>
+        {r.texte && <p style={{ fontSize: 19, maxWidth: 680, color: sombre ? '#fff' : undefined }}>{r.texte}</p>}
+        {points.length > 0 && <div className="ecole-chiffres">{points.map((x, i) => <span key={i}><Gras texte={x} /></span>)}</div>}
+        {blocs.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: centre ? 'center' : 'flex-start' }}>
+            {blocs.map((b) => <Lien key={b.id} href={b.lien} className={`bouton ${b.style === 'contour' ? (sombre ? '' : 'bouton-contour') : (sombre ? 'bouton-clair' : '')}`} style={sombre && b.style === 'contour' ? { border: '2px solid #fff' } : undefined}>{b.texte}</Lien>)}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const lignes = (t = '') => String(t).split('\n').map((x) => x.trim()).filter(Boolean);
+function ServicesDetail({ r, blocs }) {
+  return (
+    <section style={{ background: fond(r) }}>
+      <div className="conteneur section" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+        {blocs.map((s) => (
+          <article key={s.id} id={s.ancre || undefined} className="carte service-detail" style={{ borderTop: `8px solid ${couleur(s.couleur)}`, scrollMarginTop: 90 }}>
+            <h2 style={{ fontSize: 28 }}>{s.titre}</h2>
+            {s.intro && <p style={{ fontSize: 18 }}>{s.intro}</p>}
+            <div className="service-colonnes">
+              <div><h3>{r.titre_pour_qui || 'Pour qui ?'}</h3><ul>{lignes(s.pour_qui).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
+              <div><h3>{r.titre_contenu || 'Ce que nous travaillons'}</h3><ul>{lignes(s.contenu).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
+            </div>
+            {s.bouton_texte && <Lien href={s.bouton_lien} className="bouton" style={{ alignSelf: 'flex-start' }}>{s.bouton_texte}</Lien>}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ContenuPage({ donnees }) {
+  return donnees.contenu ?? <div className="conteneur" style={{ padding: 32 }}><p className="encart">Contenu automatique de la page</p></div>;
+}
+
 const FORMES = { rond: { borderRadius: '50%', aspectRatio: '1 / 1' }, arrondi: { borderRadius: 24, aspectRatio: '4 / 3' }, arche: { borderRadius: '200px 200px 24px 24px', aspectRatio: '4 / 5' } };
-function TexteImage({ r }) {
+function TexteImage({ r, H = 'h2' }) {
   const image = r.image && (
     <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center', order: r.position === 'droite' ? 2 : 0 }}>
       <img src={r.image} alt="" loading="lazy" style={{ display: 'block', width: 360, maxWidth: '100%', objectFit: 'cover', ...(FORMES[r.forme] ?? FORMES.rond) }} />
@@ -88,7 +143,8 @@ function TexteImage({ r }) {
       <div className="conteneur section" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'center' }}>
         {image}
         <div style={{ flex: '999 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20, order: 1 }}>
-          <h2 style={{ fontSize: 36 }}><Gras texte={r.titre} /></h2>
+          {r.surtitre && <p className="surtitre">{r.surtitre}</p>}
+          <H style={{ fontSize: H === 'h1' ? 'clamp(32px, 5vw, 48px)' : 36 }}><Gras texte={r.titre} /></H>
           {paragraphes(r.texte).map((p, i) => <p key={i} style={{ fontSize: 18 }}>{p}</p>)}
           {r.bouton1_texte && <Lien href={r.bouton1_lien} className="bouton" style={{ alignSelf: 'flex-start' }}>{r.bouton1_texte}</Lien>}
         </div>
@@ -245,12 +301,12 @@ function Appel({ r, blocs }) {
   );
 }
 
-function Texte({ r }) {
+function Texte({ r, H = 'h2' }) {
   const centre = r.alignement !== 'gauche';
   return (
     <section className="section" style={{ background: fond(r) }}>
       <div className="conteneur" style={{ maxWidth: 820, display: 'flex', flexDirection: 'column', gap: 18, alignItems: centre ? 'center' : 'flex-start', textAlign: centre ? 'center' : 'left' }}>
-        {r.titre && <h2 className="section-titre"><Gras texte={r.titre} /></h2>}
+        {r.titre && <H className="section-titre"><Gras texte={r.titre} /></H>}
         {paragraphes(r.texte).map((p, i) => <p key={i} style={{ fontSize: 18 }}>{p}</p>)}
         {r.bouton1_texte && <Lien href={r.bouton1_lien} className="bouton">{r.bouton1_texte}</Lien>}
       </div>
@@ -268,21 +324,23 @@ function GrandeImage({ r }) {
   );
 }
 
-const RENDUS = { heros: Heros, cartes: Cartes, texte_image: TexteImage, accompagnements: Accompagnements, avis: Avis, programmes: Programmes, livrets: Livrets, offres: Offres, faq: Faq, appel: Appel, texte: Texte, image: GrandeImage };
+const RENDUS = { bandeau: Bandeau, services_detail: ServicesDetail, contenu_page: ContenuPage, heros: Heros, cartes: Cartes, texte_image: TexteImage, accompagnements: Accompagnements, avis: Avis, programmes: Programmes, livrets: Livrets, offres: Offres, faq: Faq, appel: Appel, texte: Texte, image: GrandeImage };
 
-export default function RenduSections({ sections, donnees = {}, apercu = false }) {
+export default function RenduSections({ sections, donnees = {}, apercu = false, decor = false }) {
+  const visibles = sections.filter((s) => s.visible !== false && RENDUS[s.type]);
+  const premiere = visibles[0]?.id;
   return (
     <main style={{ position: 'relative', overflow: 'hidden' }}>
-      <div aria-hidden="true" className="rond" style={{ top: -220, left: -140, width: 420, height: 420, background: 'var(--jaune)' }} />
-      <div aria-hidden="true" className="rond" style={{ top: 520, right: -160, width: 360, height: 360, background: 'var(--corail)' }} />
-      <div aria-hidden="true" className="rond" style={{ top: 280, left: '46%', width: 120, height: 120, background: 'var(--menthe)' }} />
-      {sections.filter((s) => s.visible !== false || apercu).map((s) => {
+      {decor && <>
+        <div aria-hidden="true" className="rond" style={{ top: -220, left: -140, width: 420, height: 420, background: 'var(--jaune)' }} />
+        <div aria-hidden="true" className="rond" style={{ top: 520, right: -160, width: 360, height: 360, background: 'var(--corail)' }} />
+        <div aria-hidden="true" className="rond" style={{ top: 280, left: '46%', width: 120, height: 120, background: 'var(--menthe)' }} />
+      </>}
+      {visibles.map((s) => {
         const R = RENDUS[s.type];
-        if (!R) return null;
-        if (s.visible === false) return null;
         return (
           <div key={s.id} data-section={s.id} className={apercu ? 'apercu-section' : undefined} style={{ position: 'relative' }}>
-            <R r={s.reglages ?? {}} blocs={s.blocs ?? []} donnees={donnees} />
+            <R r={s.reglages ?? {}} blocs={s.blocs ?? []} donnees={donnees} H={s.id === premiere && s.type !== 'heros' ? 'h1' : 'h2'} />
           </div>
         );
       })}
